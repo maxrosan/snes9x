@@ -52,3 +52,10 @@ Você vai acompanhar e ajustar o treino de um agente DQN que joga International 
 - Registre cada mudança e cada avaliação no fim do `ANNOITATIONS_DQN.md`, no mesmo estilo: seção `## vNN — título (data, partida)`, com motivo, mudanças, backups e critério de sucesso.
 - Quando uma avaliação superar o saldo −3 da partida 6300, copie `rede.pt` para `rede_vNN_<partida>.pt` e me avise.
 - Não apague checkpoints, não instale nada, não mexa em outros projetos ou containers do Pichau e mantenha o limite de 4 CPUs. Se o container parar ou aparecer erro, me avise antes de tentar consertar algo além de `docker start`.
+
+## Código no GitHub
+- O código está no repositório público `maxrosan/snes9x`, branch `rl-agentes`, pasta `rl/`. Não use o `master`, que tem só o emulador.
+- A branch tem o pacote `snesrl/`, os scripts, os docs e o `ANNOITATIONS_DQN.md` do momento do commit. Checkpoints, demos, save states e binários ficam fora e existem só no Pichau (`/home/max/snesdqn/`) e no meu Lenovo.
+- O código que roda no Pichau (`/home/max/snesdqn/app/rl/`) é uma cópia solta, não um clone do Git. Ele parte do mesmo commit, mas cada mudança sua fica só lá até ser levada para a branch.
+- O Pichau não tem credenciais do GitHub. Não configure tokens nem chaves e não tente dar push. Para ler ou comparar, use `git clone -b rl-agentes https://github.com/maxrosan/snes9x` numa pasta temporária no WSL, ou o conector do GitHub, se você tiver.
+- Quando mudar o código no Pichau, registre no `ANNOITATIONS_DQN.md` quais arquivos mudaram. Eu levo as mudanças para a branch depois, a partir do Lenovo.
