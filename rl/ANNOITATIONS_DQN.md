@@ -843,3 +843,26 @@ O que a pesquisa diz:
 - **Parar / retomar:** `wsl -d Ubuntu-24.04 -- docker stop snesdqn` / `docker start snesdqn`.
 - **Mudança de código:** editar localmente, regerar `app.tgz`, rodar `docker build -t snesdqn .` e recriar o container. O container usa a cópia do código que está na imagem.
 - **Limpeza no Lenovo** (pedido do Max, 2026-12-08): apagados 694 arquivos de rede antigos em `rl/runs` (~41 GB), entre eles as redes v7 a v12 do DQN, a pasta `historico` e os checkpoints antigos do PPO. Logs, `.csv` e vídeos ficaram. Redes mantidas: `dqn/rede.pt` (8863), `dqn/rede_melhor.pt` e `dqn/rede_v10b_6300.pt` (6300), `dqn/rede_v13_8500.pt`, `ppo17asus/ckpt/last.zip`, `ppo17lenovo/ckpt/last.zip` e `ppo17lenovo/ckpt/asus/last.zip`. No Pichau não havia redes antigas.
+
+## Treino passa para a GPU no Pichau (2026-12-08, partida 9819)
+- **Pedido do Max:** treinar na RTX 5060 Ti do Pichau.
+- **Por que rodava na CPU:** a imagem instalava o torch só de CPU (`whl/cpu`) e o container foi criado sem `--gpus all`.
+- **Arquivo mudado:** `/home/max/snesdqn/Dockerfile`, com o índice do torch passando de `whl/cpu` para `whl/cu128`. Backup em `Dockerfile.cpu.bak`. O código Python (`app/rl/`) não mudou. O Dockerfile fica fora da branch: atualizar também `dist/dqn_docker/Dockerfile` no Lenovo.
+- **Imagens:** `snesdqn:gpu` (= `snesdqn:latest`, torch 2.11.0+cu128, 11,6 GB). A antiga ficou como `snesdqn:cpu`.
+- **Container:** recriado às 14h30 com `docker run -d --name snesdqn --restart unless-stopped --gpus all --cpus 4 --memory 6g -v /home/max/snesdqn/runs:/app/rl/runs snesdqn:gpu`. Retomou de `rede.pt` (partida 9819).
+- **Desempenho:** ~5 s por partida (eram ~11 s na CPU), GPU em ~18%.
+- **Atenção:** ao recriar o container, sempre incluir `--gpus all`. Sem isso o treino volta para a CPU sem avisar. Para voltar à CPU de propósito, usar a imagem `snesdqn:cpu`.
+
+## Avaliações 8900 a 13100 (v13, sem mudanças)
+- Saldos: 8900 −20, 9000 −21, 9100 −23, 9200 −10, 9300 −14, 9400 −19, 9500 −10, 9600 −17, 9700 −8, 9800 −11, 9900 −18, 10000 −18, 10100 −21, 10200 −19, 10300 −11, 10400 −16, 10500 −23, 10600 −8, 10700 −14, 10800 −15, 10900 −10, 11000 −18, 11100 −24, 11200 −20, 11300 −18, 11400 −25, 11500 −17, 11600 −17, 11700 −3, 11800 −9, 12000 −11, 12100 −17, 12200 −19, 12300 −18, 12400 −20, 12500 −22, 12600 −18, 12700 −6, 12800 −14, 12900 −21, 13000 −10, 13100 −10. A avaliação 11900 não aparece no log.
+- Médias por bloco: 8900–9800 ~−15, 9900–10800 ~−16, 10900–11600 ~−19, 11700–13100 ~−14. É o mesmo platô da v13 (~−15), com uma piora passageira entre 11100 e 11500.
+- **Nova melhor, avaliação 11700:** 23-26, V/E/D 4/49/7, posse 12,8%, 33 chutes. Saldo −3, igual ao da 6300 (15-18), mas com mais gols. O treino gravou essa rede em `rede_melhor.pt` por conta própria, sobrescrevendo a 6300, que não existe mais no Pichau (cópia só no Lenovo: `rede_v10b_6300.pt`). Copiado `rede_melhor.pt` → `runs/dqn/rede_v13_11700.pt`.
+- Últimas 3 avaliações (12900–13100): −21, −10, −10, média ~−14. Fica acima de −20, então o treino segue sem mudanças.
+
+## v14 — taxa de aprendizado 1e-5 a partir da rede da partida 11700 (2026-12-08, partida 13300)
+- **Motivo:** a v13 ficou parada em ~−15 de saldo por ~5.000 partidas. A melhor avaliação (11700, 23-26, −3) se perdeu 100 partidas depois (−9, −11, −17, −19): os pesos bons aparecem e somem. Taxa menor a partir da melhor rede é a primeira das ideias não testadas.
+- **Arquivo mudado:** `app/rl/snesrl/run_dqn.py`, linha 156: `TAXA_APRENDIZADO` de 3e-5 para 1e-5. Nada mais mudou. O código já força a taxa do arquivo ao carregar o otimizador do checkpoint.
+- **Pesos:** `rede.pt` recebeu o checkpoint completo da 11700 (`rede_v13_11700.pt`: rede, alvo, otimizador e EMA). Os contadores (partida 13300, decisão 2.992.500) e `melhor_aval` (23-26) foram mantidos.
+- **Backups:** `app/rl/snesrl/run_dqn_v13.py.bak` e `runs/dqn/rede_v13_final.pt` (estado da partida 13300).
+- **Container:** imagem refeita (`snesdqn:gpu` = `snesdqn:latest`) e recriada com `--gpus all --cpus 4 --memory 6g`. Primeiras partidas (13301–13310): sem erro, perda ~0,06, 5 s por partida.
+- **Critério:** julgar pela média das avaliações 13400 a 13600. Se ficar melhor que −10, a v14 fica. Se ficar igual à v13 (~−15), a taxa menor não ajuda: próximo passo é testar epsilon maior (0,15–0,20, pedido do Max) ou gravar demos de defesa.
