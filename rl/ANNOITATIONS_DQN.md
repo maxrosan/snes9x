@@ -1,0 +1,845 @@
+# Anotações do DQN (`snesrl/run_dqn.py`)
+
+Registro de cada mudança no DQN: o que mudou, por quê e o que aconteceu. Mais recente embaixo.
+
+Comandos:
+
+```powershell
+D:\snesAgent\rl\.venv\Scripts\python.exe D:\snesAgent\rl\snesrl\run_dqn.py --treinar -1     # treina sem fim, retoma do checkpoint
+D:\snesAgent\rl\.venv\Scripts\python.exe D:\snesAgent\rl\snesrl\run_dqn.py --tela           # ver a rede jogando
+```
+
+Log do treino: `runs/dqn/treino.log`. Checkpoint: `runs/dqn/rede.pt`.
+
+---
+
+## v1 — 2026-12-04 20:21–20:37 (100 partidas, `runs/dqn_v1/`)
+
+Configuração:
+- 1 tela por decisão (84x84x3), 144 ações, replay de 20 mil, lote 32, atualização a cada 4 decisões, rede alvo a cada
+  2 mil, gamma 0,99, Adam 1e-4, epsilon 1,0 → 0,05 em 45 mil decisões.
+- Pontuação inicial de todas as ações: 100.
+- Anti-cera desligado (`keeper_hold_steps`, `still_hold_steps`, `throw_hold_steps` = 0).
+- Recompensas: as da `RECOMPENSA` do run_dqn.py, já com os sinais das punições corrigidos (estavam negativos e
+  viravam prêmio).
+
+Resultado: não aprendeu, piorou.
+- 0 gols feitos e 81 levados; a recompensa média caiu de −5,5 (partidas 1–10) para cerca de −8 a −10 (partidas 51–90).
+- As pontuações (Q) só desceram de 100 para ~80: o otimismo não saiu, e a diferença entre as ações virou ruído.
+- Sem acaso, a rede repetia a mesma ação nas 900 decisões (parado + B + X + Y) e ficava parada com a bola na saída
+  (sem anti-cera, nada a obrigava a jogar).
+
+## v2 — 2026-12-04 (pedido do Max)
+
+Mudanças:
+1. **Pontuação inicial 100 → 10.** Fica perto da escala das recompensas (gol +10), para o otimismo sair em poucas
+   partidas.
+2. **Anti-cera de 3 s ligado:** `keeper_hold_steps=45` (tiro de meta / goleiro com a bola: chutão forçado, frente + A),
+   `still_hold_steps=45` (falta e saída de bola: passe forçado, frente + B), `throw_hold_steps=45` (lateral: cobrança
+   forçada, frente + B). 45 decisões = 3 s.
+3. **6 telas empilhadas** (a atual e as 5 anteriores, ~0,4 s): a rede recebe 18 canais e passa a ver o movimento.
+   O replay guarda cada tela uma vez só e monta a pilha ao sortear, sem misturar partidas (no começo da partida
+   repete a primeira tela). Mesma memória: 20 mil telas, ~420 MB.
+4. **Checkpoint retomável:** `rede.pt` guarda rede, rede alvo, otimizador, decisões e partidas. Retomar continua o
+   epsilon e a contagem de partidas; só o replay recomeça vazio (o treino volta depois de 2 mil decisões, ~2 partidas).
+5. **`--treinar -1`:** treina sem fim, até ser parado.
+6. **Log mais completo** por partida: posse, finalizações no gol (`chutes`), jogadas forçadas pelo anti-cera, Q médio
+   (maior pontuação de cada tela), quantas ações diferentes a rede escolheu sem acaso e a mais usada, tempo.
+7. A rede da v1 (1 tela) foi movida para `runs/dqn_v1/` (não serve mais: a entrada mudou de 3 para 18 canais).
+
+Teste: 3 partidas + retomada de 1 partida, ~13 s por partida com treino (~270 partidas por hora).
+
+Treino iniciado: ver a seção seguinte.
+
+## Treino v2 — iniciado 2026-12-04 20:44 (`--treinar -1`, sem fim)
+
+Acompanhamento (resumo por blocos de partidas):
+
+- **Partidas 1–50 (até ~20h56):** recompensa média −6,1 (1–25) e −7,2 (26–50); 0 gols feitos, 0,6–0,8 levados por
+  partida; posse do Brasil 6–7% contra 42–44% da Argentina; nenhuma finalização. Q caiu de 10 para ~9,2 (o otimismo
+  está saindo, bem mais rápido que na v1). A rede já escolhe 25–33 ações diferentes por partida (na v1 travou em 1).
+  O epsilon chegou a 0,05 na partida 50: a partir daqui é a rede quem decide. Sem mudança por enquanto.
+- **Partidas 51–100 (até ~21h07):** recompensa −7,8 e −7,4; ainda 0 gols e nenhuma finalização; gols levados subiram
+  para ~0,85 por partida. Posse do Brasil subindo devagar (6–7% → 10–11%). O anti-cera funciona: dispara 0,1–0,2 vez
+  por partida, agora que o Brasil fica mais com a bola. Q caindo ~0,3 a cada 25 partidas (9,7 → 8,6): ainda muito
+  acima do valor real das telas (as partidas rendem −6 a −8 no total), então a escolha entre as ações ainda é guiada
+  pelo otimismo. Suspeita: o `max` sobre 144 ações no alvo superestima Q e segura a descida. Plano: se até a partida
+  ~200 o Q continuar alto e sem finalizações, trocar para Double DQN (a rede escolhe a ação seguinte, a rede alvo
+  avalia).
+- **Partidas 101–150 (até ~21h20):** recompensa −8,7 e −7,4; gols levados 0,84–1,16; posse do Brasil ~10%; a
+  primeira finalização apareceu (0,08 por partida em 126–150). **Q parou de cair:** 8,59 → 8,35 → 8,40. Confirma a
+  suspeita de superestimação pelo `max` no alvo.
+
+### Mudança v2.1 — partida 151 (~21h21): Double DQN
+
+- `DOUBLE_DQN = True`: no alvo, a rede escolhe a melhor ação da tela seguinte e a rede alvo dá a nota dela
+  (antes a rede alvo fazia as duas coisas, e o máximo entre 144 notas com ruído sai sempre alto demais).
+- Treino parado na partida 150 e retomado do checkpoint (mesma rede, epsilon 0,05; o replay recomeça vazio, então as
+  ~2 primeiras partidas depois da retomada não treinam).
+- Esperado: Q descer para perto do valor real das telas (negativo a ~0) nas próximas 50–100 partidas.
+- **Partidas 151–200 (Double DQN, até ~21h34):** Q voltou a cair, e mais rápido: 8,40 → 7,82 → 6,96 (na partida 200,
+  6,68). Recompensa melhorou um pouco: −7,2 → −5,8; gols levados 0,84 → 0,64. Posse do Brasil ~9%, ainda sem
+  finalizações nem gols. Mantido.
+- **Partidas 201–250 (até ~21h48):** Q segue caindo ~0,8 a cada 25 partidas (6,96 → 6,32 → 5,32; 4,90 na 250).
+  Recompensa voltou a −8,0/−8,3, com ~1 gol levado por partida; posse do Brasil 11–12%; 1 finalização em 50
+  partidas. O otimismo ainda não saiu (Q > 0 enquanto as partidas rendem −6 a −8), então mantenho até o Q chegar
+  perto do real (~mais 100 partidas). Se depois disso ainda não houver ataque, a próxima mudança é na exploração
+  (epsilon mínimo maior ou ação aleatória segurada por várias decisões, para conseguir sequências como correr e chutar).
+- **Partidas 251–260:** Q 4,9 → 4,6; recompensa ainda −7 a −21 (partida 260: 0-3). Rede da partida 252 jogando sem
+  acaso (`--tela`): 0-0, recompensa −2,00, posse 17% x 34%, usou só 2 ações (quase sempre esquerda + A + X + Y).
+
+### Mudança v2.2 — partida 261 (~21h57): resultado da partida na recompensa (pedido do Max)
+
+- `win=10.0` (vitória +10), `draw=-5.0` (empate −5), `loss=10.0` (derrota −10), pagos na última decisão.
+  Atenção ao sinal: no ambiente a derrota é **subtraída** (`-loss`) e o empate é **somado** como está (`+draw`); por
+  isso `loss` é positivo e `draw` negativo. Conferido numa partida 0-0: evento `empate`, termo −5,0.
+- Efeito colateral: com `win`, `draw` ou `loss` diferente de 0, o fim da partida vira `terminated` (fim de verdade);
+  o DQN deixa de somar a estimativa de depois do apito na última decisão (o que agora é o certo).
+- As recompensas não ficam no checkpoint: treino parado na partida 260 e retomado com a mesma rede (o replay recomeça
+  vazio). Os números de recompensa daqui em diante não são comparáveis com os anteriores (empate passa a custar −5,
+  derrota −10 a mais).
+- **Partidas 261–281 (v2.2):** recompensa −7 a −24 (escala nova, com derrota −10 e empate −5); 1–2 gols levados por
+  partida, nenhuma finalização. Q 4,6 → 4,25. Rede da partida 272 sem acaso (`--tela`): 0-3, posse 40% x 36% (a
+  maior até agora), 96% do tempo a mesma ação (cima-esquerda + A + B).
+
+### Mudança v2.3 — partida 282 (~22h04): epsilon fixo em 0,3 (pedido do Max)
+
+- `EPSILON_FIM` 0,05 → 0,3. Como o treino já passou das 45 mil decisões, o epsilon fica em 0,3 direto: 30% das
+  decisões são uma ação ao acaso (cada uma ainda dura 1 decisão só; ação segurada por várias decisões **não** foi
+  aplicada).
+- **Regra do Max: o epsilon só muda de novo quando ele mandar.**
+- Treino parado na partida 281 e retomado do checkpoint (replay recomeça vazio).
+- Lembrete: com 30% de acaso, as partidas do treino ficam mais "aleatórias"; para ver o que a rede sabe, olhar as
+  partidas sem acaso (`--tela`).
+- **Exibição a cada 5 partidas (desde ~22h06, pedido do Max):** `runs/dqn/mostrar_a_cada_5.sh` espera 5 partidas de
+  treino, abre a janela com a rede mais recente jogando 1 partida sem acaso e anota o resultado em
+  `runs/dqn/mostrar.log`; repete até o Max mandar parar.
+- **Partidas 282–323 (epsilon 0,3):** sem melhora; nas exibições sem acaso (a cada 5 partidas) a rede usou 1 ação em
+  96–100% do tempo, mudando qual de checkpoint para checkpoint. Teve um 0-9 (partida 298) com posse 43% x 0%: gols
+  contra seguidos, correndo e chutando para o próprio gol com a ação fixa.
+- **Diagnóstico (rede da partida 293, uma partida inteira):** o Q médio por tela varia de 2,5 a 4,1 (a rede aprendeu
+  quanto a tela vale), mas na mesma tela as 144 ações diferem só ~0,04 (melhor − 2ª melhor: 0,05), e 99% dessa
+  diferença não depende da tela; a mesma ação ganhou em 896 de 900 telas. Causa provável: cada ação durava 4 quadros
+  (0,07 s) e quase não mudava o futuro, então Q(tela, ação) ≈ valor da tela + ruído.
+- Treino parado na partida 323 a pedido do Max (~22h12). Cópia do checkpoint: `runs/dqn/rede_v2.3_partida323.pt`.
+
+### Mudança v3 — depois da partida 323: ação de ~0,25 s (pedido do Max)
+
+- O Max pediu 1 s e logo depois trocou para 0,25 s. `REPETIR = 4`: a ação escolhida fica apertada por 4 passos do
+  ambiente (16 quadros, ~0,27 s; 0,25 s exato não cabe, o passo do ambiente tem 4 quadros). 225 decisões por partida.
+- Feito no agente, não no ambiente: o ambiente continua com passos de 4 quadros, então o anti-cera (3 s = 45 passos) e
+  a detecção de eventos (gol, chute, roubada) seguem iguais. A tecla forçada pelo anti-cera ainda tem prioridade.
+- Recompensa de uma decisão = soma dos 4 passos com desconto 0,99 por passo; a tela seguinte vale 0,99⁴ = 0,96.
+- A pilha de 6 telas continua sendo das 6 últimas telas do ambiente (~0,4 s).
+- Replay: guarda todas as telas do ambiente (20 mil, ~22 partidas, ~5.000 decisões); cada decisão fica na tela em que
+  foi tomada, com ação, recompensa somada, desconto, fim e o salto até a tela seguinte.
+- Ajustes por causa da nova contagem de decisões: `INICIO_TREINO` 2.000 → 1.000 decisões (~4,5 partidas),
+  `TREINAR_A_CADA` 4 → 1 (225 atualizações por partida, como antes), `ATUALIZAR_ALVO_A_CADA` 2.000 → 1.000 decisões.
+- Mesma rede (18 canais, 144 saídas), continua do checkpoint da partida 323; epsilon segue 0,3.
+- Teste (6 partidas numa cópia do checkpoint): ~4 s por partida sem treino, ~11–18 s com treino; nas 2 partidas com
+  treino a rede já passou a variar mais (13 e 19 ações diferentes, a mais usada 44% e 16%).
+- Treino retomado às 22h20 (v3) com as exibições a cada 5 partidas, a pedido do Max.
+- **v3, partidas 324–350:** exibições sem acaso (328, 329, 337, 345): 0-0, 0-2, 0-1, 0-2; posse do Brasil subiu
+  (27–42% nas exibições), mas ainda 1 ação em 95–100% do tempo e nenhuma finalização. Q caiu de 3,2 para ~2,5. No
+  treino (com 30% de acaso), partida 350: 0-1, posse 5% x 51%. Ainda cedo (treino da v3 começou na ~328).
+- Correção: o laço de exibições antigo (22h04) continuou vivo depois de parado (TaskStop não matou o bash no
+  Windows) e abriu janelas em dobro até ~22h23; encerrado pelo processo.
+- **v3, partidas 351–366:** exibições sem acaso (353, 361): 0-1 e 0-1; ainda 1 ação em 97–99% do tempo. Treino da v3
+  parado na partida 366 (~22h30) para a v4. Tudo da v2/v3 arquivado em `runs/dqn_v3/` (rede, logs, cópia da 323).
+  Ao parar, sobraram vários `tail` dos monitores e o laço de exibições: encerrados pelo processo.
+
+## v4 — 2026-12-04 ~22h36: dueling + n-step (pedido do Max), treino do zero em `runs/dqn/`
+
+1. **Dueling:** depois da CNN e das 2 primeiras camadas densas, a 3ª camada vira duas cabeças: valor da tela V (1
+   número) e vantagem de cada ação A (144). Q = V + A − média(A). Objetivo: a rede ter uma parte dedicada à diferença
+   entre as ações, que na v2/v3 ficou perdida no ruído. Pontuação inicial: V começa em 10 (`PONTUACAO_INICIAL_BASE`),
+   A começa com o que as tabelas dão a mais ou a menos para cada ação (hoje tudo 0).
+2. **n-step, `N_PASSOS = 10`:** o alvo soma as recompensas reais das próximas 10 decisões (~2,7 s) com desconto
+   0,96 por decisão e só depois usa a estimativa da rede (Double DQN continua: a rede escolhe, a rede alvo dá a nota).
+   Para no fim da partida (sem estimativa depois) ou numa decisão ainda não fechada (usa a estimativa dali).
+   Conferido: 10 decisões com recompensa 1 somam 8,40 e o desconto final é 0,669.
+3. **Epsilon:** `EPSILON_INICIO` também em 0,3, então a v4 já começa e fica em 0,3 (regra do Max: só muda quando ele
+   mandar).
+4. A rede mudou de formato (duas cabeças), então o checkpoint antigo não serve: treino recomeça do zero (partida 1).
+   Mantidos: ação de ~0,27 s (`REPETIR = 4`), 6 telas, replay de 20 mil telas, anti-cera de 3 s, recompensas da v2.2.
+5. Teste (6 + 1 partidas numa rede nova, fora de `runs/dqn`): Q caiu de 10,0 para 7,0 já nas 2 primeiras partidas com
+   treino (na v2, de 10 para 9,2 em 50 partidas): o n-step traz as recompensas reais mais rápido.
+
+Treino v4 iniciado com as exibições a cada 5 partidas (`runs/dqn/mostrar_a_cada_5.sh`, resultado em
+`runs/dqn/mostrar.log`).
+
+Acompanhamento v4:
+- **v4, partidas 1–25:** Q caiu de 10 para ~2 em 20 partidas. Exibições sem acaso: após a 5: 0-1 (1 ação, 100%); após
+  a 13: 0-2 (2 ações, a mais usada 64%); após a 21: 0-1 (3 ações, a mais usada 96%). Sem finalizações.
+- **Diagnóstico da CNN (rede v4 da partida 25, 225 telas de uma partida; pergunta do Max: "é como se visse um cenário
+  só"):**
+  - Características muito parecidas entre telas diferentes: semelhança média (cosseno) 0,93 na saída da CNN e 0,97 na
+    saída das densas (rede nova, sem treino: 0,99 e 1,00). 44% das saídas da CNN e 66% das densas nunca ativam.
+  - A posição da bola quase não está nas características: prever x e y da bola a partir das 256 dá correlação 0,44 e
+    0,28.
+  - O dueling ajudou: a parte da vantagem que não depende da tela caiu de 99% (v3) para 67%; 4 ações vencedoras
+    diferentes na partida (v3: praticamente 1). V varia pouco entre telas (0,78 a 1,49).
+  - Causa provável (imagem `runs/dqn/o_que_a_rede_ve.png`): a câmera mostra um pedaço pequeno do campo, quase tudo
+    grama; em 84x84 o radar (onde estão todos os jogadores) vira um borrão e a bola tem ~1 pixel. Telas de situações
+    bem diferentes ficam quase iguais.
+  - Correções possíveis: dar à rede também os dados da RAM (`obs_type="pixels+ram"`: bola, 22 jogadores, posse,
+    lado, relógio) ou aumentar a resolução da tela. Esperando a decisão do Max.
+- **v4, partidas 26–31:** treino parado na partida 31 (~22h58) para a v5. Arquivado em `runs/dqn_v4/` (rede, logs e
+  a imagem `o_que_a_rede_ve.png`).
+
+## v5 — 2026-12-04 ~23h00: tela + dados da RAM (decisão do Max), treino do zero em `runs/dqn/`
+
+1. **Ambiente com `obs_type="pixels+ram"`:** além da tela 84x84, cada passo traz um vetor de 58 números lidos da
+   memória do jogo, já normalizados (~−1 a 1): bola (x, y, altura, velocidade x e y), x e y dos 11 do Brasil e dos 11
+   da Argentina, lado de cada time, posse (Brasil / Argentina / ninguém), x e y do jogador controlado, bola em jogo e
+   fração do tempo decorrido.
+2. **Rede:** o vetor da RAM passa por uma camada própria (58 → 128, ReLU) e entra nas densas junto com a saída da CNN
+   (3136 + 128 → 512 → 256 → V e A). O resto igual à v4 (dueling, 6 telas, pontuação inicial 10).
+3. **Replay:** guarda o vetor da RAM de cada tela (20 mil × 58 float32, ~5 MB a mais); a rede usa só o da tela atual
+   (a velocidade da bola já vem no vetor).
+4. Mantidos: n-step 10, Double DQN, ação de ~0,27 s, epsilon fixo 0,3, anti-cera de 3 s, recompensas da v2.2.
+5. Rede de formato novo: treino do zero (partida 1).
+6. Teste (7 + 1 partidas fora de `runs/dqn`): roda e retoma do checkpoint; ~4 s por partida sem treino, 11–17 s com
+   treino. Mesmo sem treino a rede já escolheu 2 ações diferentes por partida (a entrada da RAM muda com a situação).
+
+Treino v5 iniciado com as exibições a cada 5 partidas.
+
+Acompanhamento v5:
+- **Exibições v5:** após a partida 5: 0-3, posse BRA 20%, 0 chutes, 1 ação só (1-0-0-0-1). Após a 13: 0-2, posse 24%,
+  0 chutes, 3 ações (3-0-0-1-0 em 96%).
+- **~22h51, partida 18:** Max pediu para continuar treinando **sem exibir**. Laço `mostrar_a_cada_5.sh` parado
+  (conferido: nenhum processo sobrando). O treino segue sozinho; acompanhamento só pelo `treino.log`, a cada 50 partidas.
+- **Partida 50 (~23h00):** 1–25: gols 0-24, 9 empates, posse BRA 10%, 0 chutes, Q 4,93, ~11 ações por partida.
+  26–43: gols 0-11, 11 empates, posse 8%, 0 chutes, Q 0,65, ~19 ações (mais usada ~22%). A rede passou a variar a
+  ação conforme a situação (na v4 era 96–100% numa só), mas ainda não ataca. Exibição pedida pelo Max após a 44:
+  0-3, 8 ações, 48% em 0-1-0-0-0. Sem mudança no código; é cedo.
+- **Partida 99 (~23h16):** 26–50: gols 1-15 (1 vitória, o primeiro gol do DQN), 13 empates, posse 8%, 1 chute, Q 0,51.
+  51–75: gols 0-20, 10 empates, posse 7%, 0 chutes, Q −0,13. 76–99: gols 0-14, 13 empates, posse 8%, 0 chutes,
+  Q −0,40, ~23 ações por partida (mais usada ~22%). Sem tendência de melhora no ataque: posse parada em 7–8%.
+  Sem mudança no código por enquanto; reavaliar na 150.
+- **Partida 150 (~23h35):** 105–129: gols 0-17, 9 empates, posse 9%, 0 chutes, Q −0,63. 130–150: gols 0-11,
+  12 empates, posse 8%, 0 chutes, Q −0,92, perda 0,12. Platô: a rede varia as ações (~20 por partida), mas nunca
+  fica com a bola, então não há o que aprender sobre atacar.
+
+## v5.1 — 2026-12-04 ~23h37: recompensa por correr atrás da bola (`chase_ball=1.0`)
+
+1. **Motivo:** em 150 partidas a posse do Brasil ficou em 7–10% e houve 1 chute. As recompensas só pagavam por
+   coisas que acontecem **com a bola** (avanço, passe, chute, gol); para quem está sem ela, o único sinal era a
+   punição de posse da Argentina, igual para qualquer ação. Faltava um sinal que diga para onde ir.
+2. **Mudança:** `chase_ball` de 0 para 1.0 no `RECOMPENSA` do `run_dqn.py`. O ambiente já tinha esse termo: quando o
+   Brasil não tem a bola, paga a cada passo quanto o jogador controlado andou na direção da bola (fração do
+   comprimento do campo; atravessar o campo inteiro rumo à bola = +1,0; afastar-se desconta).
+3. Nada mais mudou (rede, epsilon 0,3, n-step, demais recompensas). Retomado do checkpoint da partida 151; cópia
+   da rede de antes em `runs/dqn/rede_v5_partida151.pt`. O replay recomeça vazio (não é salvo) e enche em ~5 partidas.
+4. O que observar: posse do Brasil e chutes subindo. A recompensa total por partida fica um pouco maior só pelo
+   termo novo, então não comparar a recompensa com a de antes da 151.
+
+Acompanhamento v5.1:
+- **Partida 200 (~23h52):** 152–175: gols 0-17, 8 empates, posse 7,1%, 0 chutes, Q −0,76. 176–200: gols 0-19,
+  13 empates, posse 8,4%, 0 chutes, Q −0,97. Nenhum efeito do `chase_ball=1.0` em 50 partidas.
+- **Diagnóstico (6 partidas por modo, sementes 1000–1005, rede da partida 201):**
+
+  | Quem joga | Posse BRA | Perseguição por partida* | Gols sofridos | Chutes |
+  |---|---|---|---|---|
+  | acaso puro | 6,2% | +0,28 | 0 | 0 |
+  | rede + 30% de acaso | 8,8% | −0,15 | 5 | 0 |
+  | rede sem acaso | 11,2% | −0,38 | 3 | 0 |
+
+  \* soma, na partida, de quanto o jogador controlado andou rumo à bola, em comprimentos de campo.
+  Conclusões: (a) com peso 1.0 o termo vale ±0,3 de recompensa por partida, some no meio da punição de posse
+  (−0,01 por passo) e dos gols (−5); (b) a rede anda **para longe** da bola mais do que o acaso e sofre mais gols
+  que o acaso, ou seja, depois de 200 partidas a política aprendida não é melhor que apertar botões ao acaso.
+
+## v5.2 — 2026-12-04 ~23h58: `chase_ball` de 1.0 para 10.0
+
+1. **Motivo:** o diagnóstico acima; o sinal de perseguir a bola era pequeno demais para aparecer.
+2. **Mudança:** `chase_ball=10.0`. Correr direto para a bola passa a render algo como +0,05 a +0,1 por passo
+   (antes ~0,01), acima da punição de posse da Argentina (−0,01 por passo). Atravessar o campo rumo à bola = +10.
+3. **Risco conhecido:** como só paga sem a bola, a rede pode aprender a seguir quem está com a bola sem tomar dela.
+   Mesmo assim é melhor do que fugir da bola; se acontecer, o próximo passo é pagar mais pela roubada (`steal`).
+4. Nada mais mudou. Retomado do checkpoint da partida 207; cópia em `runs/dqn/rede_v5.1_partida207.pt`.
+5. O que observar: posse do Brasil, chutes, e a recompensa por partida (agora inclui o termo novo; não comparar
+   com a de antes).
+
+Acompanhamento v5.2:
+- **Partidas 208–221 (v5.2 no Lenovo):** só 14 partidas, sem conclusão. Exibição após a 215: 0-0, posse BRA 22%,
+  0 chutes, 8 ações (1-0-1-1-1 em 52%).
+
+## 2026-12-05 ~00h10: treino do DQN passou do Lenovo para o Asus (pedido do Max)
+
+1. **Lenovo:** treino parado na partida 221 (conferido: nenhum processo sobrando). Os arquivos de `runs/dqn/` ficaram
+   como estavam; a partir daqui o log e o checkpoint que valem são os do Asus.
+2. **Asus:** o PPO `ppo17lenovo` ainda rodava (rodada 969); parado a pedido do Max (laço `treino.ps1` e o `train.py`).
+   A tarefa agendada `treino-snesrl` já estava desativada, então ele não volta sozinho. A página de status
+   (`status_server.py`, porta 7011) ficou no ar. Nada em `runs\ppo17lenovo` foi alterado além de uma linha no `train.log`.
+3. **Copiado para `C:\snesrl\snesAgent\rl`:** `snesrl/run.py`, `snesrl/run_dqn.py` (arquivos novos lá; o `iss_env.py`
+   já era idêntico), `runs/dqn/` (rede.pt, treino.log e as duas cópias de rede) e este arquivo.
+4. **Como roda lá:** `C:\snesrl\treino_dqn.ps1`, iniciado por WMI (fora da sessão SSH), prioridade abaixo do normal,
+   log em `C:\snesrl\snesAgent\rl\runs\dqn\treino.log`. Sem tarefa agendada: se o Asus reiniciar, é preciso subir de
+   novo (o comando está no cabeçalho do script).
+5. **Velocidade:** ~66 s por partida no Asus (i7-3610QM, 7,5 GB de RAM), contra ~20 s no Lenovo. 50 partidas ≈ 55 min.
+6. Nenhuma mudança no código nem nas recompensas (v5.2, `chase_ball=10`, epsilon 0,3). Retomado na partida 222; o
+   replay recomeçou vazio.
+
+Acompanhamento v5.2 no Asus:
+- **Partida 250 (~00h32, Asus):** 227–250: gols 0-19, 11 empates, posse BRA 7,7%, 1 chute, Q −0,63, ~11 ações por
+  partida (mais usada ~36%). Em ~40 partidas com `chase_ball=10` ainda sem efeito na posse; a recompensa média
+  (−14,4) também não subiu, sinal de que a rede ainda não está correndo para a bola. Sem mudança; reavaliar na 300.
+- **Partida 684 (2026-12-05 ~08h43, Asus; treino rodou a noite toda sem erro):** blocos de 100 partidas:
+  285–384: gols 0-66, 47 empates, posse BRA 7,6%, 2 chutes, recompensa −12,6.
+  385–484: gols 1-53, 57 empates, posse 7,5%, 2 chutes, recompensa −7,7.
+  485–584: gols 0-66, 52 empates, posse 8,7%, 1 chute, recompensa −12,0.
+  585–684: gols 1-61, 50 empates, posse 7,7%, 2 chutes, recompensa −11,8.
+  Nenhuma tendência em ~460 partidas com `chase_ball=10`: posse parada em ~8%, nenhuma vitória, Q em −0,7.
+  Conclusão: o DQN v5.2 não está aprendendo; mais partidas iguais não devem mudar isso.
+- **08h45, queda e correção:** ao copiar `rede.pt` do Asus para o Lenovo (para o Max ver a rede jogando), o `scp`
+  estava lendo o arquivo na hora em que o treino ia trocá-lo; o Windows negou a troca (`PermissionError`) e o
+  `run_dqn.py` caiu na partida 686. Nada se perdeu além do replay (checkpoint da 685 intacto).
+  **Mudança no código:** a troca `rede.tmp → rede.pt` agora tenta de novo por até 30 s em vez de derrubar o treino.
+  Treino retomado no Asus da partida 685. No Lenovo: `runs/dqn/rede.pt` passou a ser a rede da partida 685 do Asus;
+  a rede local da partida 221 ficou em `runs/dqn/rede_v5.2_partida221_lenovo.pt`.
+- **Partida 685, exibição no Lenovo:** 0-0, posse BRA 8%, 0 chutes, 5 ações (4-1-0-1-1 em 87%).
+
+## v6 — 2026-12-05 ~08h57: o treino passa a usar as partidas jogadas pelo Max (decisão do Max)
+
+1. **Motivo:** em 697 partidas o agente quase nunca teve a bola (posse ~8%, 2 gols), então o replay não tinha
+   exemplos de dominar, passar, chutar e marcar. As partidas do Max têm.
+2. **Conversão (`scripts/demos_para_dqn.py`, novo):** cada demo de `rl/demos` é jogada de novo no emulador com as
+   mesmas ações (semente, adversário e nível gravados), no ambiente do `run_dqn.py`. A tela sai em 84x84, a RAM vem
+   junto e a recompensa é a do `RECOMPENSA` atual (inclui `chase_ball=10`). A RAM reproduzida é comparada passo a
+   passo com a gravada: nas 14 demos contra a Argentina no nível 1 bateu 900 de 900 passos. Resultado em `rl/demos_dqn`.
+   A ação "direção + um botão" vira a combinação equivalente das 144 do DQN.
+3. **As 14 demos usadas** (20/11, Brasil x Argentina nível 1, o mesmo jogo do treino): 6 vitórias, 8 gols a favor,
+   1 contra, posse 11–31%, 21 chutes, recompensa de −7 a +51 por partida (o agente faz −12 em média).
+4. **No treino (`run_dqn.py`):** as demos ficam numa memória fixa separada (`carregar_demos`), nunca sobrescrita.
+   Cada passo do Max é uma decisão de 1 passo (as do agente duram 4). De cada lote de 32, **8 vêm das demos**
+   (`LOTE_DEMOS`) e 24 do agente. `MAX_DEMOS = 40` (prioridade: Argentina nível 1, depois gols e recompensa).
+5. Nada mais mudou: rede, recompensas, epsilon 0,3, n-step 10. Sem termo de imitação por enquanto; se em ~100
+   partidas a rede não mudar, o próximo passo é a margem do DQfD (punir nota maior para ação diferente da do Max).
+6. **Teste no Lenovo** (cópia da rede da 685, 2 demos): 7 partidas, carrega, treina e a perda fica normal.
+7. **Asus:** treino parado na partida 697 e retomado com a v6 (carregou "14 partidas do Max, 12600 decisoes").
+   Não ficou cópia da rede de antes da v6 no Asus; a mais próxima é a da partida 685 no Lenovo (`runs/dqn/rede.pt`).
+8. **Pendente:** as 184 demos de nível 5 (outros adversários) estão sendo convertidas no Lenovo. Só entram se eu
+   copiar para o Asus e reiniciar o treino; decidir depois de ver o efeito das 14.
+
+Acompanhamento v6:
+- **Conversão das demos de nível 5 (Lenovo, ~09h20):** as 184 convertidas; 179 reproduziram os 900 passos e 5
+  divergiram no meio (cortadas em 177–894 passos). Total em `rl/demos_dqn`: 198 arquivos, ~1 GB.
+  Resumo das 184: gols 2-80, posse média 40%, 10 chutes, recompensa média −4,3 (de −32 a +34). São bem piores como
+  exemplo do que as 14 contra a Argentina nível 1 (8-1 em gols): no nível 5 o Max tem a bola mas quase não finaliza
+  e sofre muitos gols. **Não foram para o Asus**; continuam fora do treino até ver o efeito das 14.
+- **Exibição da rede da partida 735 (v6, 38 partidas com demos):** 0-1, posse BRA 27%, 0 chutes, **1 ação só**
+  (2-1-1-1-0 em 100%).
+
+### Diagnóstico de 2026-12-05 ~09h50 (pergunta do Max: a CNN não consegue memorizar os cenários?)
+
+Rede da partida 735; 900 estados de 4 partidas jogadas com epsilon 0,3 e 900 estados das demos
+(script: scratchpad `diag_v6.py`).
+
+1. **A rede distingue os cenários.** O Q médio muda muito de um estado para outro (desvio 1,69). As saídas da CNN são
+   bem diferentes entre estados (cosseno médio 0,12; na v4 era 0,93–0,97) e uma sonda linear lê nelas a posição da
+   bola (correlação 0,90 em x, 0,94 em y) e a posse (0,80). Nenhuma unidade morta na CNN. Então não é a CNN.
+2. **O que não depende do estado é a preferência entre ações.** Decomposição do Q: diferença fixa entre ações (igual
+   em todo estado) 0,186; parte que muda com o estado 0,067 → **88% da preferência por ação não depende do estado**
+   (90% nos estados das demos). A melhor ação é a mesma (2-1-1-1-0) em 100% dos 900 estados, com folga de 0,21 para
+   a segunda. Trocar as telas ou a RAM entre estados muda o Q em 1–2 pontos, mas muda a melhor ação em só 1% deles.
+3. **Nas densas a informação se perde em parte:** 59% das 256 unidades finais mortas, cosseno 0,99 entre estados.
+4. **Demos:** a ação do Max fica em média na posição 19 de 144 (acaso = 72), entre as 10 melhores em 36% e nunca é a
+   melhor. A rede dá V = +0,59 para demos com a bola, −0,49 sem a bola e −1,14 para os estados do agente: ela
+   aprendeu **que** ter a bola é bom, não **o que apertar**.
+5. **Causa provável (interpretação minha):** (a) com 144 ações e uma saída por ação, cada ação é treinada só quando
+   foi a escolhida; ao acaso isso dá ~0,5 vez por partida por ação (mediana de 2 vezes em 4 partidas). (b) O retorno
+   dos próximos 2,7 s (n-step 10) depende muito da situação e quase nada da ação de 0,27 s tomada agora, ainda mais
+   com 30% de acaso nas 9 decisões seguintes. Resultado: a rede acerta V(s) e a vantagem vira uma média fixa por
+   ação. A média favorece "apertar todos os botões de bola", e o argmax escolhe isso sempre.
+6. **Por que o PPO variava:** a política do PPO é sorteada de uma distribuição (e o bônus de entropia a mantém
+   espalhada), então ele varia mesmo sem saber muito; e usava ação fatorada (direção + botão), em que toda decisão
+   treina as duas saídas. O DQN joga sempre o argmax: qualquer viés fixo vira 100% da mesma ação.
+7. **Proposta (v7, aguardando o Max):** cabeças separadas — direção (9) e botão (5, como nas demos e no PPO) — em
+   vez de 144 combinações, para toda decisão treinar a escolha de direção; mais a margem do DQfD nas demos; n-step
+   menor (3) para o crédito da ação não se diluir.
+
+## v7 — 2026-12-05 ~10h00: cabeças de direção e botão, n-step 3; teste no RunPod (decisão do Max: itens 1 e 3)
+
+1. **Ações:** de 144 combinações `[direção, A, B, X, Y]` para 45 `[direção, botão]` (um botão por vez, `action_mode
+   ="single"`, como no PPO e nas demos). **Rede:** as 144 saídas viraram duas cabeças, direção (9) e botão (5):
+   `Q = V + (Ad − média) + (Ab − média)`. Toda decisão treina a escolha da direção e a do botão; a melhor ação é a
+   melhor direção com o melhor botão. O resto do código (replay, Double DQN) não mudou, porque a rede devolve a tabela
+   das 45 notas.
+2. **n-step de 10 para 3** (~0,8 s em vez de ~2,7 s), para o efeito da ação tomada agora não se diluir.
+3. **Não entrou** a margem do DQfD (item 2 da proposta; o Max pediu só 1 e 3). As demos continuam como na v6
+   (8 de cada 32 do lote); ao carregar, o índice antigo de 144 vira `[direção, botão]`.
+4. **GPU:** `DISPOSITIVO` (cuda se houver). **Medida nova no log, por partida:** `fixo X% melhores N` = em 256
+   situações do replay, que fração da preferência entre ações é fixa (igual em toda situação) e quantas ações
+   diferentes são a melhor em alguma delas. Na v6 (partida 735) o equivalente era 88% e 1 ação.
+5. Rede de formato novo: treino do zero. No Lenovo, `runs/dqn` (cópias da v6 vindas do Asus) virou `runs/dqn_v6`.
+   **O treino v6 no Asus continua rodando, com o código antigo; não foi tocado.**
+6. Teste no Lenovo (8 partidas, 2 demos): roda; nas primeiras partidas com treino `fixo` caiu de 100% para ~37%.
+7. **RunPod:** pod `wneyhvndtnvc0j`, RTX 3090, US$ 0,22/h (3070, 3080 e A4000 sem vaga). Pacote
+   `dist/snesrl-dqn7.tar.gz` + as 14 demos. O emulador confere com o Windows (hash 3600:63421ac8a605).
+   ~5 s por partida com treino. Dois treinos em paralelo, 1000 partidas cada:
+   `runs/dqn` (v7 **com** as demos) e `runs/dqn_semdemos` (v7 **sem** demos, controle).
+   Trava de custo: o pod para sozinho 60 min depois do fim dos treinos, ou em ~4 h no máximo.
+
+Acompanhamento v7 (RunPod):
+- **Orientação do Max (10h02):** o RunPod é só para estudar se as melhorias acontecem (rede ligando situação à
+  ação); não é para ficar treinando lá indefinidamente.
+- **Partida ~62, diagnóstico no pod (`scripts/diag_dqn.py`, novo; `scripts/resumo_dqn.py`, novo):**
+
+  | Medida | v6 (partida 735) | v7 sem demos (68) | v7 com demos (62) |
+  |---|---|---|---|
+  | Preferência entre ações que é fixa | 88% | 61% | **6%** |
+  | Ações diferentes que são a melhor em 900 situações | 1 | 17 | **39** |
+  | Jogando sem acaso: ações diferentes por partida | 1 | 9–12 | **24–31** |
+  | Ação mais usada sem acaso | 100% | ~52% (esquerda+A) | 12–29% |
+  | Trocar as telas muda a melhor ação em | 1% | 49% | 93% |
+  | Trocar a RAM muda a melhor ação em | 1% | 47% | 68% |
+  | Ação do Max é a melhor da rede em (acaso 2%) | 0% | 2% | **28%** |
+  | Mesma direção do Max (acaso 11%) / mesmo botão (acaso 20%) | – | 10% / 8% | **42% / 55%** |
+
+  Com demos e com a bola, as preferidas são direita+Y e direita (correr para o ataque); sem a bola variam.
+  Resultado em campo ainda igual (0 gols, posse 11–13%, quase nenhum chute). É cedo (62 partidas): a v5 também
+  variava no começo e depois fixou; falta ver se isto se mantém em 300+ partidas.
+- **Partidas 100–417 (v7 no pod):** com demos, `fixo` ficou em 13–17% e ~37 melhores ações em todos os blocos de 50
+  (não voltou a travar; a v5 já tinha travado a esta altura). Sem demos: 36–45% e ~22. Em campo sem melhora: com
+  demos, gols 2-180 em 373 partidas, 1 vitória, posse 9–11%, 2–4 chutes a cada 50 partidas.
+  Exibições no Lenovo: rede 278 → 0-0, 39 ações (a mais usada 11%); rede 373 → 0-0, 32 ações (12%), posse 15%.
+  O Max notou muito chutão e carrinho (botão A); a medição dos botões foi interrompida e está pendente.
+- **Falha na recompensa de perseguir (`chase_ball`):** a partida 404 do treino com demos deu recompensa **+259,44**
+  com placar 0-1 e posse de 6%. Só o termo de perseguição chega a esse tamanho: com peso 10, cada "salto" do jogador
+  controlado na direção da bola (troca de posição que não é corrida de verdade) rende até +10. É um caso em ~400
+  partidas, mas distorce as notas (o Q médio daquela partida foi 6,7 contra ~1). Pendente: limitar o passo de
+  perseguição ao que um jogador consegue correr numa decisão.
+
+## 2026-12-05 — fim do estudo no RunPod; v7 volta para o Asus
+
+Pedido do Max: "coloque no asus novamente, pare no runpod, eu vi que está evoluindo".
+
+- **RunPod, números finais.** v7 com demos parou na partida 571: parte fixa da preferência 13–15%, ~37 melhores
+  ações diferentes, 2 gols a favor em ~570 partidas, posse ~10%. Controle sem demos parou na 621: parte fixa
+  37–45%, ~22 melhores ações. Conclusão do estudo: as cabeças separadas (direção + botão) com n-step 3 acabaram com a
+  "ação única" da v6 (88% fixa), e as demos ajudam a manter a escolha ligada à situação. O resultado em campo ainda
+  não mudou.
+- **Pod parado** (`podStop`, estado EXITED, ~51 min nesta última subida, ~US$ 0,19). Não foi apagado: o volume
+  continua lá. Apagar é decisão do Max.
+- **Cópias no Lenovo:** `runs/dqn` (v7 com demos, partida 571; cópia `rede_v7_partida571_runpod.pt`) e
+  `runs/dqn_v7_semdemos` (controle, partida 621).
+- **Asus:** a v6 foi parada na partida 788 e guardada em `runs\dqn_v6` (`run_dqn.py` antigo em
+  `snesrl\run_dqn_v6.py.bak`). A v7 foi copiada (`run_dqn.py`, `rede.pt` da partida 571, `treino.log`, scripts;
+  MD5 conferido) e o treino retomado por `C:\snesrl\treino_dqn.ps1`, com as 14 demos contra a Argentina nível 1.
+  Nada mudou no código nem na recompensa; epsilon segue 0,30.
+- **Primeiras partidas no Asus (572–577):** sem erro; ~68 s por partida com treino (CPU). A memória de repetição
+  recomeça vazia (não vai no checkpoint), então "fixo" e "melhores" das primeiras partidas (27%/26, 22%/27) são
+  medidos sobre poucas situações e não se comparam ainda com os do pod.
+- **Em aberto, esperando o Max:** 4 atualizações por decisão, medir o uso dos botões (chutão/carrinho no A),
+  limitar o pagamento da perseguição por decisão (partida 404 do pod: +259 com placar 0-1), duas redes para o
+  Double Q, 4 atores para uma rede.
+- **Pod apagado** (`podTerminate`, a pedido do Max, depois de conferir as cópias no Lenovo); a conta ficou sem pods. `~/.snesrl_runpod.json` ainda aponta para o pod antigo: para voltar ao RunPod é preciso criar outro com `scripts/runpod_create.ps1`.
+- **Exibição (só no Lenovo):** `run_dqn.py` ganhou `--partidas N` (sem `--treinar`: joga N partidas seguidas com sementes diferentes). Não afeta o treino; a cópia do Asus não foi alterada.
+- **Painel da rede na exibição (só no Lenovo):** novo `snesrl/painel_rede.py`; `run_dqn.py --tela` abre ao lado do jogo um painel com a tela de entrada, a RAM, os mapas das 3 camadas da CNN, as duas densas e as saídas (direção e botão escolhidos em destaque, com linhas dos neurônios que mais empurraram para a escolha). `--sem-rede` desliga. Não muda o treino nem a rede. Observação de um quadro só (rede 625): boa parte dos 32 mapas da conv 1 aparece apagada e 63 de 512 neurônios da densa 1 estavam ativos; vale medir com mais situações antes de concluir.
+
+## 2026-12-05 (tarde) — pausa no Asus, tentativa de RTX 2000 Ada no RunPod
+
+- Pedido do Max: "Pause no Asus, e suba em um RTX 2000 Ada, Runpod".
+- **Asus pausado** na partida 770 (processos do treino encerrados; nada apagado). Rede e log copiados para `runs/dqn` do Lenovo (MD5 conferido). Do 572 ao 770 no Asus: 1 gol a favor, posse ~10%, parte fixa 11–15%, ~35 melhores ações.
+- **RunPod:** a RTX 2000 Ada só existe na nuvem segura (US$ 0,24/h) e estava sem estoque. `scripts/runpod_create.ps1` ganhou `-Cloud SECURE`. Ficou uma tentativa automática a cada 60 s por 30 min.
+- **RTX 2000 Ada continuou sem estoque; o Max escolheu a RTX 4070 Ti** (nuvem comunitária, US$ 0,19/h, 112 vCPUs, pod `vmu0cku2fs27sf`). Enviados os pacotes `snesrl-dqn7*.tar.gz` mais `rede.pt` (partida 770), `treino.log` e o `run_dqn.py` atual (MD5 conferido; hash do emulador igual ao esperado; 14 demos, as mesmas do Asus). Treino retomado com `--treinar -1`, ~5 s por partida (~700 por hora). Nada mudou na rede, na recompensa nem no epsilon (0,30). **Trava de custo:** o pod para sozinho 8 h depois do início (~US$ 1,50); o checkpoint fica no volume `/workspace`.
+- **Medição: o epsilon 0,30 atrapalha?** Mesma rede (partida ~905), as mesmas 30 sementes, só jogando (sem treinar), em processos à parte no pod: com epsilon 0 → gols 3-6, 27 empates e 3 derrotas, posse 15,8%, 3 chutes; com epsilon 0,30 → gols 0-8, 23 empates e 7 derrotas, posse 10,0%, 1 chute. As ações sorteadas custam ~6 pontos de posse e a maior parte dos chutes. O epsilon do treino não foi alterado (só o Max decide).
+
+## 2026-12-05 (noite) — epsilon 0,30 → 0,05
+
+- Pedido do Max: "coloque 5% de epsilon" (depois da medição acima).
+- `run_dqn.py`: `EPSILON_INICIO, EPSILON_FIM = 0.05, 0.05` (fixo). Nada mais mudou. Treino no pod parado na partida 997 e retomado do checkpoint com o arquivo novo (MD5 2989abe4… igual no Lenovo e no pod). Primeiras partidas (1003–1006): epsilon 0,05, posse 11–18%, 2 chutes em 4 partidas, sem erro. A cópia do Asus (pausado) continua com 0,30.
+- Atenção ao comparar: a memória de repetição recomeçou vazia ao retomar, então "fixo"/"melhores" das primeiras dezenas de partidas são medidos sobre pouca memória. A posse deve subir só por haver menos ações sorteadas (na medição, ~10% → ~16% com a mesma rede); melhora de verdade é o que vier além disso.
+- **Acompanhamento (partida 1270, epsilon 0,05):** posse estável em 14–16% (o efeito direto do epsilon) e chutes subindo: 1 por bloco de 25 antes, 2–7 nos primeiros blocos com 0,05, 10 em cada um dos blocos 1201–1225 e 1226–1250. O bloco 1226–1250 foi o melhor até hoje: 6 gols a favor e 4 vitórias. O seguinte (1251–1270) voltou a 1 gol; ainda é cedo para chamar de tendência. Novos: `scripts/pod_log.ps1` (log do pod; `-Seguir`, `-Resumo`) e `scripts/pod_rede.ps1` (baixa a rede do pod com MD5 conferido).
+- **Acompanhamento (partida 1757): a melhora não se sustentou.** Pico entre 1226 e 1425 (6, 3, 2, 2, 1, 2, 2, 3 gols a favor por bloco; até 12 chutes por bloco; posse até 18,7%). De 1426 a 1757: 0–1 gol por bloco, 1–7 chutes, posse voltando a 12–14%, Q caindo para perto de 0. Os chutes forçados pela regra anti-cera subiram de ~3–8 para 12–21 por bloco (a rede passou a segurar/parar mais). O checkpoint do pico não existe mais (rede.pt é sobrescrito a cada partida).
+- **Histórico de redes (não muda o treino):** no pod, `/workspace/historico.sh` guarda uma cópia de `rede.pt` a cada 100 partidas em `runs/dqn/historico/rede_<partida>.pt` (~30 MB cada; volume com 9,2 GB livres). Primeira: `rede_1700.pt`. Assim, se houver outro pico, dá para voltar a ele.
+- **Acompanhamento (partida 2007):** a piora continuou. De 1776 a 2000: 0–1 gol por bloco, 1–5 chutes, posse de volta a 10,5–13,8% (o mesmo nível de quando o epsilon era 0,30), Q em torno de 0. A parte fixa (8–15%) e as ~36 melhores ações seguem iguais: a rede continua reagindo à situação, mas o que ela aprendeu no pico se perdeu. Nada foi alterado no treino; histórico de redes a cada 100 partidas em `runs/dqn/historico` no pod.
+- **Acompanhamento (partida 2529):** sem recuperação. De 2251 a 2525: 0–1 gol por bloco, 0–5 chutes, posse 8,8–11,2% (abaixo até da fase com epsilon 0,30), Q levemente negativo. Leitura: com epsilon 0,05 a rede viu menos situações novas; depois do pico, a memória de repetição passou a ter quase só as jogadas dela mesma e o aprendizado regrediu. Redes de cada 100 partidas desde a 1700 guardadas no pod (`runs/dqn/historico`). Nada alterado; o pod para sozinho ao completar 8 h.
+- **Acompanhamento (partida 2782): defeito na recompensa voltou com força.** Nenhum gol a favor desde a partida 2525. Partidas com recompensa acima de +30 sem gol: 280 (+146), 404 (+259), 826 (+135), 1372 (+120, placar 0-3), 1395 (+220), 2269 (+138), 2564 (+130) e **2724 (+693, placar 0-0, posse 3%/1%, Q médio 39,7)**. Causa provável: o termo `perseguir` (`chase_ball=10`, `iss_env.py` linha ~862) paga 10 × deslocamento/1856 por passo sem limite; quando a posição do jogador controlado salta (reposicionamento com a bola ainda "em jogo"), um único passo paga vários pontos. Uma partida normal soma de −5 a −15; essas valem dezenas de partidas e puxam o Q para cima de forma errada. Duas delas (1372 e 1395) caíram logo antes do fim do pico. Proposta (não aplicada, espera o Max): limitar o deslocamento contado por passo (ex.: 12 pixels em 4 quadros).
+
+## 2026-12-05 (noite) — limite na perseguição
+
+- Pedido do Max: "Limite a perseguição".
+- **Medição antes de mudar** (4 partidas com ações sorteadas no Lenovo): o jogador controlado anda até ~5 px por passo (mediana), 13 px no percentil 99, 20 px no 99,9; o termo de perseguição por passo fica entre −14 e +19,5 px. Nenhum salto nessas 4 partidas: os saltos que pagaram +693 são raros.
+- **Mudança:** `RewardConfig.chase_step_max` (novo, em `snesrl/envs/iss_env.py`; 0 = sem limite, padrão, então o PPO e o resto não mudam) corta o deslocamento contado por passo em ±chase_step_max pixels. `run_dqn.py`: `chase_step_max=16.0`. Teste com um salto falso de 1000 px em todo passo: sem limite, 300 passos somaram +893; com limite, +13,3 (maior passo +0,21 com os outros termos).
+- **Pod:** treino parado na partida 2822 e retomado do checkpoint com os dois arquivos novos (MD5 864682b9… e 50d66166… iguais no Lenovo e no pod); um único processo de treino rodando, sem erro. Epsilon segue 0,05. A trava de 8 h e a cópia das redes a cada 100 partidas continuam. A cópia do Asus (pausado) não tem essa mudança.
+
+## 2026-12-05 (noite) — RunPod parado, v7 volta ao Asus
+
+- Pedido do Max: "pare no runpod, e traga para o asus".
+- **Pod:** treino parado na partida 3141 (checkpoint 3141, MD5 bce54ab8…); cópia das redes a cada 100 partidas também parada. Baixados para o Lenovo `runs/dqn/rede.pt`, `treino.log`, `historico/rede_1700.pt` … `rede_3100.pt` e a cópia `rede_v7_partida3141_runpod.pt`. Pod `vmu0cku2fs27sf` parado (`podStop`, EXITED; ~3,3 h, ~US$ 0,65). **Não foi apagado**: o volume continua (cobrança pequena de armazenamento). Apagar é decisão do Max.
+- **Resultado do período no pod (770–3141):** com epsilon 0,30 até 997, sem melhora; com 0,05, pico em 1226–1425 (até 6 gols e 4 vitórias num bloco de 25) e depois queda até ~0 gol e posse 9–11%; o limite na perseguição (desde 2822) ainda não mostrou efeito em ~320 partidas.
+- **Asus:** cópias de segurança `snesrl\run_dqn_v7eps30.py.bak`, `snesrl\envs\iss_env.py.bak`, `runs\dqn\rede_partida770_asus.pt`, `runs\dqn\treino_ate770_asus.log`. Copiados `run_dqn.py` (epsilon 0,05, `chase_step_max=16`, `--partidas`, painel), `envs\iss_env.py` (`chase_step_max`), `painel_rede.py`, `rede.pt` (3141) e `treino.log`; MD5 conferido nos quatro. Treino retomado por `C:\snesrl\treino_dqn.ps1`. O PPO e o `status_server` do Asus não foram mexidos.
+- **Asus rodando:** "checkpoint carregado … 3141 partidas", "demos: 14 partidas do Max", partidas 3142 e 3143 sem erro (8–10 s antes de começar a treinar; ~70 s por partida com treino).
+- **Pod `vmu0cku2fs27sf` apagado** (`podTerminate`, a pedido do Max); a conta ficou sem pods. Tudo o que importava já estava no Lenovo e no Asus. `scripts/pod_log.ps1` e `scripts/pod_rede.ps1` só funcionam com um pod novo (`scripts/runpod_create.ps1`).
+
+## 2026-12-06 — memória de repetição 20.000 → 100.000 telas
+
+- **Acompanhamento antes (3141–3932, no Asus):** posse ~10%, 0–2 gols a cada 50 partidas, fixo 5–7%, ~41 melhores ações. Sem evolução.
+- **Diagnóstico:** `MEMORIA = 20_000` telas, uma por passo do ambiente (900 por partida), cabia só ~22 partidas, menos que o intervalo entre dois gols da rede. Um gol do agente saía da memória antes do próximo, e o que ela aprendia com ele se perdia (esquecimento rápido).
+- Pedido do Max: "aumente a memória para 100 mil".
+- **Mudança:** `run_dqn.py`: `MEMORIA = 100_000` (~110 partidas, ~25.000 decisões; 84×84×3 = 21 KB por tela, ~2,1 GB). MD5 c7c867ed… igual no Lenovo e no Asus. Cópia da versão anterior no Asus: `snesrl\run_dqn_mem20k.py.bak` (864682b9…). Nada mais mudou (epsilon 0,05, `chase_step_max=16`, mesmas demos).
+- **Asus:** treino parado na partida 3932 e retomado do checkpoint por `C:\snesrl\asus_reinicia.ps1` (marcador no log). A memória recomeça vazia (não é salva no checkpoint): partidas 3933–3936 sem treino, 3937 em diante treinando, sem erro, ~72 s por partida.
+- **RAM (partida 3939):** python do treino com ~3,0 GB reservados e 0,9 GB em uso; 1,2 GB livres de 7,5 GB. A memória enche em ~110 partidas (~2 h) e vai ocupar mais ~2 GB de RAM física: pode haver paginação e o treino ficar mais lento. Vigiar; se ficar lento demais, voltar para ~60.000.
+- Max perguntou sobre usar a placa de vídeo do Asus: não dá (GT 630M Fermi; o PyTorch atual não aceita). O Pichau (RTX 5060 Ti 16 GB, 31 GB de RAM) serviria, mas o Max decidiu: "Não, fica no Asus".
+
+## 2026-12-06 — v8: sem perseguição, imitação das demos (DQfD), treino no Lenovo
+
+- **Diagnóstico do Q positivo** (pergunta do Max: "se ele quase nunca ganhou, como o Q sai positivo?"). Medido com a rede 4005 em 2 partidas (sementes 11 e 12, ambas 0-0): o retorno real descontado a partir de cada decisão foi **+0,49 e +0,34** (positivo em 91% e 85% das decisões), e a rede previa +0,66 e +0,20. Ou seja, o Q estava certo. Com GAMMA 0,99 por passo, o horizonte é de ~100 passos (~7 s), e nesse prazo o termo **perseguir** (+6,8 e +7,0 por partida, o maior de todos) pagava mais do que os gols e o empate (−5 no último instante) custavam. A rede tinha aprendido a perseguir a bola, não a ganhar.
+- **Treino no Asus parado** na partida 4024 (rede MD5 5f384161…, cópia `runs/dqn/rede_v7_partida4024_asus_comperseguicao.pt` no Lenovo; código anterior em `snesrl/run_dqn_v7_comperseguicao.py.bak`). Nada mais mexido no Asus (PPO e status_server intactos).
+- Pedidos do Max: "melhor tirar essa pontuação de perseguir" e "sim, pause lá no asus e inicie aqui".
+- **Mudanças em `run_dqn.py` (v8):**
+  - `chase_ball = 0` (era 10). Ir na bola passa a valer só pelo que vem depois: roubada, posse, avanço e gol.
+  - **Perda de imitação (DQfD)** em `perda_margem`: nas 8 decisões do Max de cada lote, soma `max_a[Q + folga] − Q(ação do Max)`, separada na direção (com o botão dele) e no botão (com a direção dele). `MARGEM = 0,8`, `PESO_IMITACAO = 1,0`. A perda do Q continua.
+  - **Pré-treino** (`pre_treinar`): 5.000 atualizações só com as demos, antes de jogar, feitas uma vez (marcado no checkpoint como `pre_treino_feito`).
+  - **Log:** `imita dir X% bot Y%` (`medir_concordancia`): em 1.000 decisões das demos, em quantas a melhor ação da rede tem a mesma direção e o mesmo botão que o Max.
+  - Demos regravadas com a recompensa nova em `demos_dqn_v8` (`scripts/demos_para_dqn.py --out demos_dqn_v8`; só as 14 contra a Argentina nível 1; 900/900 passos reproduzidos em todas). Placar delas: 8 gols a favor e 1 contra, 6 vitórias. A recompensa agora vai de −15,9 a +34,8. `demos_dqn` (com 184 arquivos de nível 5, todos sem nenhum botão apertado) não é mais usada.
+- **Antes da mudança** (rede 4024): concordância de 35% na direção e 55% no botão; perda de margem 1,72.
+- **Lenovo:** Ryzen 7 7735HS (16 threads), 13,7 GB de RAM. O treino roda pelo `scripts/treino_lenovo.ps1` (sem janela, prioridade BelowNormal) e a saída vai para `runs/dqn/treino_atual.log` (erros em `treino_erros.log`). Epsilon segue 0,05, memória de 100 mil telas, GAMMA 0,99 (mudar uma coisa de cada vez; aumentar para 0,997 se ela tiver bola mas não pensar em gol).
+
+## 2026-12-06 — v8: gamma 0,99 → 0,997
+
+- **Acompanhamento da v8 (4025–4180, sem perseguição e com imitação):**
+  - posse do Brasil subiu de ~10% (v7) para ~30–40% logo após o pré-treino, depois caiu e se estabilizou em ~21%;
+  - chutes subiram de ~2 para 5–6 por bloco de 25;
+  - fixo caiu de 53% para ~17–24%;
+  - concordância com as demos de 99–100%;
+  - gols: 1 a favor em ~155 partidas, ~14–15 contra por bloco;
+  - ~19–22 s por partida no Lenovo.
+- **Exibições:** rede 4030: posse ~30%, 0 gol. Rede 4067: 1-1 numa partida, posse média 28%. Rede 4162: posse 21%, 1 chute em 5 partidas. A rede vai na bola, mas não sabe o que fazer com ela.
+- **Partidas repetidas:** as sementes 4162 e 4164 deram partidas idênticas (o mesmo vale para 4030/4031 e 4032/4033 numa exibição anterior). O jogo pode ter poucos começos possíveis; investigar depois, porque isso reduz a variedade do treino.
+- Pedido do Max: "sim, mude o gamma para 0,997".
+- **Mudança:** `GAMMA = 0,997` por passo do ambiente. O horizonte efetivo vai de ~100 passos (~7 s) para ~333 (~22 s): um gol a 20 s pesa 0,997³⁰⁰ ≈ 40% em vez de 5%. O valor do Q deve crescer em módulo. As demos são carregadas de novo ao retomar, então o desconto delas já sai com o gamma novo.
+- **Treino:** parado na partida 4180 (cópia `runs/dqn/rede_v8_gamma099.pt`) e retomado do checkpoint; o pré-treino não se repete (marcado no checkpoint). As partidas 4181 e 4182 rodaram sem erro. A saída da v8 até a 4180 foi acrescentada ao fim do `runs/dqn/treino.log`, com um marcador.
+
+## 2026-12-06 — v9: replay prioritário (PER) e potencial da posição da bola
+
+- **Avaliação antes de mudar** (pedido do Max: "parece que a IA não tá aprendendo; verifique se é necessário outra implementação e seguir do zero"). 20 partidas fixas (sementes 900000–900019), epsilon 0:
+
+  | Rede | Gols | V/E/D | Posse BRA | Chutes |
+  |---|---|---|---|---|
+  | v7, partida 4024 (com perseguição) | 0-11 | 0/12/8 | 11,6% | 3 |
+  | v8, partida 4180 (gamma 0,99) | 0-13 | 0/8/12 | 22,2% | 9 |
+  | **v8, partida ~4600 (gamma 0,997)** | **2-3** | **2/15/3** | 13,6% | 4 |
+
+  **A rede está aprendendo**, sobretudo a defender: sofreu 3 gols contra 11–13 das outras e teve só 3 derrotas em 20. No treino isso não aparece porque o epsilon 0,05 (ações aleatórias) piora muito o resultado. Recomeçar do zero jogaria fora esse aprendizado.
+- **Gols no treino por fase:** v7 com eps 0,3: 1 gol a cada 200 partidas; v7 com eps 0,05: 1/29 (o pico); v7 depois: 1/101; v8: 1/64. Vitórias: 4 em 576 partidas da v8.
+- **Por que ela "não aprende com as vitórias":**
+  1. Sorteio uniforme: um gol é 1 decisão entre ~25.000 na memória; cada decisão é sorteada ~24 vezes na vida e, com n-step 3, só as 3 decisões antes do gol recebem o valor real (o resto depende de estimativas encadeadas). Um gol a cada ~60 partidas quase não pesa.
+  2. Nenhum sinal entre "tenho a bola" e "gol": `ball_progress` 0,1 por campo (o gol vale +10).
+- Pedido do Max: "quando terminar a avaliação, faça a implementação que achar necessária".
+- **Mudanças (v9):**
+  - **Replay prioritário (PER)** em `Memoria`: a chance de sortear uma decisão é proporcional a (|erro do Q| + eps)^0,6, com peso de importância (beta 0,6) na perda. Decisão nova entra com a prioridade máxima. Demos com bônus de prioridade 0,1 (como no DQfD). As medições (fixo, concordância) usam sorteio uniforme. Constantes: `PRIORITARIO`, `PER_ALFA`, `PER_BETA`, `PER_EPS`, `PER_EPS_DEMOS`.
+  - **Potencial da posição da bola** em `iss_env.py` (`ball_potential`, `potential_gamma`; padrão 0, o PPO não muda): `k·(γ·φ(depois) − φ(antes))`, com φ = posição da bola rumo ao gol adversário (0 a 1) quando a posse é do Brasil (bola solta conta para quem a teve por último) e a bola está em jogo; φ do estado final = 0. Não muda qual é a melhor política (Ng et al., 1999), só antecipa o sinal de levar a bola ao gol. `run_dqn.py`: `ball_potential=3`, `potential_gamma=0,997` (conferido igual a GAMMA). Teste com ações sorteadas: −0,5 e −0,8 por partida no total (quase só o desconto).
+  - Demos regravadas em `demos_dqn_v9` (900/900 passos nas 14).
+  - Cópias: `snesrl/run_dqn_v8.py.bak`, `snesrl/envs/iss_env_v8.py.bak`, `runs/dqn/rede_v8_final.pt` (partida 4626).
+- **Treino:** retomado do checkpoint 4626 no Lenovo; partidas 4627–4632 sem erro, ~19 s por partida com treino. Epsilon segue 0,05 (só o Max muda).
+- Partidas idênticas com sementes diferentes de novo (4628 = 4632). Pendente investigar.
+- **Partidas repetidas, investigado:** não é defeito. O `reset` sorteia só 2 estados iniciais (saída do Brasil ou da Argentina) × 31 esperas iniciais (0 a 30 passos), ou seja, 62 começos possíveis. Sem epsilon (exibição, avaliação) a rede é determinística, então duas sementes que caem no mesmo começo dão a mesma partida. No treino o epsilon 0,05 já faz as partidas divergirem. Nada alterado.
+- **Avaliação fixa** (20 sementes, epsilon 0, `scripts/avaliar_dqn.py`) passa a ser a medida principal de progresso, porque o resultado do treino é muito afetado pelo epsilon. Repetir a cada ~150 partidas.
+- **Avaliação fixa da v9, partida 4775** (~150 partidas depois da mudança): gols 1-6, V/E/D 1/14/5, posse 16,8%, 5 chutes. A v8 final (~4600) tinha feito 2-3, 2/15/3, 13,6%, 4 chutes. Em 20 partidas a diferença está dentro do ruído: um pouco mais de posse e chutes, um pouco mais de gols sofridos. Treino 4676–4775: 1-55, posse 14,8%, 6 chutes (igual à v8). Ainda sem efeito claro; nada alterado. Próxima avaliação por volta da partida 4925.
+- **Avaliação fixa da v9, partida 4925:** gols 0-7, V/E/D 0/13/7, posse 16,8%, **0 chutes**. Pior que a 4775 (1-6) e que a v8 final (2-3). Treino 4776–4925: 1-89, posse 13,3%, 11 chutes. Em ~300 partidas, o PER e o potencial não melhoraram o ataque.
+- **Mudança:** `N_PASSOS` 3 → 6 (~1,6 s de recompensa real antes da estimativa), para o valor do gol e do avanço voltar mais rápido pelas decisões. O resto da v9 continua. Cópia `runs/dqn/rede_v9_nstep3.pt` (partida 4932); treino retomado do checkpoint.
+- **Avaliação fixa, partida 5080** (n-step 6 há ~150 partidas): gols **0-15**, V/E/D 0/10/10, posse 14,6%, 4 chutes. Treino 4933–5080: 3-84, posse 14,2%, 23 chutes (mais chutes que antes, mas a defesa desabou).
+- **Sequência das avaliações desde a v9:** 4626 (v8 final) 2-3 → 4775 1-6 → 4925 0-7 → 5080 0-15. A defesa piorou a cada avaliação depois da v9, sem ganho no ataque. **v9 desfeita.**
+- **Mudança:** volta à configuração da v8: `PRIORITARIO = False`, `ball_potential = 0`, `N_PASSOS = 3`, demos de `demos_dqn_v8`. O código do PER e do potencial fica, desligado. Pesos de volta para a rede v8 final (`rede_v8_final.pt`, partida 4626), com a contagem de partidas e decisões continuando de 5088 (cópia da última v9 em `runs/dqn/rede_v9_final.pt`). A memória de repetição recomeça vazia. Próxima avaliação por volta da partida 5240, para ver se a v8 retomada mantém ou melhora o 2-3.
+
+## Avaliação 5240 da v8 retomada e v8c: taxa de aprendizado 3e-5 (2026-12-06)
+
+**Avaliação fixa** (20 seeds, epsilon 0):
+
+| Rede | Gols | V/E/D | Posse | Chutes |
+|---|---|---|---|---|
+| `rede_v8b_5240.pt` (v8 retomada, partida 5240) | 0-18 | 0/9/11 | 19,1% | 1 |
+| `rede_v8_final.pt` (v8, partida 4626), reavaliada | 8-10 | 2/14/4 | 17,5% | 9 |
+
+- **Treino 5089-5246:** 158 partidas, gols 0-91, posse média 17,1%, 13 chutes.
+- **O que isso mostra:** voltar à configuração v8 não segurou a política. Com a mesma configuração do v8, os pesos v8 final se degradaram em cerca de 150 partidas. A queda do v9 não foi só culpa do PER, do termo de potencial ou do n-step: a política deriva com o treino.
+- **Pista:** `rede_v8_final.pt` é a melhor rede já avaliada.
+  - A `rede_aval_atual.pt`, de poucas partidas antes, deu 2-3.
+  - A diferença entre checkpoints vizinhos é grande.
+  - Ou seja, a política oscila muito de um checkpoint para outro.
+
+**Mudanças (v8c):**
+- `TAXA_APRENDIZADO`: 1e-4 → 3e-5, para mudar a política mais devagar e reduzir a deriva.
+- Ao carregar um checkpoint, a taxa do código passa a valer. Antes, valia a taxa gravada no estado do Adam.
+- Treino retomado dos pesos `rede_v8_final.pt`, com os contadores mantidos (partida 5255, decisão 1182375).
+- A rede anterior foi guardada em `rede_v8b_final.pt`; o código anterior, em `run_dqn_v8b.py.bak`.
+
+**Próximo passo:**
+- Avaliação fixa na partida ~5400.
+- Se a rede piorar de novo em relação a 8-10, a próxima medida é guardar o melhor checkpoint por avaliação periódica e voltar a ele.
+
+## Avaliação 5350 da v8c e v8d: avaliação fixa automática e melhor rede (2026-12-06)
+
+**Avaliação fixa de `rede_v8c_5350.pt`** (cerca de 95 partidas depois da retomada da v8 final):
+- resultado: gols 2-8, V/E/D 2/10/8, posse 15,4%, 5 chutes;
+- treino v8c, 101 partidas: gols 6-59, posse 14,5%, 16 chutes.
+
+**Leitura:**
+- A taxa 3e-5 freou a deriva, mas não a evitou: a rede caiu de 8-10 para 2-8. A v8b, com taxa 1e-4, tinha caído para 0-18.
+- O treino online afasta a rede da melhor política. Sem uma guarda, a rede que fica no fim é sempre pior do que a melhor que já passou.
+
+**Mudanças (v8d), em `run_dqn.py`:**
+- **Avaliação automática:** `avaliar_fixo(rede, env)` faz a mesma avaliação de `scripts/avaliar_dqn.py`. O treino a roda a cada `AVALIAR_CADA = 100` partidas e imprime uma linha `avaliacao partida N: ...` no log. Ela leva cerca de 5 min.
+- **Nota da avaliação:** `nota_avaliacao` ordena por saldo de gols, depois gols feitos, depois chutes.
+- **Melhor rede:** quando a nota supera a melhor até então, a rede é salva em `runs/dqn/rede_melhor.pt`. A melhor avaliação também fica gravada no checkpoint (`melhor_aval`).
+- **Volta automática:** se o saldo de gols da avaliação ficar `VOLTAR_SE_PIOR = 8` ou mais abaixo do melhor, a rede e a rede alvo voltam aos pesos de `rede_melhor.pt`. O otimizador e a memória continuam os mesmos.
+- **Ponto de partida da guarda:**
+  - `rede_melhor.pt` recebeu os pesos da v8 final, com a avaliação 8-10.
+  - O treino seguiu dos pesos atuais da v8c, a partir da partida 5359. A diferença de saldo era 4, então não voltou.
+- **Backup:** `run_dqn_v8c.py.bak`.
+
+**Observação:** ao juntar `treino_atual.log` em `treino.log`, as linhas `avaliacao` ficam de fora, porque o filtro pega só as linhas que começam com `partida`. O resultado de cada avaliação vai anotado aqui.
+- **Avaliação automática, partida 5400:** gols 0-15, V/E/D 0/8/12, posse 14,4%, 5 chutes.
+  - A guarda funcionou: a rede voltou aos pesos da melhor (8-10).
+  - A avaliação levou 90 s, menos que os ~5 min estimados.
+  - A deriva continua rápida: a rede caiu de 2-8 (partida 5350) para 0-15 (partida 5400) em cerca de 50 partidas, mesmo com taxa 3e-5.
+
+## v10: EMA dos pesos, lote 64 e recompensa por faixas do campo (2026-12-06, partida 5439)
+
+**Pesquisa feita antes**, a pedido do Max. Fontes:
+- Google Research Football: arXiv 1907.11180 e 2309.12951;
+- Implementing the DQN: arXiv 1711.07478;
+- Policy Churn: Schaul et al., 2022, arXiv 2206.00730;
+- CHAIN: arXiv 2409.04792;
+- DQfD: arXiv 1704.03732.
+
+O que a pesquisa diz:
+- **Volume de jogo:** no Google Research Football, o DQN precisou de cerca de 20 milhões de passos para vencer o adversário fácil. Nós estamos em cerca de 5 milhões.
+- **Quedas são esperadas:** no DQN, quedas depois de aprender são comuns ("esquecimento catastrófico"). A solução dos autores originais é guardar a melhor rede por avaliação, o que a v8d já faz.
+- **Policy churn:** a ação gulosa do DQN muda em cerca de 10% das situações a cada atualização. A causa provável são atualizações com muita variância.
+- **Recompensa CHECKPOINT:** 10 faixas, +0,1 cada, uma vez por partida. Ajuda muito o PPO e o IMPALA, mas pouco o DQN.
+
+**Confirmação aqui:**
+- A avaliação fixa é determinística: `rede_v8_final.pt` deu 8-10 três vezes.
+- Mesmo assim, a rede que tinha acabado de voltar para a melhor, com 3 partidas de treino por cima (cerca de 675 atualizações, taxa 3e-5), deu 0-10 numa avaliação de teste.
+- Ou seja, a oscilação é enorme e rápida: é o policy churn.
+
+**Mudanças:**
+- **A. Média móvel dos pesos (EMA, Polyak).**
+  - `ema = 0,9998·ema + 0,0002·rede` a cada atualização, o que equivale a cerca de 5000 atualizações, ou cerca de 22 partidas.
+  - A avaliação automática e `rede_melhor.pt` usam a EMA.
+  - O agente continua jogando com a rede de treino.
+  - Quando a avaliação manda voltar, a rede, a rede alvo e a EMA recebem a melhor.
+  - A EMA vai para o checkpoint (`"ema"`).
+- **B. Lote maior.** `LOTE` passou de 32 para 64 e `LOTE_DEMOS` de 8 para 16, mantendo 25% de demos. Objetivo: menos variância por atualização.
+- **C. Faixas do campo adversário** (`checkpoint=1.0`, `checkpoint_regions=10` no `RewardConfig` de `iss_env.py`).
+  - O campo de ataque, do meio ao gol, é dividido em 10 faixas. A divisão usa `attack_x`, e não a distância euclidiana ao gol como no Google.
+  - Paga +1 na primeira posse do Brasil em cada faixa, por partida. A posse precisa ser real, com a bola em jogo.
+  - Um gol do Brasil paga as faixas que ainda faltam.
+  - O total é 10, o mesmo que um gol, na mesma proporção do Google.
+  - O termo aparece como `faixas` em `reward_terms`.
+- **Demos:** regravadas em `demos_dqn_v10`, com 900/900 passos reproduzidos em todas. A recompensa delas agora vai de −9,9 a +63,8.
+- **Ponto de partida:** o treino retomou dos pesos da melhor rede (v8 final, 8-10), na partida 5439. A rede anterior ficou em `rede_v8d_final.pt`.
+- **Backups:** `run_dqn_v8d.py.bak` e `iss_env_v8c.py.bak`.
+- **Custo:** a partida sobe de cerca de 19 s para algo entre 25 e 30 s, por causa do lote 64. Ainda falta medir sem nada rodando em paralelo.
+- **Avaliação v8d na partida 5400:** 0-15. A guarda voltou para a melhor (8-10).
+
+## v10b: avaliação nos 60 começos, sem volta automática, lote 32 (2026-12-06, partida 5571)
+
+**Avaliação automática na partida 5500 (v10, EMA):** gols 0-11, V/E/D 0/9/11, 7 chutes. A guarda voltou de novo para a "melhor" (8-10).
+
+**Suspeita:** o 8-10 foi sorte, o maior entre cerca de 10 checkpoints avaliados com só 20 partidas cada.
+- Uma partida só pode começar de 2 × 30 = 60 jeitos: os 2 pontapés iniciais × 1 a 30 quadros parados (0 e 1 quadro dão o mesmo começo).
+- As 20 sementes repetiam começos.
+- Para testar, criei a avaliação em todos os 60 começos:
+  - `avaliar_fixo` foi reescrita;
+  - `ISSEnv.reset` aceita `options={"noops": n}`;
+  - `scripts/avaliar_dqn.py` foi refeito, agora em cima de `avaliar_fixo`.
+
+**Resultado nos 60 começos:**
+
+| Rede | 20 sementes | 60 começos | V/E/D | Chutes | Saldo |
+|---|---|---|---|---|---|
+| `rede_v9_4775.pt` | 1-6 | 4-24 | 3/37/20 | 8 | −20 |
+| `rede_v8_final.pt` | 8-10 | 9-33 | 1/39/20 | 18 | −24 |
+| `rede_aval_atual.pt` | 2-3 | 3-28 | 2/34/24 | 8 | −25 |
+| `rede_v8c_5350.pt` | 2-8 | 5-32 | 2/32/26 | 13 | −27 |
+| `rede_v8b_5240.pt` | 0-18 | 1-32 | 0/35/25 | 11 | −31 |
+| `rede_v8_gamma099.pt` | 0-13 | 1-35 | 1/26/33 | 23 | −34 |
+
+**Leitura:**
+- Todas as redes estão na mesma faixa: cerca de 0,1 gol feito e 0,5 gol sofrido por partida.
+- As "quedas" medidas com 20 sementes (8-10 → 0-18, 2-8 → 0-15) eram, em boa parte, ruído da amostra pequena e o efeito de escolher o maior valor ("maldição do vencedor").
+- Não havia uma política boa sendo destruída pelo treino: o agente ainda não aprendeu a atacar em nenhum momento.
+- A volta automática para a "melhor" travava o treino num checkpoint de sorte.
+- O "policy churn" existe, mas o tamanho dele na nossa medida estava inflado pelo ruído.
+
+**Mudanças (v10b):**
+- **Avaliação automática** a cada 100 partidas, agora nos 60 começos. Leva cerca de 5 min sozinha e mais com o treino em paralelo.
+- **Sem volta automática:** `VOLTAR_SE_PIOR = 0`. A melhor rede continua sendo salva em `rede_melhor.pt`, usando a EMA.
+- **Lote de volta a 32** (8 de demos). O lote 64 dobrava o tempo da partida, de 19 s para cerca de 40 s, e a motivação dele (oscilação da política) era sobretudo ruído de medida.
+- **Mantidos:** a EMA dos pesos (custo quase zero) e a recompensa por faixas, em teste.
+- **Referência de melhor:** `rede_melhor.pt` passou a ser a `rede_v9_4775.pt`, com saldo −20 nos 60 começos.
+  - A referência anterior está guardada em `rede_melhor_v8final_ref.pt`.
+  - O treino seguiu dos pesos atuais da v10, guardados em `rede_v10_final.pt`.
+  - Contagem na retomada: partida 5571.
+- **Backup do código:** `run_dqn_v10.py.bak`.
+- **Atenção:** as avaliações de 20 sementes anotadas antes desta seção não são comparáveis com as de 60 começos.
+- **Avaliação automática na partida 5600** (v10b, EMA, 60 começos): gols 3-34, V/E/D 1/31/28, posse 20,0%, 24 chutes. Saldo −31; a melhor segue a v9 4775 (−20). Levou 242 s.
+  - Comparada com as redes antigas: mais posse e mais chutes, que é o que a recompensa por faixas empurra. Ainda sem gols.
+- **Avaliação automática na partida 5700** (60 começos): gols 5-23, V/E/D 3/36/21, posse 18,3%, 20 chutes. Saldo −18.
+  - É a nova melhor; supera a v9 4775 (−20). Cópia em `rede_v10b_5700.pt`.
+  - É a primeira vez que a EMA com faixas fica à frente das redes antigas. A melhora é pequena: 2 gols de saldo, dentro do que pode ser ruído.
+- **Avaliação automática na partida 5800** (60 começos): gols 3-22, V/E/D 2/38/20, posse 19,4%, 18 chutes. Saldo −19.
+  - A melhor segue a da partida 5700 (−18).
+  - As duas últimas ficaram estáveis em −18/−19. A v10b se mantém no topo da faixa antiga (−20 a −34) e chuta mais do que as redes antigas (18 a 24 chutes contra 8 a 23).
+- **Avaliação automática na partida 5900** (60 começos): gols 2-32, V/E/D 0/33/27, posse 20,1%, 22 chutes. Saldo −30.
+  - A melhor segue a da partida 5700 (−18).
+  - Série v10b: 5600 −31, 5700 −18, 5800 −19, 5900 −30.
+  - Não há tendência clara. Mesmo com 60 partidas, redes vizinhas variam mais de 10 gols de saldo.
+  - O ataque não sai de 2 a 5 gols por 60 partidas.
+- **Avaliação automática na partida 6000** (60 começos): gols 7-19, V/E/D 3/43/14, posse 17,0%, 14 chutes. Saldo −12.
+  - É a nova melhor e o melhor saldo já medido nos 60 começos. Cópia em `rede_v10b_6000.pt`.
+  - Série v10b: −31, −18, −19, −30, −12.
+  - Ainda oscila muito, mas três das cinco avaliações ficaram acima de todas as redes antigas (a melhor delas tinha −20).
+- **Avaliação automática na partida 6100** (60 começos): gols 4-23, V/E/D 0/42/18, posse 17,2%, 23 chutes. Saldo −19.
+  - A melhor segue a da partida 6000 (−12).
+  - Série v10b: −31, −18, −19, −30, −12, −19. Média −21,5.
+  - As redes antigas tinham média −27 (de −20 a −34).
+  - Ganho pequeno e consistente: menos gols sofridos e mais chutes. O ataque ainda converte pouco.
+- **Avaliação automática na partida 6200** (60 começos): gols 8-22, V/E/D 3/41/16, posse 16,7%, 21 chutes. Saldo −14.
+  - É o maior número de gols feitos até agora. A melhor segue a da partida 6000 (−12).
+  - Série v10b: −31, −18, −19, −30, −12, −19, −14.
+  - Média das últimas 3: −15.
+- **Avaliação automática na partida 6300** (60 começos): gols 15-18, V/E/D 6/45/9, posse 15,2%, 24 chutes. Saldo −3.
+  - É a nova melhor, de longe. Cópia em `rede_v10b_6300.pt`.
+  - Primeira vez com mais vitórias (6) do que um terço das derrotas (9), e o dobro de gols de qualquer avaliação anterior.
+  - Série v10b: −31, −18, −19, −30, −12, −19, −14, −3.
+  - Tendência clara de melhora desde a partida 6000.
+- **Avaliação automática na partida 6400** (60 começos): gols 7-29, V/E/D 0/41/19, posse 15,0%, 28 chutes. Saldo −22.
+  - A melhor segue a da partida 6300 (−3).
+  - Série v10b: −31, −18, −19, −30, −12, −19, −14, −3, −22.
+  - A oscilação entre redes vizinhas continua grande; o −3 pode ter sido um pico.
+  - A média das últimas 4 é −14, contra −27 das redes antigas.
+  - O número de chutes sobe (28, o maior até agora).
+- **Avaliação automática na partida 6500** (60 começos): gols 8-37, V/E/D 0/33/27, posse 16,3%, 29 chutes. Saldo −29.
+  - A melhor segue a da partida 6300 (−3).
+  - Série v10b: −31, −18, −19, −30, −12, −19, −14, −3, −22, −29.
+  - Depois do pico em 6300, duas quedas seguidas.
+  - Os chutes continuam subindo (24 → 28 → 29) e os gols feitos se mantêm (7 a 8), mas os gols sofridos subiram (18 → 29 → 37).
+  - Hipótese: a recompensa por faixas empurra para o ataque e a defesa fica descoberta.
+  - Ação: esperar mais uma avaliação (6600). Se seguir abaixo de −20, testar faixas com peso menor (0,5).
+- **Avaliação automática na partida 6600** (60 começos): gols 17-33, V/E/D 3/42/15, posse 16,4%, 27 chutes. Saldo −16.
+  - São 17 gols feitos, o maior número até agora. A melhor segue a da partida 6300 (−3).
+  - O saldo ficou acima do limite de −20, então as faixas continuam com peso 1,0.
+  - Série de gols feitos desde 6000: 7, 4, 8, 15, 7, 8, 17. O ataque melhora.
+  - Os gols sofridos seguem altos (29 a 37 nas três últimas). Vale acompanhar se a defesa volta.
+- **Avaliação automática na partida 6700** (60 começos): gols 17-23, V/E/D 5/45/10, posse 14,8%, 30 chutes. Saldo −6.
+  - É a segunda melhor da série. A melhor segue a da partida 6300 (−3).
+  - Série v10b: −31, −18, −19, −30, −12, −19, −14, −3, −22, −29, −16, −6.
+  - Média das últimas 5: −15. Gols feitos nas duas últimas: 17 e 17.
+  - Checkpoint completo da partida 6700 guardado em `rede_v10b_6700_ck.pt` (rede de treino mais EMA).
+- **Avaliação automática na partida 6800** (60 começos): gols 18-33, V/E/D 2/42/16, posse 15,3%, 33 chutes. Saldo −15.
+  - Recorde de gols feitos (18) e de chutes (33). A melhor segue a da partida 6300 (−3).
+  - Gols feitos nas três últimas: 17, 17, 18. O ataque está firme.
+  - Gols sofridos nas três últimas: 33, 23, 33. A defesa oscila.
+- **Avaliação automática na partida 6900** (60 começos): gols 13-29, V/E/D 4/38/18, posse 13,3%, 26 chutes. Saldo −16.
+  - A melhor segue a da partida 6300 (−3).
+  - Série desde 6300: −3, −22, −29, −16, −6, −15, −16. Média −15.
+  - Média do ataque: 13 gols feitos e 29 sofridos por 60 partidas, contra 2 a 8 gols feitos antes da partida 6300.
+  - Parece um patamar: o ataque melhorou e se mantém, e a defesa continua sofrendo cerca de 0,5 gol por partida.
+- **Avaliação automática na partida 7000** (60 começos): gols 22-33, V/E/D 4/41/15, posse 13,8%, 33 chutes. Saldo −11.
+  - Recorde de gols feitos: 22, contra 2 a 8 antes da partida 6300. A melhor segue a da partida 6300 (−3).
+  - Gols feitos desde 6600: 17, 17, 18, 13, 22. O ataque continua subindo.
+  - Gols sofridos desde 6600: 33, 23, 33, 29, 33. A defesa está parada perto de 30 por 60 partidas.
+  - **Próximo passo** (se as avaliações de 7100 e 7200 seguirem iguais): dar mais peso à defesa, subindo o gol sofrido de −5 para −10, simétrico ao gol feito.
+
+## v11: defesa — punições maiores para perder a bola e sofrer gol (2026-12-07, partida 7059)
+
+**Motivo:**
+- O Max assistiu à rede (EMA, partida 7045) e viu que ela "chuta bola pra trás, chuta bola pra lateral".
+- As avaliações confirmam: o ataque subiu para 13 a 22 gols por 60 partidas, mas a defesa ficou parada em cerca de 30 gols sofridos por 60 partidas.
+- Na recompensa, perder a bola quase não custava nada perto do que o ataque paga:
+  - lateral cedido: −0,1;
+  - escanteio cedido: −0,1;
+  - perder a bola: −0,2;
+  - gol sofrido: −5;
+  - do outro lado: gol feito +10 e faixas até +10.
+
+**Mudanças (`RECOMPENSA` em `run_dqn.py`):**
+
+| Termo | Antes | Agora |
+|---|---|---|
+| `goal_against` (gol sofrido) | −5 | −10 (simétrico ao gol feito) |
+| `corner_against` (escanteio cedido) | −0,1 | −1,0 |
+| `throw_in_against` (lateral cedido) | −0,1 | −0,5 |
+| `steal_against` (perder a bola) | −0,2 | −0,5 |
+
+- **Demos:** regravadas em `demos_dqn_v11`, 14 de 14 com 900/900 passos.
+- **Retomada:** dos pesos e da EMA atuais, na partida 7059. Os mesmos pesos estão guardados em `rede_v10b_final.pt`; o código anterior, em `run_dqn_v10b.py.bak`.
+- **Melhor rede:** `rede_melhor.pt` segue sendo a da partida 6300 (15-18). A avaliação conta gols, não recompensa, então continua comparável.
+- **Medida de sucesso:** gols sofridos nos 60 começos abaixo de cerca de 25, sem derrubar os gols feitos (13 a 22).
+- **Avaliação automática na partida 7100** (v11, 41 partidas depois da mudança; 60 começos): gols 11-27, V/E/D 2/41/17, posse 12,9%, 21 chutes. Saldo −16.
+  - Ainda cedo para medir o efeito: a EMA de cerca de 22 partidas mal absorveu a recompensa nova.
+  - Gols sofridos 27, abaixo da média de cerca de 30 da v10b.
+- **Pausa** (pedido do Max): treino parado no Lenovo depois da avaliação da partida 7100.
+  - Para retomar: `powershell -ExecutionPolicy Bypass -File scripts/treino_lenovo.ps1`. O treino continua do `rede.pt`, com pesos, EMA e contadores.
+- **Retomada** (pedido do Max, 2026-12-07): treino reiniciado no Lenovo a partir da partida 7108 (pid 5188), v11 sem mudanças.
+- Avaliação 7200 (v11): 9-27, V/E/D 4/38/18, posse 13,1%, 22 chutes. A defesa segue em 27 gols sofridos (igual a 7100) e o ataque caiu abaixo da faixa 13-22. A melhor continua sendo a 6300 (15-18). Decisão: esperar a 7300 antes de mexer.
+- Avaliação 7300 (v11): 14-28, V/E/D 3/43/14, posse 13,8%, 29 chutes. O ataque voltou à faixa (14 gols), mas a defesa não melhorou: 27, 27, 28 gols sofridos nas três avaliações da v11, contra ~30 na v10b. O critério da v11 (menos de ~25 sofridos) não foi atingido. Decisão: manter a v11 rodando, porque não piorou nada, e não aumentar mais as penalidades, porque o sinal de recompensa sozinho não está ensinando defesa. Próxima alavanca: demos de defesa (Max jogando).
+- Avaliação 7400 (v11): 22-38, V/E/D 4/37/19, posse 12,5%, 29 chutes, 435 s (PC carregado). O ataque está no melhor nível já medido (22), mas a defesa piorou (38 sofridos). Os jogos ficaram mais abertos. A melhor continua sendo a 6300 (15-18), pelo saldo. Sem mudanças por enquanto.
+- **Pausa** (pedido do Max): treino parado na partida 7438, com o checkpoint salvo em `rede.pt`. Para retomar, rodar `scripts/treino_lenovo.ps1`.
+- **Retomada** (pedido do Max, 2026-12-08): treino reiniciado no Lenovo a partir da partida 7439 (pid 50528). A v11 segue sem mudanças.
+- Avaliação 7500 (v11): 7-26, V/E/D 1/41/18, posse 13,5%, 16 chutes.
+  - Resumo da v11 (5 avaliações): 11-27, 9-27, 14-28, 22-38, 7-26. Média de ~13 a favor e ~29 contra.
+  - Punir a perda de bola não melhorou a defesa.
+
+## v12 — recompensa por roubada ativa (2026-12-08, partida 7506)
+- **Motivo:** a v11 tentou ensinar defesa só com punições, e não funcionou. A posse segue em ~13%, porque o time quase nunca recupera a bola. A v12 passa a dar um prêmio claro por recuperar a bola.
+- **Mudanças:**
+  - `steal_active` (roubada feita pelo jogador controlado): de 0 para **1,5**. O detector já existia no `iss_env` e é usado pelo PPO, que usa 2,5.
+  - `steal` (roubada sem mérito, como o goleiro pegar a bola): de 0,2 para 0,3.
+  - Demos regeradas em `demos_dqn_v12`: as 14 reproduziram 900/900. `PASTA_DEMOS` agora aponta para elas.
+- **Backups:** `run_dqn_v11.py.bak` e `runs/dqn/rede_v11_final.pt`, com os pesos na partida 7506.
+- **Critério de sucesso:** posse acima de 15% e menos de ~25 gols sofridos nas avaliações 7600 a 7800.
+- Avaliação 7600 (v12, 94 partidas depois da mudança): 13-40, V/E/D 3/32/25, posse 14,2%, 31 chutes. A defesa piorou (40 sofridos). Pode ser que o prêmio por roubada leve o time a dar botes e abrir espaço. Ainda é cedo. Regra: se a 7700 também sofrer 35 gols ou mais, volto as recompensas da v11.
+- Avaliação 7700 (v12): 18-34, V/E/D 0/46/14, posse 14,7%, 26 chutes. Ficou abaixo do limite de 35 sofridos, então a v12 continua. Sinais: a posse sobe aos poucos (13,5 -> 14,2 -> 14,7) e o ataque foi bem (18). A defesa ainda está longe da meta de 25. A decisão final fica para a 7800.
+- Avaliação 7800 (v12): 14-39, V/E/D 3/36/21, posse 14,8%, 29 chutes.
+  - Resumo da v12 (3 avaliações): 13-40, 18-34, 14-39. Média de ~15 a favor e ~38 contra.
+  - A posse subiu pouco (14,5% contra 13,5%) e a defesa ficou bem pior que na v11 (~29 contra). Conclusão: o prêmio por roubada fez o time dar mais botes e abrir espaço.
+
+## v12b — volta à v11 (2026-12-08, partida 7801)
+- **Revertido:** o código voltou ao `run_dqn_v11.py.bak` (`steal` 0,2, `steal_active` 0, `demos_dqn_v11`).
+- **Pesos:** `rede.pt` recebeu os pesos e a EMA de `rede_v11_final.pt` (partida 7506), descartando as 295 partidas da v12. Os contadores (`partida` 7801, `decisao`) e `melhor_aval` foram mantidos.
+- **Backups da v12:** `run_dqn_v12.py.bak` e `runs/dqn/rede_v12_final.pt`.
+- **Lição:** mexer na recompensa não está ensinando defesa. Foram três tentativas: v11 com punições, v12 com prêmio por roubada, e as penalidades de lateral e escanteio. Próximos passos possíveis: demos de defesa, ou deixar a v11 treinar mais tempo, já que o GRF precisou de ~20M passos e estamos em ~7M.
+- Avaliação 7900 (v12b = v11, 94 partidas depois da volta): 9-35, V/E/D 2/31/27, posse 14,3%, 28 chutes. Saldo −26.
+  - Desde a 6300, o saldo oscila entre −6 e −29, com média de ~−17 em todas as versões. Uma avaliação isolada não diz muito.
+  - A política está num platô. Sem mudanças: deixo treinar e julgo pela média de várias avaliações.
+- Avaliação 8000 (v12b = v11): 4-41, V/E/D 0/28/32, posse 12,8%, 21 chutes. Saldo −37, o pior já medido.
+  - Desde a volta à v11, os saldos foram −26 e −37: a rede piora com o treino.
+  - O Q médio caiu de ~−1,5 para ~−2,5, um sinal de que as recompensas da v11 (mais punições) puxam os valores para baixo.
+
+## v13 — volta à v10b a partir da rede da partida 6300 (2026-12-08, partida 8001)
+- **Motivo:** a 6300 (15-18) é o melhor ponto medido. Na v10b, depois dela, o saldo médio foi ~−16, bem melhor que o ~−30 atual.
+- **Código:** voltou ao `run_dqn_v10b.py.bak` (`goal_against` 5, `corner_against` 0,1, `throw_in_against` 0,1, `steal_against` 0,2, `demos_dqn_v10`).
+- **Pesos:** `rede.pt` recebeu o checkpoint completo `rede_v10b_6300.pt` (rede, alvo, otimizador e EMA). Os contadores (partida 8001) e `melhor_aval` foram mantidos.
+- **Backup do estado anterior:** `runs/dqn/rede_v12b_final.pt`.
+- **Critério:** se as avaliações 8100 a 8300 tiverem saldo médio melhor que −20, a v13 fica. Se piorarem como na v11, o problema é o próprio treino (deriva), e não a recompensa. Nesse caso, próximo passo: lr menor ou parar de treinar a partir da 6300.
+- Avaliação 8100 (v13, 100 partidas depois da volta à 6300 com as recompensas da v10b): 15-29, V/E/D 6/34/20, posse 15,3%, 28 chutes. Saldo −14, bem melhor que o −37 da 8000 e dentro do critério (melhor que −20). O Q médio voltou a ~−1. Segue.
+- Avaliação 8200 (v13): 12-26, V/E/D 3/42/15, posse 14,4%, 23 chutes. Saldo −14, igual à 8100. A v13 está estável e dentro do critério. Segue.
+- Avaliação 8300 (v13): 15-26, V/E/D 3/44/13, posse 15,1%, 30 chutes. Saldo −11.
+  - A v13 passou no critério: as avaliações 8100 a 8300 deram −14, −14 e −11, com média de −13. É o período mais estável e melhor desde a 6300 (v11 ~−16, v12 ~−23).
+  - Conclusão: as recompensas da v10b são as melhores para o DQN. A v13 fica, e o treino segue sem mudanças.
+- Avaliação 8400 (v13): 13-27, V/E/D 3/41/16, posse 12,7%, 15 chutes. Saldo −14. A v13 segue estável (−14, −14, −11, −14). Sem mudanças.
+- Avaliação 8500 (v13): 19-25, V/E/D 5/44/11, posse 14,0%, 25 chutes. Saldo −6, o melhor da v13 e o segundo melhor já medido (a 6300 tem −3). Checkpoint copiado para `runs/dqn/rede_v13_8500.pt` (rede e EMA).
+- Avaliação 8600 (v13): 22-34, V/E/D 5/38/17, posse 14,3%, 27 chutes. Saldo −12. A média da v13 segue em ~−12 (−14, −14, −11, −14, −6, −12). Sem mudanças.
+- Avaliação 8700 (v13): 12-30, V/E/D 2/38/20, posse 14,8%, 25 chutes. Saldo −18. A média da v13 é ~−13 (−14, −14, −11, −14, −6, −12, −18). O platô continua. Sem mudanças.
+- Avaliação 8800 (v13): 19-33, V/E/D 5/38/17, posse 15,6%, 31 chutes. Saldo −14. Média da v13: ~−13. O platô continua. Sem mudanças.
+
+## Treino movido para Docker no Pichau (2026-12-08, partida 8864)
+- **Pedido do Max:** treino num container Docker no Pichau, com 4 threads, para liberar o Lenovo.
+- **Lenovo:** treino parado na partida 8863. O `rede.pt` local ficou como cópia de segurança desse ponto.
+- **Pichau:** Docker dentro do WSL (Ubuntu-24.04, usuário `max`).
+  - Imagem `snesdqn` (python:3.12-slim + torch CPU). Contém o código, o core Linux, os estados de início, a ROM e `demos_dqn_v10`. Fontes em `dist/dqn_docker/` (Dockerfile + app.tgz).
+  - Container `snesdqn`: `--cpus=4 --memory=6g --restart unless-stopped`, com `OMP_NUM_THREADS=4`.
+  - Checkpoints e log: `~/snesdqn/runs/dqn/` no WSL, montado em `/app/rl/runs`.
+  - Código v13 sem mudanças, retomado de `rede.pt` (partida 8863) e `rede_melhor.pt` (6300).
+- **Desempenho:** ~11 s por partida (no Lenovo eram 21 a 41 s), uso de ~380% de CPU (4 núcleos) e ~1 GB de RAM.
+- **Ver o log:** `ssh pichau "wsl -d Ubuntu-24.04 -- tail -5 /home/max/snesdqn/runs/dqn/treino_atual.log"`
+- **Parar / retomar:** `wsl -d Ubuntu-24.04 -- docker stop snesdqn` / `docker start snesdqn`.
+- **Mudança de código:** editar localmente, regerar `app.tgz`, rodar `docker build -t snesdqn .` e recriar o container. O container usa a cópia do código que está na imagem.
+- **Limpeza no Lenovo** (pedido do Max, 2026-12-08): apagados 694 arquivos de rede antigos em `rl/runs` (~41 GB), entre eles as redes v7 a v12 do DQN, a pasta `historico` e os checkpoints antigos do PPO. Logs, `.csv` e vídeos ficaram. Redes mantidas: `dqn/rede.pt` (8863), `dqn/rede_melhor.pt` e `dqn/rede_v10b_6300.pt` (6300), `dqn/rede_v13_8500.pt`, `ppo17asus/ckpt/last.zip`, `ppo17lenovo/ckpt/last.zip` e `ppo17lenovo/ckpt/asus/last.zip`. No Pichau não havia redes antigas.

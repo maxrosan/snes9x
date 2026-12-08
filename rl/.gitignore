@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+out_*/
+runs/
+*.sfc
+*.smc
+*.pyc
+# dados grandes ou derivados do jogo (ficam só local)
+demos*/
+games/
+bin/
+*.pt
+*.mp4

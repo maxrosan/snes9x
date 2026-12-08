@@ -1,0 +1,10 @@
+# Dependencias para treinar no RunPod (imagem runpod/pytorch: torch com CUDA ja vem instalado).
+numpy
+pillow
+scipy
+gymnasium
+stable-baselines3
+tensorboard
+imageio
+imageio-ffmpeg
+sb3-contrib
