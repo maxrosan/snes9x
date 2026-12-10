@@ -1144,3 +1144,17 @@ O que a pesquisa diz:
 - **Atenção:** as demos (`demos_dqn_v10`) guardam recompensas calculadas com a regra antiga (`goal_against` 5). Como nas demos o Max não faz gol contra, o efeito deve ser pequeno.
 - **Critério:** nas avaliações 37600 a 37800 a troca de gols deve sumir (gols voltando a ~50 por lado) e a média de 3 avaliações ficar melhor que −5.
 - Monitoramento a cada 2 h continua.
+- Avaliação 37500 (v16, 8 partidas depois da troca — praticamente a rede da 27100): 49-52, V/E/D 7/43/10, posse 17,1%, 73 chutes. Saldo −3.
+- Avaliação 37600 (v16): 37-38, V/E/D 8/43/9, posse 16,0%, 61 chutes. Saldo −1.
+- Avaliação 37700 (v16): 38-38, V/E/D 5/50/5, posse 16,5%, 58 chutes. Saldo 0. Troca de gols sumiu (~38 gols por lado, eram ~125–200). Nas 241 partidas de treino da v16: Q médio −1,2 e perda 0,13 (eram ~+1 e ~0,35 no regime de troca). Últimas 3: −3, −1, 0 (média −1,3). Falta a 37800 para fechar o critério.
+- Avaliação 37800 (v16): 39-38, V/E/D 8/45/7, posse 15,7%, 56 chutes. Saldo +1.
+  - **Critério da v16 (37600–37800): −1, 0, +1, média 0. Passou:** a troca de gols sumiu (~38 gols por lado) e a média ficou bem acima de −5. A v16 fica.
+- Avaliação 37900 (v16): 38-35, V/E/D 7/49/4, posse 15,6%, 52 chutes. Saldo +3.
+- Avaliação 38000 (v16): 48-46, V/E/D 8/46/6, posse 17,4%, 64 chutes. Saldo +2.
+- Avaliação 38100 (v16): 56-54, V/E/D 8/46/6, posse 16,5%, 78 chutes. Saldo +2.
+- Avaliação 38200 (v16): 52-56, V/E/D 4/48/8, posse 16,9%, 70 chutes. Saldo −4.
+- Avaliação 38300 (v16): 45-46, V/E/D 6/47/7, posse 14,6%, 63 chutes. Saldo −1.
+- Avaliação 38400 (v16): 38-37, V/E/D 7/47/6, posse 15,0%, 62 chutes. Saldo +1.
+- Avaliação 38500 (v16): 42-38, V/E/D 7/50/3, posse 14,5%, 57 chutes. Saldo +4 (empata com a melhor, 27100; não trocou).
+- Avaliação 38600 (v16): 56-55, V/E/D 8/45/7, posse 18,1%, 73 chutes. Saldo +1.
+- Avaliação 38700 (v16): 42-41, V/E/D 8/45/7, posse 16,5%, 59 chutes. Saldo +1. Últimas 3: +4, +1, +1 (média +2). **Média das 13 avaliações da v16 (37500–38700): +0,5, a melhor e mais estável já medida** (todas entre −4 e +4; 9 com saldo ≥ +1). Últimas 200 partidas de treino: Q médio −1,2, perda 0,15. Sem mudanças.
