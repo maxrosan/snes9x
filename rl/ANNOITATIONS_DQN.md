@@ -866,3 +866,281 @@ O que a pesquisa diz:
 - **Backups:** `app/rl/snesrl/run_dqn_v13.py.bak` e `runs/dqn/rede_v13_final.pt` (estado da partida 13300).
 - **Container:** imagem refeita (`snesdqn:gpu` = `snesdqn:latest`) e recriada com `--gpus all --cpus 4 --memory 6g`. Primeiras partidas (13301–13310): sem erro, perda ~0,06, 5 s por partida.
 - **Critério:** julgar pela média das avaliações 13400 a 13600. Se ficar melhor que −10, a v14 fica. Se ficar igual à v13 (~−15), a taxa menor não ajuda: próximo passo é testar epsilon maior (0,15–0,20, pedido do Max) ou gravar demos de defesa.
+- Avaliação 13200 (v13, última antes da v14): 25-51, V/E/D 6/27/27, posse 13,1%, 41 chutes. Saldo −26. A 13300 não foi feita (treino parado para aplicar a v14).
+- Avaliação 13400 (v14, 100 partidas com lr 1e-5 a partir da 11700): 16-27, V/E/D 4/41/15, posse 13,6%, 33 chutes. Saldo −11. Primeira das 3 do critério. Segue.
+- Avaliação 13500 (v14): 22-34, V/E/D 3/42/15, posse 13,7%, 39 chutes. Saldo −12.
+- Avaliação 13600 (v14): 16-26, V/E/D 3/44/13, posse 12,7%, 35 chutes. Saldo −10.
+  - Critério da v14 (13400–13600): −11, −12, −10, média −11. Não passou de −10, mas ficou melhor que a v13 (~−15) e bem mais estável (faixa de 2 pontos, contra −3 a −26 na v13). A v14 segue rodando; a v15 (epsilon 0,15–0,20) fica proposta, esperando a decisão do Max.
+- Avaliação 13700 (v14): 25-33, V/E/D 5/44/11, posse 12,5%, 44 chutes. Saldo −8, o melhor da v14 até agora. Últimas 3: −12, −10, −8 (média −10). Sem mudanças.
+
+## v15 — epsilon 0,15 (2026-12-08, partida 13800)
+- **Pedido do Max:** "aplique v15 com epsilon 0,15".
+- **Motivo:** com epsilon 0,05 a memória de repetição tem quase só as jogadas da própria rede (ver a seção de 2026-12-05 sobre epsilon). Mais exploração para tentar sair do patamar. A v14 ficou estável (−11, −12, −10, −8), mas abaixo do critério de −10 na média das 3 primeiras.
+- **Arquivo mudado:** `app/rl/snesrl/run_dqn.py`, linha 158: `EPSILON_INICIO, EPSILON_FIM` de 0,05/0,05 para 0,15/0,15 (fixo). A taxa de aprendizado continua 1e-5 (v14). Nada mais mudou.
+- **Pesos:** continua do `rede.pt` da v14 (partida 13800), sem troca de rede. A avaliação 13800 não chegou a ser feita (treino parado para aplicar a v15).
+- **Backups:** `app/rl/snesrl/run_dqn_v14.py.bak` e `runs/dqn/rede_v14_final.pt`.
+- **Container:** imagem refeita (`snesdqn:gpu` = `snesdqn:latest`) e recriada com `--gpus all --cpus 4 --memory 6g`. Primeiras partidas (13801–13809): epsilon 0,15, sem erro, perda ~0,10–0,12.
+- **Atenção ao comparar:** a avaliação usa epsilon 0, então mede só a rede. As partidas de treino vão ter posse e placar piores só por causa das ações sorteadas; isso não é piora da rede.
+- **Critério:** média das avaliações 13900 a 14100 contra a v14 (~−10). Se ficar melhor, a v15 fica. Se ficar igual ou pior, voltar o epsilon para 0,05 (v14) e partir para demos de defesa.
+- Avaliação 13900 (v15, 100 partidas com epsilon 0,15): 18-31, V/E/D 0/49/11, posse 13,6%, 33 chutes. Saldo −13. Primeira das 3 do critério. Segue.
+- Avaliação 14000 (v15): 10-29, V/E/D 4/34/22, posse 11,8%, 30 chutes. Saldo −19. Até aqui a v15 está pior que a v14 (−13 e −19 contra ~−10). Falta a 14100 para fechar o critério.
+- Avaliação 14100 (v15): 8-43, V/E/D 1/28/31, posse 12,6%, 24 chutes. Saldo −35, o pior desde a v11.
+  - **Critério da v15 (13900–14100): −13, −19, −35, média −22.** Bem pior que a v14 (~−10) e abaixo do limite de −20. A v15 não passou: com epsilon 0,15 a rede piorou a cada avaliação.
+  - Proposta ao Max (não aplicada): voltar à v14 (epsilon 0,05, lr 1e-5) a partir de `runs/dqn/rede_v14_final.pt` (partida 13800), mantendo os contadores atuais. Depois disso, o próximo passo é gravar demos de defesa.
+
+## v14b — volta à v14 (2026-12-08, partida 14186)
+- **Pedido do Max:** "Volte para v14", depois da v15 reprovada (−13, −19, −35).
+- **Código:** `app/rl/snesrl/run_dqn.py` voltou ao `run_dqn_v14.py.bak` (epsilon 0,05, lr 1e-5). MD5 79bec748…, igual ao da v14 já commitada no Lenovo; nenhuma mudança de código em relação a ela.
+- **Pesos:** `rede.pt` recebeu o checkpoint completo `rede_v14_final.pt` (partida 13800: rede, alvo, otimizador e EMA). Contadores atuais (partida 14186, decisão 3.191.850) e `melhor_aval` (23-26) mantidos.
+- **Backups da v15:** `app/rl/snesrl/run_dqn_v15.py.bak` e `runs/dqn/rede_v15_final.pt` (partida 14186).
+- **Container:** imagem refeita e recriada com `--gpus all --cpus 4 --memory 6g`. Primeiras partidas (14187–14195): epsilon 0,05, sem erro.
+- **Lição da v15:** epsilon 0,15 piorou a rede rápido (−35 em 300 partidas). Mais ações sorteadas não ajudaram este DQN; junta-se às tentativas de recompensa (v11, v12, v12b) que também falharam.
+- **Critério:** as avaliações 14200 a 14400 devem voltar ao nível da v14 (~−10). Próximo passo sugerido: demos de defesa gravadas pelo Max.
+- Avaliação 14200 (v14b, ~14 partidas depois da volta à rede da v14): 31-37, V/E/D 5/44/11, posse 13,8%, 49 chutes. Saldo −6. De volta ao nível da v14, com o maior número de chutes desde a v13.
+- Avaliação 14300 (v14b): 23-35, V/E/D 4/41/15, posse 12,5%, 39 chutes. Saldo −12. Média da v14b até aqui: −9 (−6, −12), no nível da v14.
+- Avaliação 14400 (v14b): 15-45, V/E/D 2/31/27, posse 13,6%, 38 chutes. Saldo −30.
+  - **Critério da v14b (14200–14400): −6, −12, −30, média −16.** Não voltou ao nível da v14 (~−10). Ficou acima do limite de −20, então nada foi mudado.
+  - Leitura: a mesma rede da v14 (13800) começou bem (−6) e caiu para −30 em 200 partidas. É a deriva já descrita no histórico ("a rede tende a piorar com o tempo de treino, mesmo sem mudança"); a lr 1e-5 só atrasa.
+  - Propostas ao Max (não aplicadas): (a) parar o treino e ficar com a melhor rede (`rede_melhor.pt`, 11700, 23-26); (b) gravar demos de defesa e só então retomar o treino.
+- Avaliação 14500 (v14b): 24-29, V/E/D 4/47/9, posse 13,0%, 43 chutes. Saldo −5. Últimas 3: −12, −30, −5 (média −16). Sem mudanças; propostas (parar com a melhor rede ou gravar demos de defesa) seguem esperando o Max.
+- Avaliação 14600 (v14b): 17-25, V/E/D 5/45/10, posse 12,4%, 38 chutes. Saldo −8. Últimas 3: −30, −5, −8 (média −14). Sem mudanças.
+- Avaliação 14700 (v14b): 16-33, V/E/D 5/35/20, posse 13,4%, 42 chutes. Saldo −17. Últimas 3: −5, −8, −17 (média −10). Sem mudanças.
+- Avaliação 14800 (v14b): 21-39, V/E/D 1/43/16, posse 13,3%, 51 chutes. Saldo −18.
+- Avaliação 14900 (v14b): 30-39, V/E/D 5/41/14, posse 14,2%, 50 chutes. Saldo −9. Últimas 3: −17, −18, −9 (média −15). Chutes subiram para ~50 por avaliação (eram ~35 na v13), mas o saldo segue no patamar. Sem mudanças.
+- Avaliação 15000 (v14b): 28-37, V/E/D 5/43/12, posse 13,6%, 48 chutes. Saldo −9. Últimas 3: −18, −9, −9 (média −12). Sem mudanças.
+- Avaliação 15100 (v14b): 22-33, V/E/D 3/43/14, posse 13,8%, 47 chutes. Saldo −11. Últimas 3: −9, −9, −11 (média −10). Sem mudanças.
+- Avaliação 15200 (v14b): 27-35, V/E/D 4/44/12, posse 13,5%, 44 chutes. Saldo −8. Últimas 3: −9, −11, −8 (média −9). Sem mudanças.
+- Avaliação 15300 (v14b): 18-34, V/E/D 1/43/16, posse 13,0%, 35 chutes. Saldo −16. Últimas 3: −11, −8, −16 (média −12). Sem mudanças.
+- Avaliação 15400 (v14b): 28-34, V/E/D 4/46/10, posse 13,3%, 46 chutes. Saldo −6. Últimas 3: −8, −16, −6 (média −10). Sem mudanças.
+- Avaliação 15500 (v14b): 16-25, V/E/D 4/43/13, posse 14,7%, 41 chutes. Saldo −9. Últimas 3: −16, −6, −9 (média −10). Sem mudanças.
+- Avaliação 15600 (v14b): 26-36, V/E/D 5/40/15, posse 14,2%, 41 chutes. Saldo −10. Últimas 3: −6, −9, −10 (média −8). Sem mudanças.
+- Avaliação 15700 (v14b): 32-38, V/E/D 1/52/7, posse 13,8%, 49 chutes. Saldo −6.
+- Avaliação 15800 (v14b): 43-54, V/E/D 5/40/15, posse 14,9%, 68 chutes. Saldo −11. Recorde de gols a favor (43) e de chutes (68) numa avaliação, mas a defesa sofreu 54. Últimas 3: −10, −6, −11 (média −9). Sem mudanças.
+- Avaliação 15900 (v14b): 24-42, V/E/D 3/39/18, posse 13,4%, 52 chutes. Saldo −18. Últimas 3: −6, −11, −18 (média −12). Sem mudanças.
+- Avaliação 16000 (v14b): 20-39, V/E/D 1/40/19, posse 12,9%, 45 chutes. Saldo −19. Últimas 3: −11, −18, −19 (média −16), piorando de novo. Ainda acima de −20; sem mudanças.
+- Avaliação 16100 (v14b): 26-45, V/E/D 1/40/19, posse 13,7%, 52 chutes. Saldo −19. Últimas 3: −18, −19, −19 (média −19), perto do limite de −20. Sem mudanças; Max avisado.
+- Avaliação 16200 (v14b): 30-50, V/E/D 4/33/23, posse 14,1%, 62 chutes. Saldo −20. Últimas 3: −19, −19, −20 (média −19,3), no limite. Sem mudanças; esperando decisão do Max.
+- Avaliação 16300 (v14b): 21-28, V/E/D 5/44/11, posse 12,7%, 40 chutes. Saldo −7. Últimas 3: −19, −20, −7 (média −15). Saiu do limite. Sem mudanças.
+- Avaliação 16400 (v14b): 28-38, V/E/D 3/45/12, posse 14,4%, 47 chutes. Saldo −10. Últimas 3: −20, −7, −10 (média −12). Sem mudanças.
+- Avaliação 16500 (v14b): 23-32, V/E/D 2/47/11, posse 14,7%, 42 chutes. Saldo −9.
+- Avaliação 16600 (v14b): 22-37, V/E/D 3/40/17, posse 14,1%, 51 chutes. Saldo −15. Últimas 3: −10, −9, −15 (média −11). Sem mudanças.
+- Avaliação 16700 (v14b): 23-37, V/E/D 4/38/18, posse 13,6%, 50 chutes. Saldo −14. Últimas 3: −9, −15, −14 (média −13). Sem mudanças.
+- Avaliação 16800 (v14b): 32-43, V/E/D 5/40/15, posse 14,5%, 55 chutes. Saldo −11. Últimas 3: −15, −14, −11 (média −13). Sem mudanças.
+- Avaliação 16900 (v14b): 21-32, V/E/D 3/44/13, posse 13,0%, 45 chutes. Saldo −11. Últimas 3: −14, −11, −11 (média −12). Sem mudanças.
+- Avaliação 17000 (v14b): 32-43, V/E/D 5/41/14, posse 14,6%, 63 chutes. Saldo −11. Últimas 3: −11, −11, −11 (média −11). Sem mudanças.
+- Avaliação 17100 (v14b): 35-42, V/E/D 5/43/12, posse 14,0%, 60 chutes. Saldo −7. Últimas 3: −11, −11, −7 (média −10). Sem mudanças.
+- Avaliação 17200 (v14b): 25-31, V/E/D 6/42/12, posse 12,1%, 44 chutes. Saldo −6. Últimas 3: −11, −7, −6 (média −8). Sem mudanças.
+- Avaliação 17300 (v14b): 29-36, V/E/D 4/45/11, posse 14,0%, 53 chutes. Saldo −7.
+- Avaliação 17400 (v14b): 28-45, V/E/D 0/43/17, posse 14,2%, 55 chutes. Saldo −17. Últimas 3: −6, −7, −17 (média −10). Sem mudanças.
+- Avaliação 17500 (v14b): 29-35, V/E/D 5/44/11, posse 13,0%, 47 chutes. Saldo −6. Últimas 3: −7, −17, −6 (média −10). Sem mudanças.
+- **Avaliação 17600 (v14b): 32-34, V/E/D 4/50/6, posse 13,0%, 51 chutes. Saldo −2 — nova melhor rede**, superando a 11700 (23-26, −3) e a 6300 (15-18, −3). Só 6 derrotas em 60 jogos. O treino gravou em `rede_melhor.pt`; copiado para `runs/dqn/rede_v14b_17600.pt` (o `rede.pt` já tinha avançado 42 partidas). Últimas 3: −17, −6, −2 (média −8). Max avisado.
+- Avaliação 17700 (v14b): 25-29, V/E/D 5/46/9, posse 13,8%, 51 chutes. Saldo −4. Últimas 3: −6, −2, −4 (média −4), a melhor sequência já medida. Sem mudanças.
+- Avaliação 17800 (v14b): 27-33, V/E/D 2/50/8, posse 13,3%, 54 chutes. Saldo −6. Últimas 3: −2, −4, −6 (média −4). Sem mudanças.
+- Avaliação 17900 (v14b): 27-32, V/E/D 3/49/8, posse 13,6%, 52 chutes. Saldo −5. Últimas 3: −4, −6, −5 (média −5). Sem mudanças.
+- Avaliação 18000 (v14b): 24-35, V/E/D 5/39/16, posse 12,8%, 52 chutes. Saldo −11. Últimas 3: −6, −5, −11 (média −7). Sem mudanças.
+- Avaliação 18100 (v14b): 24-30, V/E/D 7/40/13, posse 15,0%, 51 chutes. Saldo −6. Recorde de vitórias numa avaliação (7) e maior posse da v14b. Últimas 3: −5, −11, −6 (média −7). Sem mudanças.
+- Avaliação 18200 (v14b): 26-41, V/E/D 3/40/17, posse 13,8%, 52 chutes. Saldo −15.
+- Avaliação 18300 (v14b): 30-38, V/E/D 5/42/13, posse 13,7%, 56 chutes. Saldo −8. Últimas 3: −6, −15, −8 (média −10). Sem mudanças.
+- Avaliação 18400 (v14b): 35-47, V/E/D 4/42/14, posse 13,9%, 57 chutes. Saldo −12. Últimas 3: −15, −8, −12 (média −12). Sem mudanças.
+- Avaliação 18500 (v14b): 22-32, V/E/D 5/41/14, posse 13,8%, 50 chutes. Saldo −10. Últimas 3: −8, −12, −10 (média −10). Sem mudanças.
+- Avaliação 18600 (v14b): 23-40, V/E/D 4/38/18, posse 12,3%, 61 chutes. Saldo −17. Últimas 3: −12, −10, −17 (média −13). Sem mudanças.
+- Avaliação 18700 (v14b): 24-39, V/E/D 3/39/18, posse 13,0%, 55 chutes. Saldo −15. Últimas 3: −10, −17, −15 (média −14), piorando desde a 17600. Sem mudanças.
+- Avaliação 18800 (v14b): 14-27, V/E/D 3/41/16, posse 12,3%, 49 chutes. Saldo −13. Últimas 3: −17, −15, −13 (média −15). Sem mudanças.
+- Avaliação 18900 (v14b): 27-38, V/E/D 3/44/13, posse 14,0%, 56 chutes. Saldo −11. Últimas 3: −15, −13, −11 (média −13). Sem mudanças.
+- Avaliação 19000 (v14b): 24-33, V/E/D 4/45/11, posse 12,1%, 54 chutes. Saldo −9. Últimas 3: −13, −11, −9 (média −11). Sem mudanças.
+- Avaliação 19100 (v14b): 20-31, V/E/D 2/45/13, posse 13,6%, 48 chutes. Saldo −11. Últimas 3: −11, −9, −11 (média −10). Sem mudanças.
+- Avaliação 19200 (v14b): 22-25, V/E/D 5/47/8, posse 13,8%, 45 chutes. Saldo −3.
+- **Avaliação 19300 (v14b): 28-29, V/E/D 5/49/6, posse 13,1%, 47 chutes. Saldo −1 — nova melhor rede**, superando a 17600 (32-34, −2). Só 6 derrotas em 60 jogos. O treino gravou em `rede_melhor.pt`; copiado para `runs/dqn/rede_v14b_19300.pt`. Últimas 3: −11, −3, −1 (média −5). Max avisado.
+- Avaliação 19400 (v14b): 27-33, V/E/D 3/48/9, posse 13,2%, 49 chutes. Saldo −6. Últimas 3: −3, −1, −6 (média −3). Sem mudanças.
+- Avaliação 19500 (v14b): 20-25, V/E/D 5/45/10, posse 14,1%, 47 chutes. Saldo −5. Últimas 3: −1, −6, −5 (média −4). Sem mudanças.
+- Avaliação 19600 (v14b): 26-30, V/E/D 4/48/8, posse 14,1%, 53 chutes. Saldo −4. Últimas 3: −6, −5, −4 (média −5). Sem mudanças.
+- Avaliação 19700 (v14b): 26-43, V/E/D 3/40/17, posse 13,9%, 64 chutes. Saldo −17. Últimas 3: −5, −4, −17 (média −9). Sem mudanças.
+- Avaliação 19800 (v14b): 24-39, V/E/D 4/38/18, posse 13,6%, 58 chutes. Saldo −15. Últimas 3: −4, −17, −15 (média −12). Sem mudanças.
+- Avaliação 19900 (v14b): 39-48, V/E/D 4/43/13, posse 13,7%, 66 chutes. Saldo −9. Últimas 3: −17, −15, −9 (média −14). Sem mudanças.
+- Avaliação 20000 (v14b): 22-30, V/E/D 2/48/10, posse 12,5%, 54 chutes. Saldo −8. Últimas 3: −15, −9, −8 (média −11). Sem mudanças.
+- Avaliação 20100 (v14b): 27-37, V/E/D 6/40/14, posse 13,4%, 60 chutes. Saldo −10. Últimas 3: −9, −8, −10 (média −9). Sem mudanças. A partir daqui o monitoramento passa a ser a cada 2 h (pedido do Max).
+- Avaliação 20200 (v14b): 32-41, V/E/D 4/43/13, posse 14,9%, 58 chutes. Saldo −9.
+- Avaliação 20300 (v14b): 27-43, V/E/D 4/36/20, posse 14,3%, 59 chutes. Saldo −16.
+- Avaliação 20400 (v14b): 28-35, V/E/D 4/47/9, posse 14,9%, 54 chutes. Saldo −7.
+- Avaliação 20500 (v14b): 37-42, V/E/D 5/45/10, posse 14,3%, 59 chutes. Saldo −5.
+- Avaliação 20600 (v14b): 28-47, V/E/D 2/41/17, posse 14,4%, 62 chutes. Saldo −19.
+- Avaliação 20700 (v14b): 25-28, V/E/D 5/47/8, posse 13,0%, 49 chutes. Saldo −3.
+- Avaliação 20800 (v14b): 28-42, V/E/D 1/44/15, posse 13,9%, 54 chutes. Saldo −14.
+- Avaliação 20900 (v14b): 33-39, V/E/D 5/45/10, posse 12,9%, 59 chutes. Saldo −6.
+- Avaliação 21000 (v14b): 34-42, V/E/D 7/38/15, posse 14,6%, 61 chutes. Saldo −8.
+- Avaliação 21100 (v14b): 33-45, V/E/D 5/39/16, posse 14,4%, 60 chutes. Saldo −12.
+- **Avaliação 21200 (v14b): 39-37, V/E/D 3/56/1, posse 13,6%, 62 chutes. Saldo +2 — primeiro saldo positivo da história do projeto e nova melhor rede** (supera a 19300, 28-29, −1). Só 1 derrota em 60 jogos. O treino gravou em `rede_melhor.pt`; copiado para `runs/dqn/rede_v14b_21200.pt`.
+- Avaliação 21300 (v14b): 25-29, V/E/D 5/46/9, posse 12,5%, 47 chutes. Saldo −4. Últimas 3: −12, +2, −4 (média −5). Média das 12 avaliações do bloco 20200–21300: −8. Sem mudanças.
+- Avaliação 21400 (v14b): 31-36, V/E/D 4/47/9, posse 13,9%, 56 chutes. Saldo −5.
+- Avaliação 21500 (v14b): 25-35, V/E/D 5/44/11, posse 12,5%, 51 chutes. Saldo −10.
+- Avaliação 21600 (v14b): 35-41, V/E/D 7/40/13, posse 13,9%, 59 chutes. Saldo −6.
+- Avaliação 21700 (v14b): 34-39, V/E/D 6/43/11, posse 14,1%, 59 chutes. Saldo −5.
+- Avaliação 21800 (v14b): 41-49, V/E/D 6/41/13, posse 13,2%, 62 chutes. Saldo −8.
+- Avaliação 21900 (v14b): 30-42, V/E/D 4/41/15, posse 14,2%, 47 chutes. Saldo −12.
+- Avaliação 22000 (v14b): 26-26, V/E/D 6/48/6, posse 12,8%, 45 chutes. Saldo 0 (segundo melhor já medido).
+- Avaliação 22100 (v14b): 35-37, V/E/D 7/44/9, posse 15,0%, 56 chutes. Saldo −2.
+- Avaliação 22200 (v14b): 22-31, V/E/D 6/40/14, posse 15,4%, 46 chutes. Saldo −9.
+- Avaliação 22300 (v14b): 39-47, V/E/D 8/38/14, posse 16,9%, 60 chutes. Saldo −8. Recorde de posse (16,9%) e de vitórias (8).
+- Avaliação 22400 (v14b): 30-37, V/E/D 6/42/12, posse 15,0%, 57 chutes. Saldo −7.
+- Avaliação 22500 (v14b): 25-30, V/E/D 7/41/12, posse 13,2%, 48 chutes. Saldo −5. Últimas 3: −8, −7, −5 (média −7). Média do bloco 21400–22500: −6,4, a melhor média de bloco já medida; vitórias subindo (~6 por avaliação, eram ~4) e posse acima de 15% em 4 das 12. Sem mudanças.
+- Avaliação 22600 (v14b): 34-39, V/E/D 5/46/9, posse 14,1%, 60 chutes. Saldo −5.
+- Avaliação 22700 (v14b): 23-33, V/E/D 7/38/15, posse 11,9%, 50 chutes. Saldo −10.
+- Avaliação 22800 (v14b): 31-41, V/E/D 6/42/12, posse 12,8%, 61 chutes. Saldo −10.
+- Avaliação 22900 (v14b): 27-46, V/E/D 5/34/21, posse 14,7%, 59 chutes. Saldo −19.
+- Avaliação 23000 (v14b): 32-42, V/E/D 4/43/13, posse 15,2%, 58 chutes. Saldo −10.
+- Avaliação 23100 (v14b): 16-37, V/E/D 4/33/23, posse 13,9%, 51 chutes. Saldo −21.
+- Avaliação 23200 (v14b): 27-40, V/E/D 5/37/18, posse 13,9%, 55 chutes. Saldo −13.
+- Avaliação 23300 (v14b): 25-35, V/E/D 4/44/12, posse 14,6%, 52 chutes. Saldo −10.
+- Avaliação 23400 (v14b): 28-37, V/E/D 5/41/14, posse 14,2%, 57 chutes. Saldo −9.
+- Avaliação 23500 (v14b): 27-30, V/E/D 5/47/8, posse 13,4%, 51 chutes. Saldo −3.
+- Avaliação 23600 (v14b): 35-37, V/E/D 5/48/7, posse 14,0%, 51 chutes. Saldo −2.
+- Avaliação 23700 (v14b): 28-38, V/E/D 3/44/13, posse 14,8%, 51 chutes. Saldo −10. Últimas 3: −3, −2, −10 (média −5). Média do bloco 22600–23700: −10,2, pior que o anterior (−6,4); piora no meio (22900–23200: −19, −10, −21, −13) e recuperação no fim. Sem mudanças.
+- Avaliação 23800 (v14b): 39-37, V/E/D 7/48/5, posse 15,4%, 59 chutes. Saldo +2 (empata com a melhor, 21200; o treino não troca a melhor rede no empate, e o rede.pt já tinha avançado — esta rede não ficou guardada).
+- Avaliação 23900 (v14b): 45-52, V/E/D 5/43/12, posse 15,8%, 75 chutes. Saldo −7.
+- Avaliação 24000 (v14b): 44-48, V/E/D 6/44/10, posse 14,1%, 67 chutes. Saldo −4.
+- Avaliação 24100 (v14b): 35-40, V/E/D 3/49/8, posse 17,0%, 57 chutes. Saldo −5. Recorde de posse (17,0%).
+- Avaliação 24200 (v14b): 39-41, V/E/D 10/38/12, posse 15,9%, 57 chutes. Saldo −2. Recorde de vitórias (10).
+- Avaliação 24300 (v14b): 44-51, V/E/D 8/39/13, posse 14,9%, 66 chutes. Saldo −7.
+- Avaliação 24400 (v14b): 53-58, V/E/D 9/37/14, posse 15,4%, 73 chutes. Saldo −5. Recorde de gols a favor (53).
+- Avaliação 24500 (v14b): 39-40, V/E/D 5/49/6, posse 14,9%, 61 chutes. Saldo −1.
+- Avaliação 24600 (v14b): 35-39, V/E/D 5/46/9, posse 13,4%, 56 chutes. Saldo −4.
+- Avaliação 24700 (v14b): 52-52, V/E/D 7/46/7, posse 15,3%, 76 chutes. Saldo 0.
+- Avaliação 24800 (v14b): 29-31, V/E/D 5/48/7, posse 14,1%, 51 chutes. Saldo −2.
+- Avaliação 24900 (v14b): 49-51, V/E/D 7/44/9, posse 15,0%, 70 chutes. Saldo −2. Últimas 3: 0, −2, −2 (média −1). **Média do bloco 23800–24900: −3,1, de longe a melhor já medida** (anteriores: −6,4 e −10,2). Todas as 12 avaliações entre +2 e −7. O time passou a marcar bem mais (média ~42 gols por avaliação, eram ~28) e a ganhar mais (~6,4 vitórias), com posse ~15%. Sem mudanças.
+- Avaliação 25000 (v14b): 36-39, V/E/D 4/49/7, posse 14,1%, 58 chutes. Saldo −3.
+- Avaliação 25100 (v14b): 54-53, V/E/D 7/47/6, posse 15,7%, 73 chutes. Saldo +1.
+- Avaliação 25200 (v14b): 44-46, V/E/D 7/44/9, posse 16,3%, 66 chutes. Saldo −2.
+- Avaliação 25300 (v14b): 56-61, V/E/D 6/43/11, posse 16,4%, 80 chutes. Saldo −5. Recorde de gols a favor (56) e de chutes (80).
+- Avaliação 25400 (v14b): 47-46, V/E/D 7/47/6, posse 15,4%, 73 chutes. Saldo +1.
+- Avaliação 25500 (v14b): 36-46, V/E/D 3/46/11, posse 15,7%, 61 chutes. Saldo −10.
+- Avaliação 25600 (v14b): 34-38, V/E/D 7/42/11, posse 14,9%, 55 chutes. Saldo −4.
+- Avaliação 25700 (v14b): 29-33, V/E/D 6/44/10, posse 13,5%, 48 chutes. Saldo −4.
+- Avaliação 25800 (v14b): 27-28, V/E/D 9/41/10, posse 14,6%, 46 chutes. Saldo −1.
+- Avaliação 25900 (v14b): 37-48, V/E/D 6/37/17, posse 15,1%, 60 chutes. Saldo −11.
+- Avaliação 26000 (v14b): 41-42, V/E/D 6/47/7, posse 15,1%, 61 chutes. Saldo −1.
+- Avaliação 26100 (v14b): 35-36, V/E/D 8/43/9, posse 13,2%, 55 chutes. Saldo −1.
+- Avaliação 26200 (v14b): 46-47, V/E/D 7/45/8, posse 15,0%, 66 chutes. Saldo −1. Últimas 3: −1, −1, −1 (média −1). Média do bloco 25000–26200 (13 avaliações): −3,2, igual ao bloco anterior (−3,1): o novo patamar se manteve. Duas avaliações com saldo positivo (+1). Melhor rede segue a 21200 (+2). Sem mudanças.
+- Avaliação 26300 (v14b): 62-61, V/E/D 7/47/6, posse 15,8%, 81 chutes. Saldo +1. Recorde de gols a favor (62) e de chutes (81).
+- **Avaliação 26400 (v14b): 58-55, V/E/D 8/47/5, posse 14,8%, 77 chutes. Saldo +3 — nova melhor rede** (superou a 21200, +2). Foi sobrescrita em `rede_melhor.pt` pela 27100 antes da conferência; não há cópia separada dela.
+- Avaliação 26500 (v14b): 43-44, V/E/D 6/47/7, posse 15,1%, 61 chutes. Saldo −1.
+- Avaliação 26600 (v14b): 50-54, V/E/D 5/46/9, posse 15,8%, 75 chutes. Saldo −4.
+- Avaliação 26700 (v14b): 55-52, V/E/D 6/51/3, posse 15,3%, 76 chutes. Saldo +3 (empatou com a 26400).
+- Avaliação 26800 (v14b): 50-51, V/E/D 8/43/9, posse 15,3%, 71 chutes. Saldo −1.
+- Avaliação 26900 (v14b): 36-35, V/E/D 8/45/7, posse 14,7%, 56 chutes. Saldo +1.
+- Avaliação 27000 (v14b): 29-32, V/E/D 5/47/8, posse 13,2%, 55 chutes. Saldo −3.
+- **Avaliação 27100 (v14b): 54-50, V/E/D 7/50/3, posse 17,2%, 76 chutes. Saldo +4 — nova melhor rede** e recorde de posse (17,2%). Só 3 derrotas em 60 jogos. Copiado `rede_melhor.pt` para `runs/dqn/rede_v14b_27100.pt`.
+- Avaliação 27200 (v14b): 57-59, V/E/D 7/44/9, posse 17,0%, 77 chutes. Saldo −2.
+- Avaliação 27300 (v14b): 42-48, V/E/D 7/40/13, posse 16,3%, 70 chutes. Saldo −6.
+- Avaliação 27400 (v14b): 49-51, V/E/D 8/42/10, posse 16,5%, 68 chutes. Saldo −2. Últimas 3: −2, −6, −2 (média −3). **Média do bloco 26300–27400: −0,6, a melhor já medida** (anteriores −3,1 e −3,2). 5 das 12 avaliações com saldo positivo. Ataque bem mais forte (~49 gols por avaliação), posse ~16%. Sem mudanças.
+- **Atenção para a próxima mudança de código:** como as boas redes aparecem e somem entre conferências de 2 h, vale guardar automaticamente uma cópia de cada "nova melhor" (ex.: `rede_melhor_<partida>.pt`) no próprio `run_dqn.py`. Proposta, não aplicada.
+- Avaliação 27500 (v14b): 52-54, V/E/D 8/42/10, posse 15,5%, 68 chutes. Saldo −2.
+- Avaliação 27600 (v14b): 54-54, V/E/D 8/44/8, posse 16,5%, 74 chutes. Saldo 0.
+- Avaliação 27700 (v14b): 51-50, V/E/D 5/51/4, posse 17,9%, 72 chutes. Saldo +1.
+- Avaliação 27800 (v14b): 46-49, V/E/D 6/46/8, posse 15,2%, 64 chutes. Saldo −3.
+- Avaliação 27900 (v14b): 42-45, V/E/D 7/43/10, posse 15,8%, 65 chutes. Saldo −3.
+- Avaliação 28000 (v14b): 55-58, V/E/D 6/45/9, posse 18,5%, 81 chutes. Saldo −3. Recorde de posse (18,5%).
+- Avaliação 28100 (v14b): 45-46, V/E/D 4/51/5, posse 16,3%, 68 chutes. Saldo −1.
+- Avaliação 28200 (v14b): 40-46, V/E/D 6/42/12, posse 16,4%, 70 chutes. Saldo −6.
+- Avaliação 28300 (v14b): 56-61, V/E/D 9/37/14, posse 17,4%, 83 chutes. Saldo −5. Recorde de chutes (83).
+- Avaliação 28400 (v14b): 41-46, V/E/D 6/43/11, posse 14,8%, 66 chutes. Saldo −5.
+- Avaliação 28500 (v14b): 54-56, V/E/D 8/42/10, posse 16,1%, 78 chutes. Saldo −2.
+- Avaliação 28600 (v14b): 41-47, V/E/D 5/44/11, posse 15,3%, 67 chutes. Saldo −6. Últimas 3: −5, −2, −6 (média −4). Média do bloco 27500–28600: −2,9 (anterior −0,6). Todas entre +1 e −6, sem nova melhor; posse subindo (média ~16%, até 18,5%). Sem mudanças.
+- Avaliação 28700 (v14b): 44-41, V/E/D 7/49/4, posse 14,6%, 65 chutes. Saldo +3.
+- Avaliação 28800 (v14b): 38-45, V/E/D 6/42/12, posse 13,7%, 71 chutes. Saldo −7.
+- Avaliação 28900 (v14b): 46-43, V/E/D 7/49/4, posse 15,1%, 68 chutes. Saldo +3.
+- Avaliação 29000 (v14b): 43-47, V/E/D 6/44/10, posse 15,9%, 65 chutes. Saldo −4.
+- Avaliação 29100 (v14b): 45-59, V/E/D 4/40/16, posse 18,0%, 70 chutes. Saldo −14.
+- Avaliação 29200 (v14b): 40-40, V/E/D 5/50/5, posse 14,9%, 63 chutes. Saldo 0.
+- Avaliação 29300 (v14b): 46-44, V/E/D 7/48/5, posse 14,9%, 64 chutes. Saldo +2.
+- Avaliação 29400 (v14b): 39-43, V/E/D 9/39/12, posse 15,2%, 61 chutes. Saldo −4.
+- Avaliação 29500 (v14b): 32-46, V/E/D 6/34/20, posse 14,1%, 62 chutes. Saldo −14.
+- Avaliação 29600 (v14b): 34-38, V/E/D 7/42/11, posse 14,7%, 58 chutes. Saldo −4.
+- Avaliação 29700 (v14b): 39-45, V/E/D 2/51/7, posse 14,9%, 67 chutes. Saldo −6.
+- Avaliação 29800 (v14b): 32-36, V/E/D 6/44/10, posse 13,3%, 58 chutes. Saldo −4.
+- Avaliação 29900 (v14b): 33-37, V/E/D 5/46/9, posse 13,5%, 54 chutes. Saldo −4. Últimas 3: −6, −4, −4 (média −5). Média do bloco 28700–29900 (13 avaliações): −4,1 (anteriores −0,6 e −2,9). Leve recuo: gols a favor caindo de ~50 para ~37 no fim do bloco. Sem mudanças; proposta de guardar cópia de cada "nova melhor" (script fora do container) esperando o Max.
+- Avaliação 30000 (v14b): 37-37, V/E/D 7/46/7, posse 15,4%, 55 chutes. Saldo 0.
+- Avaliação 30100 (v14b): 31-37, V/E/D 8/39/13, posse 14,7%, 59 chutes. Saldo −6.
+- Avaliação 30200 (v14b): 43-43, V/E/D 7/46/7, posse 15,5%, 65 chutes. Saldo 0.
+- Avaliação 30300 (v14b): 75-81, V/E/D 6/42/12, posse 18,6%, 100 chutes. Saldo −6. Recordes de gols a favor (75), de chutes (100) e de posse (18,6%); jogo muito aberto, defesa sofreu 81.
+- Avaliação 30400 (v14b): 45-46, V/E/D 6/47/7, posse 14,3%, 63 chutes. Saldo −1.
+- Avaliação 30500 (v14b): 48-48, V/E/D 9/43/8, posse 14,8%, 68 chutes. Saldo 0.
+- Avaliação 30600 (v14b): 55-54, V/E/D 5/51/4, posse 15,7%, 80 chutes. Saldo +1.
+- Avaliação 30700 (v14b): 30-41, V/E/D 4/44/12, posse 14,9%, 67 chutes. Saldo −11.
+- Avaliação 30800 (v14b): 54-56, V/E/D 10/38/12, posse 16,4%, 74 chutes. Saldo −2.
+- Avaliação 30900 (v14b): 40-38, V/E/D 7/48/5, posse 14,2%, 59 chutes. Saldo +2.
+- Avaliação 31000 (v14b): 47-48, V/E/D 6/47/7, posse 14,5%, 71 chutes. Saldo −1.
+- Avaliação 31100 (v14b): 52-49, V/E/D 9/45/6, posse 14,3%, 70 chutes. Saldo +3. Últimas 3: +2, −1, +3 (média +1,3) — **primeira média de 3 avaliações positiva**. Média do bloco 30000–31100: −1,75 (anterior −4,1). 6 das 12 com saldo ≥ 0. Melhor rede segue a 27100 (+4). Sem mudanças.
+- Avaliação 31200 (v14b): 45-47, V/E/D 7/44/9, posse 16,2%, 68 chutes. Saldo −2.
+- Avaliação 31300 (v14b): 58-57, V/E/D 7/48/5, posse 18,2%, 76 chutes. Saldo +1.
+- Avaliação 31400 (v14b): 66-65, V/E/D 7/47/6, posse 18,0%, 85 chutes. Saldo +1.
+- Avaliação 31500 (v14b): 49-47, V/E/D 9/44/7, posse 18,2%, 69 chutes. Saldo +2.
+- Avaliação 31600 (v14b): 42-39, V/E/D 8/47/5, posse 15,6%, 62 chutes. Saldo +3.
+- **Avaliação 31700 (v14b): 55-48, V/E/D 8/51/1, posse 17,6%, 72 chutes. Saldo +7 — nova melhor** (superou a 27100, +4). Sobrescrita depois pela 31900; sem cópia separada.
+- Avaliação 31800 (v14b): 81-75, V/E/D 7/52/1, posse 21,5%, 100 chutes. Saldo +6.
+- **Avaliação 31900 (v14b): 105-98, V/E/D 12/43/5, posse 23,0%, 120 chutes. Saldo +7 — nova melhor** (empata em saldo com a 31700 e ganha no critério do treino). Sobrescrita depois pela 32300; sem cópia separada.
+- Avaliação 32000 (v14b): 55-57, V/E/D 5/48/7, posse 19,0%, 77 chutes. Saldo −2.
+- Avaliação 32100 (v14b): 66-59, V/E/D 11/45/4, posse 19,8%, 78 chutes. Saldo +7.
+- Avaliação 32200 (v14b): 66-66, V/E/D 6/48/6, posse 20,5%, 79 chutes. Saldo 0.
+- **Avaliação 32300 (v14b): 92-84, V/E/D 12/44/4, posse 24,3%, 102 chutes. Saldo +8 — nova melhor rede.** Copiado `rede_melhor.pt` para `runs/dqn/rede_v14b_32300.pt`. Últimas 3: +7, 0, +8 (média +5). **Média do bloco 31200–32300: +3,2 — primeiro bloco com média positiva** (anterior −1,75). 10 das 12 avaliações com saldo ≥ 0. Mudança de estilo: jogo muito mais aberto (gols a favor de ~45 para até 105 por avaliação, chutes até 120), posse subiu de ~15% para 18–24%, vitórias até 12. Sem mudanças no treino. Duas melhores redes (31700 e 31900) se perderam por sobrescrita — reforça a proposta de guardar cópia automática de cada "nova melhor".
+- **Avaliação 32400 (v14b): 124-115, V/E/D 10/49/1, posse 27,9%, 128 chutes. Saldo +9 — nova melhor.** Copiado `rede_melhor.pt` para `runs/dqn/rede_v14b_32400.pt`.
+- Avaliação 32500 (v14b): 128-132, V/E/D 12/32/16, posse 29,4%, 145 chutes. Saldo −4.
+- Avaliação 32600 (v14b): 137-136, V/E/D 7/47/6, posse 30,0%, 143 chutes. Saldo +1.
+- Avaliação 32700 (v14b): 175-168, V/E/D 8/51/1, posse 36,1%, 178 chutes. Saldo +7.
+- Avaliação 32800 (v14b): 206-214, V/E/D 3/46/11, posse 42,4%, 209 chutes. Saldo −8.
+- Avaliação 32900 (v14b): 174-180, V/E/D 9/42/9, posse 38,6%, 183 chutes. Saldo −6.
+- Avaliação 33000 (v14b): 204-199, V/E/D 5/55/0, posse 36,9%, 208 chutes. Saldo +5.
+- Avaliação 33100 (v14b): 184-202, V/E/D 5/36/19, posse 39,8%, 209 chutes. Saldo −18.
+- Avaliação 33200 (v14b): 182-188, V/E/D 5/44/11, posse 38,8%, 186 chutes. Saldo −6.
+- Avaliação 33300 (v14b): 153-162, V/E/D 3/45/12, posse 36,6%, 167 chutes. Saldo −9.
+- Avaliação 33400 (v14b): 190-185, V/E/D 6/53/1, posse 39,1%, 192 chutes. Saldo +5.
+- Avaliação 33500 (v14b): 191-188, V/E/D 5/53/2, posse 39,5%, 197 chutes. Saldo +3. Últimas 3: −9, +5, +3 (média 0). Média do bloco 32400–33500: −1,75 (anterior +3,2).
+- **ALERTA — troca de gols (reward hacking provável).** Nas avaliações (epsilon 0, EMA) os gols explodiram: de ~45 para ~200 por lado em 60 jogos (≈3,3 gols de cada time por partida), quase tudo empate. Nas partidas de treino o placar segue normal (0-1, 1-1). Causa provável na recompensa: `goal=10` e `goal_against=5` → um 1-1 rende +5 líquido (mais os chutes), então trocar gols compensa. Sinais juntos: perda subiu de ~0,19 (partida ~30400) para ~0,43 (33200) e o Q médio ficou positivo (até 4,4). O saldo não melhorou com isso. A "melhor rede" do treino passou a ser escolhida nesse regime (32300 e 32400 já são de jogos muito abertos); a 27100 (54-50, +4, regime normal) não tem cópia — só `rede_v14b_27100.pt`, que existe. Propostas ao Max (não aplicadas): (a) parar e ficar com uma rede de antes da troca de gols (`rede_v14b_27100.pt`); (b) v16 com `goal_against` igual a `goal` (10) para tirar o lucro da troca, a partir de `rede_v14b_27100.pt`; (c) só observar.
+- Avaliação 33600 (v14b): 202-193, V/E/D 9/51/0, posse 39,9%, 203 chutes. Saldo +9 — nova melhor pelo critério do treino (empata em saldo com a 32400). Copiado para `runs/dqn/rede_v14b_33600.pt`. Regime de troca de gols.
+- Avaliação 33700 (v14b): 228-225, V/E/D 7/49/4, posse 42,7%, 229 chutes. Saldo +3.
+- Avaliação 33800 (v14b): 206-217, V/E/D 7/41/12, posse 44,6%, 218 chutes. Saldo −11.
+- Avaliação 33900 (v14b): 187-186, V/E/D 7/47/6, posse 40,0%, 188 chutes. Saldo +1.
+- Avaliação 34000 (v14b): 188-181, V/E/D 7/53/0, posse 38,3%, 190 chutes. Saldo +7.
+- Avaliação 34100 (v14b): 176-170, V/E/D 9/48/3, posse 36,8%, 176 chutes. Saldo +6.
+- Avaliação 34200 (v14b): 128-150, V/E/D 5/28/27, posse 33,3%, 159 chutes. Saldo −22.
+- Avaliação 34300 (v14b): 190-191, V/E/D 7/45/8, posse 36,1%, 192 chutes. Saldo −1.
+- Avaliação 34400 (v14b): 153-157, V/E/D 5/46/9, posse 32,1%, 159 chutes. Saldo −4.
+- Avaliação 34500 (v14b): 185-179, V/E/D 6/54/0, posse 38,5%, 190 chutes. Saldo +6.
+- Avaliação 34600 (v14b): 142-155, V/E/D 7/35/18, posse 31,3%, 161 chutes. Saldo −13.
+- Avaliação 34700 (v14b): 180-180, V/E/D 9/42/9, posse 35,9%, 180 chutes. Saldo 0.
+- Avaliação 34800 (v14b): 170-175, V/E/D 10/35/15, posse 35,3%, 172 chutes. Saldo −5. Últimas 3: −13, 0, −5 (média −6). Média do bloco 33600–34800 (13 avaliações): −1,8. Troca de gols continua (~180 gols por lado em 60 jogos, quase 1 gol por chute); oscilação maior (de +9 a −22). Últimas 200 partidas de treino: Q médio 2,1, perda média 0,38. Sem mudanças; decisão sobre v16 (goal_against=10) esperando o Max.
+- Avaliação 34900 (v14b): 150-148, V/E/D 7/48/5, posse 33,0%, 152 chutes. Saldo +2.
+- Avaliação 35000 (v14b): 171-161, V/E/D 10/50/0, posse 37,9%, 171 chutes. Saldo +10 — nova melhor pelo critério do treino (regime de troca de gols). Copiado para `runs/dqn/rede_v14b_35000.pt`.
+- Avaliação 35100 (v14b): 104-126, V/E/D 2/34/24, posse 27,0%, 126 chutes. Saldo −22.
+- Avaliação 35200 (v14b): 129-158, V/E/D 7/23/30, posse 34,1%, 133 chutes. Saldo −29.
+- Avaliação 35300 (v14b): 148-160, V/E/D 4/40/16, posse 34,4%, 154 chutes. Saldo −12.
+- Avaliação 35400 (v14b): 182-186, V/E/D 7/42/11, posse 34,6%, 192 chutes. Saldo −4.
+- Avaliação 35500 (v14b): 137-144, V/E/D 7/39/14, posse 30,8%, 154 chutes. Saldo −7.
+- Avaliação 35600 (v14b): 141-144, V/E/D 9/39/12, posse 31,5%, 144 chutes. Saldo −3.
+- Avaliação 35700 (v14b): 167-162, V/E/D 6/53/1, posse 30,9%, 171 chutes. Saldo +5.
+- Avaliação 35800 (v14b): 188-194, V/E/D 5/44/11, posse 33,6%, 188 chutes. Saldo −6.
+- Avaliação 35900 (v14b): 135-126, V/E/D 10/49/1, posse 25,9%, 135 chutes. Saldo +9.
+- Avaliação 36000 (v14b): 137-144, V/E/D 6/41/13, posse 27,9%, 142 chutes. Saldo −7. Últimas 3: −6, +9, −7 (média −1). Média do bloco 34900–36000: −5,3 (anteriores −1,75 e −1,8): piorou e ficou mais instável (de +10 a −29; 35100–35300 com média −21). Troca de gols continua (~150 por lado). Últimas 200 partidas de treino: Q médio 0,9, perda 0,35. Sem mudanças; decisão sobre v16 esperando o Max.
+- Avaliação 36100 (v14b): 113-105, V/E/D 8/52/0, posse 26,1%, 116 chutes. Saldo +8.
+- Avaliação 36200 (v14b): 72-97, V/E/D 6/25/29, posse 24,0%, 104 chutes. Saldo −25.
+- Avaliação 36300 (v14b): 119-138, V/E/D 4/33/23, posse 25,3%, 130 chutes. Saldo −19.
+- Avaliação 36400 (v14b): 104-101, V/E/D 5/54/1, posse 24,4%, 109 chutes. Saldo +3.
+- Avaliação 36500 (v14b): 115-110, V/E/D 7/51/2, posse 23,8%, 121 chutes. Saldo +5.
+- Avaliação 36600 (v14b): 137-130, V/E/D 9/49/2, posse 25,7%, 141 chutes. Saldo +7.
+- Avaliação 36700 (v14b): 99-120, V/E/D 5/32/23, posse 22,5%, 101 chutes. Saldo −21.
+- Avaliação 36800 (v14b): 129-132, V/E/D 6/45/9, posse 25,2%, 133 chutes. Saldo −3.
+- Avaliação 36900 (v14b): 137-144, V/E/D 4/45/11, posse 29,2%, 141 chutes. Saldo −7.
+- Avaliação 37000 (v14b): 148-143, V/E/D 8/49/3, posse 29,1%, 152 chutes. Saldo +5.
+- Avaliação 37100 (v14b): 155-154, V/E/D 6/49/5, posse 29,2%, 157 chutes. Saldo +1.
+- Avaliação 37200 (v14b): 147-157, V/E/D 7/36/17, posse 27,7%, 149 chutes. Saldo −10.
+- Avaliação 37300 (v14b): 121-129, V/E/D 7/40/13, posse 28,9%, 121 chutes. Saldo −8. Últimas 3: +1, −10, −8 (média −6). Média do bloco 36100–37300 (13 avaliações): −4,9. Ainda muito instável (de +8 a −25; três avaliações abaixo de −19). Troca de gols menor (~125 por lado, era ~180) e perda caindo (0,30, era 0,43); Q médio 0,3. Sem mudanças; decisão sobre v16 esperando o Max.
+
+## v16 — gol sofrido de 5 para 12, contra a troca de gols (2026-12-10, partida 37492)
+- **Diagnóstico (Max viu no jogo):** o agente pega a bola na defesa e corre para o próprio gol para fazer gol contra. Como quem sofre o gol dá a saída, o Brasil sai com a bola e marca do outro lado. Com `goal=10` e `goal_against=5`, cada volta rendia cerca de +6 (−5 + 10 + 1 do chute). Isso explica as avaliações com ~150–200 gols por lado, quase tudo empate, desde ~32400 (perda subiu de 0,19 para 0,43, Q médio positivo).
+- **Pedido do Max:** aplicar a v16 ("sim", 12h03 de qui 10/12).
+- **Arquivo mudado:** `app/rl/snesrl/run_dqn.py`, linha 47: `goal_against` de 5,0 para 12,0 (maior que `goal` 10 + `shot_on_target` 1, para cada volta dar prejuízo). Nada mais mudou (lr 1e-5, epsilon 0,05). MD5 af790c77….
+- **Pesos:** `rede.pt` recebeu o checkpoint completo `rede_v14b_27100.pt` (partida 27100, 54-50, +4), de antes do vício. Contadores atuais mantidos (partida 37492, decisão 8.435.700). `melhor_aval` voltou ao da 27100 (54-50), para que as redes do regime de troca de gols não bloqueiem as novas melhores.
+- **Backups:** `app/rl/snesrl/run_dqn_v14b.py.bak`, `runs/dqn/rede_v14b_final.pt` (partida 37492) e `runs/dqn/rede_melhor_v14b.pt` (a "melhor" do regime de troca, 35000).
+- **Container:** imagem refeita e recriada com `--gpus all --cpus 4 --memory 6g`. Primeiras partidas (37493–37500): sem erro, perda ~0,2.
+- **Atenção:** as demos (`demos_dqn_v10`) guardam recompensas calculadas com a regra antiga (`goal_against` 5). Como nas demos o Max não faz gol contra, o efeito deve ser pequeno.
+- **Critério:** nas avaliações 37600 a 37800 a troca de gols deve sumir (gols voltando a ~50 por lado) e a média de 3 avaliações ficar melhor que −5.
+- Monitoramento a cada 2 h continua.

@@ -44,7 +44,7 @@ DISPOSITIVO = torch.device("cuda" if torch.cuda.is_available() else "cpu")   # G
 RECOMPENSA = RewardConfig(
     # --- placar ---
     goal=10.0,                  # gol do Brasil
-    goal_against=5.0,            # gol da Argentina (punicao)
+    goal_against=12.0,           # gol da Argentina (punicao); v16: 5 -> 12, maior que goal (10) + chute (1), contra a troca de gols
     win=10.0,                   # vitoria: +10 na ultima decisao da partida
     draw=-5.0,                  # empate: SOMADO como esta (negativo = punicao): -5 na ultima decisao
     loss=10.0,                  # derrota: SUBTRAIDO (positivo = punicao): -10 na ultima decisao. Com win, draw ou loss != 0 o fim vira `terminated`
