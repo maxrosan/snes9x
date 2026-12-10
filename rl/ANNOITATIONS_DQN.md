@@ -1162,3 +1162,11 @@ O que a pesquisa diz:
 - Avaliação 38900 (v16): 42-43, V/E/D 6/47/7, posse 15,6%, 64 chutes. Saldo −1.
 - Avaliação 39000 (v16): 33-31, V/E/D 4/55/1, posse 14,2%, 55 chutes. Saldo +2.
 - Avaliação 39100 (v16): 38-34, V/E/D 7/50/3, posse 13,4%, 56 chutes. Saldo +4. Últimas 3: −1, +2, +4 (média +1,7). Q médio −1,0, perda 0,13. Sem mudanças.
+- Avaliação 39200 (v16): 60-57, V/E/D 10/43/7, posse 15,0%, 75 chutes. Saldo +3.
+- Avaliação 39300 (v16): 66-61, V/E/D 9/47/4, posse 17,0%, 82 chutes. Saldo +5.
+- Avaliação 39400 (v16): 44-40, V/E/D 6/52/2, posse 14,4%, 62 chutes. Saldo +4.
+- Avaliação 39500 (v16): 38-37, V/E/D 3/55/2, posse 12,7%, 58 chutes. Saldo +1.
+- Avaliação 39600 (v16): 52-50, V/E/D 7/48/5, posse 14,6%, 69 chutes. Saldo +2.
+- Avaliação 39700 (v16): 49-45, V/E/D 7/50/3, posse 15,6%, 67 chutes. Saldo +4.
+- Avaliação 39800 (v16): 35-32, V/E/D 6/51/3, posse 15,2%, 53 chutes. Saldo +3.
+- Avaliação 39900 (v16): 29-23, V/E/D 8/50/2, posse 14,2%, 48 chutes. Saldo +6. Menor número de gols sofridos da v16 (23). Últimas 3: +4, +3, +6 (média +4,3). **Marco: oito avaliações seguidas com saldo positivo (39200–39900), média +3,5** — a primeira sequência em que o Brasil vence a Argentina de forma consistente. Derrotas por avaliação caíram para 2–7. Q médio −1,1, perda 0,13. Melhor rede segue a 38800 (+7). Sem mudanças.
