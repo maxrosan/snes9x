@@ -1170,3 +1170,27 @@ O que a pesquisa diz:
 - Avaliação 39700 (v16): 49-45, V/E/D 7/50/3, posse 15,6%, 67 chutes. Saldo +4.
 - Avaliação 39800 (v16): 35-32, V/E/D 6/51/3, posse 15,2%, 53 chutes. Saldo +3.
 - Avaliação 39900 (v16): 29-23, V/E/D 8/50/2, posse 14,2%, 48 chutes. Saldo +6. Menor número de gols sofridos da v16 (23). Últimas 3: +4, +3, +6 (média +4,3). **Marco: oito avaliações seguidas com saldo positivo (39200–39900), média +3,5** — a primeira sequência em que o Brasil vence a Argentina de forma consistente. Derrotas por avaliação caíram para 2–7. Q médio −1,1, perda 0,13. Melhor rede segue a 38800 (+7). Sem mudanças.
+- Avaliação 40000 (v16): 60-55, V/E/D 8/49/3, posse 16,7%, 80 chutes. Saldo +5.
+- Avaliação 40100 (v16): 52-46, V/E/D 7/52/1, posse 15,9%, 71 chutes. Saldo +6.
+- Avaliação 40200 (v16): 43-41, V/E/D 6/50/4, posse 17,8%, 60 chutes. Saldo +2.
+- Avaliação 40300 (v16): 33-37, V/E/D 4/48/8, posse 14,6%, 59 chutes. Saldo −4.
+- Avaliação 40400 (v16): 48-44, V/E/D 7/50/3, posse 16,5%, 66 chutes. Saldo +4.
+- Avaliação 40500 (v16): 40-40, V/E/D 6/48/6, posse 16,7%, 61 chutes. Saldo 0.
+- Avaliação 40600 (v16): 41-51, V/E/D 1/51/8, posse 15,5%, 69 chutes. Saldo −10.
+- Avaliação 40700 (v16): 39-39, V/E/D 7/46/7, posse 13,0%, 64 chutes. Saldo 0.
+- Avaliação 40800 (v16): 38-37, V/E/D 6/49/5, posse 14,1%, 60 chutes. Saldo +1.
+- Avaliação 40900 (v16): 49-45, V/E/D 8/48/4, posse 15,2%, 68 chutes. Saldo +4.
+- Avaliação 41000 (v16): 48-44, V/E/D 7/50/3, posse 17,0%, 67 chutes. Saldo +4.
+- Avaliação 41100 (v16): 46-44, V/E/D 8/46/6, posse 17,3%, 62 chutes. Saldo +2. Últimas 3: +4, +4, +2 (média +3,3). Média do bloco 40000–41100: +1,2 (anterior, 39200–39900: +3,5). 9 de 12 com saldo ≥ 0; uma queda isolada na 40600 (−10). Placares normais (~45 gols por lado), Q médio −1,05, perda 0,14. Melhor rede segue a 38800 (+7). Sem mudanças.
+- **Avaliação 41200 (v16): 54-46, V/E/D 8/52/0, posse 16,7%, 70 chutes. Saldo +8 — nova melhor rede** (supera a 38800, +7). Nenhuma derrota em 60 jogos. Copiado `rede_melhor.pt` para `runs/dqn/rede_v16_41200.pt`.
+- Avaliação 41300 (v16): 47-43, V/E/D 8/48/4, posse 15,2%, 70 chutes. Saldo +4.
+- Avaliação 41400 (v16): 62-57, V/E/D 8/49/3, posse 15,1%, 81 chutes. Saldo +5.
+- Avaliação 41500 (v16): 42-40, V/E/D 6/50/4, posse 16,0%, 59 chutes. Saldo +2.
+- Avaliação 41600 (v16): 49-43, V/E/D 7/52/1, posse 17,7%, 66 chutes. Saldo +6.
+- Avaliação 41700 (v16): 55-55, V/E/D 7/46/7, posse 15,6%, 73 chutes. Saldo 0.
+- Avaliação 41800 (v16): 39-36, V/E/D 7/49/4, posse 16,6%, 57 chutes. Saldo +3.
+- Avaliação 41900 (v16): 60-53, V/E/D 7/53/0, posse 17,9%, 81 chutes. Saldo +7.
+- Avaliação 42000 (v16): 68-62, V/E/D 8/50/2, posse 19,9%, 83 chutes. Saldo +6.
+- Avaliação 42100 (v16): 49-46, V/E/D 7/49/4, posse 17,5%, 67 chutes. Saldo +3.
+- Avaliação 42200 (v16): 50-42, V/E/D 9/50/1, posse 16,7%, 67 chutes. Saldo +8 (empata com a melhor, 41200; não trocou).
+- Avaliação 42300 (v16): 47-47, V/E/D 5/50/5, posse 15,0%, 66 chutes. Saldo 0. Últimas 3: +3, +8, 0 (média +3,7). **Marco: doze avaliações seguidas sem saldo negativo (41200–42300), média +4,3 — o melhor bloco já medido.** Derrotas por avaliação entre 0 e 7. Placares normais (~50 por lado), Q médio −1,2, perda 0,11. Sem mudanças.
