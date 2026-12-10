@@ -1158,3 +1158,7 @@ O que a pesquisa diz:
 - Avaliação 38500 (v16): 42-38, V/E/D 7/50/3, posse 14,5%, 57 chutes. Saldo +4 (empata com a melhor, 27100; não trocou).
 - Avaliação 38600 (v16): 56-55, V/E/D 8/45/7, posse 18,1%, 73 chutes. Saldo +1.
 - Avaliação 38700 (v16): 42-41, V/E/D 8/45/7, posse 16,5%, 59 chutes. Saldo +1. Últimas 3: +4, +1, +1 (média +2). **Média das 13 avaliações da v16 (37500–38700): +0,5, a melhor e mais estável já medida** (todas entre −4 e +4; 9 com saldo ≥ +1). Últimas 200 partidas de treino: Q médio −1,2, perda 0,15. Sem mudanças.
+- **Avaliação 38800 (v16): 58-51, V/E/D 8/51/1, posse 16,8%, 75 chutes. Saldo +7 — nova melhor rede** (supera a 27100, +4), no regime limpo (sem troca de gols). Só 1 derrota em 60 jogos. Copiado `rede_melhor.pt` para `runs/dqn/rede_v16_38800.pt`.
+- Avaliação 38900 (v16): 42-43, V/E/D 6/47/7, posse 15,6%, 64 chutes. Saldo −1.
+- Avaliação 39000 (v16): 33-31, V/E/D 4/55/1, posse 14,2%, 55 chutes. Saldo +2.
+- Avaliação 39100 (v16): 38-34, V/E/D 7/50/3, posse 13,4%, 56 chutes. Saldo +4. Últimas 3: −1, +2, +4 (média +1,7). Q médio −1,0, perda 0,13. Sem mudanças.
