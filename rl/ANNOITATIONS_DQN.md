@@ -1207,3 +1207,15 @@ O que a pesquisa diz:
 - Avaliação 43400 (v16): 52-46, V/E/D 9/48/3, posse 20,0%, 71 chutes. Saldo +6.
 - Avaliação 43500 (v16): 46-41, V/E/D 8/49/3, posse 17,1%, 65 chutes. Saldo +5.
 - Avaliação 43600 (v16): 58-55, V/E/D 7/49/4, posse 19,2%, 78 chutes. Saldo +3. Últimas 3: +6, +5, +3 (média +4,7). Média do bloco 42400–43600 (13 avaliações): +3,8, todas com saldo ≥ 0. **Marco: 25 avaliações seguidas sem saldo negativo (41200–43600).** Posse subindo (até 20%). Placares normais, Q médio −1,0, perda 0,12. Melhor rede segue a 41200 (+8). Sem mudanças.
+- Avaliação 43700 (v16): 46-43, V/E/D 6/51/3, posse 17,2%, 64 chutes. Saldo +3.
+- Avaliação 43800 (v16): 52-46, V/E/D 9/48/3, posse 17,9%, 70 chutes. Saldo +6.
+- Avaliação 43900 (v16): 59-58, V/E/D 6/49/5, posse 17,4%, 79 chutes. Saldo +1.
+- Avaliação 44000 (v16): 40-31, V/E/D 10/49/1, posse 14,8%, 56 chutes. Saldo +9. **NOVA MELHOR** (supera a 41200, +8); copiada para runs/dqn/rede_v16_44000.pt. 10 vitórias, recorde da v16.
+- Avaliação 44100 (v16): 39-37, V/E/D 5/52/3, posse 16,4%, 57 chutes. Saldo +2.
+- Avaliação 44200 (v16): 38-42, V/E/D 5/46/9, posse 17,1%, 60 chutes. Saldo −4 (encerra a sequência de 29 avaliações sem saldo negativo, 41200–44100).
+- Avaliação 44300 (v16): 48-49, V/E/D 6/47/7, posse 17,3%, 65 chutes. Saldo −1.
+- Avaliação 44400 (v16): 49-44, V/E/D 8/49/3, posse 17,7%, 66 chutes. Saldo +5.
+- Avaliação 44500 (v16): 34-32, V/E/D 5/52/3, posse 16,0%, 53 chutes. Saldo +2.
+- Avaliação 44600 (v16): 50-45, V/E/D 8/49/3, posse 17,9%, 68 chutes. Saldo +5.
+- Avaliação 44700 (v16): 53-54, V/E/D 7/45/8, posse 17,7%, 72 chutes. Saldo −1.
+- Avaliação 44800 (v16): 80-78, V/E/D 7/48/5, posse 19,9%, 100 chutes. Saldo +2. Últimas 3: +5, −1, +2 (média +2,0). Média do bloco 43700–44800 (12 avaliações): +2,4. Atenção: 44800 teve o maior número de gols da v16 (158 no total), ainda abaixo do limiar de ~100 por lado; perda média subiu para 0,16 (era 0,12), Q médio −1,06. Acompanhar se os gols seguem subindo (sinal de nova troca de gols). Sem mudanças.
