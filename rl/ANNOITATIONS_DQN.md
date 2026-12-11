@@ -1194,3 +1194,16 @@ O que a pesquisa diz:
 - Avaliação 42100 (v16): 49-46, V/E/D 7/49/4, posse 17,5%, 67 chutes. Saldo +3.
 - Avaliação 42200 (v16): 50-42, V/E/D 9/50/1, posse 16,7%, 67 chutes. Saldo +8 (empata com a melhor, 41200; não trocou).
 - Avaliação 42300 (v16): 47-47, V/E/D 5/50/5, posse 15,0%, 66 chutes. Saldo 0. Últimas 3: +3, +8, 0 (média +3,7). **Marco: doze avaliações seguidas sem saldo negativo (41200–42300), média +4,3 — o melhor bloco já medido.** Derrotas por avaliação entre 0 e 7. Placares normais (~50 por lado), Q médio −1,2, perda 0,11. Sem mudanças.
+- Avaliação 42400 (v16): 42-41, V/E/D 7/47/6, posse 14,8%, 61 chutes. Saldo +1.
+- Avaliação 42500 (v16): 44-41, V/E/D 8/47/5, posse 15,9%, 62 chutes. Saldo +3.
+- Avaliação 42600 (v16): 46-39, V/E/D 8/51/1, posse 16,6%, 64 chutes. Saldo +7.
+- Avaliação 42700 (v16): 35-32, V/E/D 6/51/3, posse 15,7%, 54 chutes. Saldo +3.
+- Avaliação 42800 (v16): 44-41, V/E/D 7/49/4, posse 16,0%, 62 chutes. Saldo +3.
+- Avaliação 42900 (v16): 52-52, V/E/D 6/48/6, posse 17,8%, 71 chutes. Saldo 0.
+- Avaliação 43000 (v16): 44-39, V/E/D 7/51/2, posse 16,0%, 61 chutes. Saldo +5.
+- Avaliação 43100 (v16): 53-50, V/E/D 8/47/5, posse 16,7%, 71 chutes. Saldo +3.
+- Avaliação 43200 (v16): 40-38, V/E/D 7/48/5, posse 15,6%, 65 chutes. Saldo +2.
+- Avaliação 43300 (v16): 48-40, V/E/D 8/52/0, posse 18,1%, 66 chutes. Saldo +8 (empata com a melhor, 41200; não trocou). Nenhuma derrota.
+- Avaliação 43400 (v16): 52-46, V/E/D 9/48/3, posse 20,0%, 71 chutes. Saldo +6.
+- Avaliação 43500 (v16): 46-41, V/E/D 8/49/3, posse 17,1%, 65 chutes. Saldo +5.
+- Avaliação 43600 (v16): 58-55, V/E/D 7/49/4, posse 19,2%, 78 chutes. Saldo +3. Últimas 3: +6, +5, +3 (média +4,7). Média do bloco 42400–43600 (13 avaliações): +3,8, todas com saldo ≥ 0. **Marco: 25 avaliações seguidas sem saldo negativo (41200–43600).** Posse subindo (até 20%). Placares normais, Q médio −1,0, perda 0,12. Melhor rede segue a 41200 (+8). Sem mudanças.
