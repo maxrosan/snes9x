@@ -1219,3 +1219,29 @@ O que a pesquisa diz:
 - Avaliação 44600 (v16): 50-45, V/E/D 8/49/3, posse 17,9%, 68 chutes. Saldo +5.
 - Avaliação 44700 (v16): 53-54, V/E/D 7/45/8, posse 17,7%, 72 chutes. Saldo −1.
 - Avaliação 44800 (v16): 80-78, V/E/D 7/48/5, posse 19,9%, 100 chutes. Saldo +2. Últimas 3: +5, −1, +2 (média +2,0). Média do bloco 43700–44800 (12 avaliações): +2,4. Atenção: 44800 teve o maior número de gols da v16 (158 no total), ainda abaixo do limiar de ~100 por lado; perda média subiu para 0,16 (era 0,12), Q médio −1,06. Acompanhar se os gols seguem subindo (sinal de nova troca de gols). Sem mudanças.
+- Avaliação 44900 (v16): 55-56, V/E/D 6/47/7, posse 16,3%, 74 chutes. Saldo −1.
+- Reinício do Pichau: o Windows reiniciou por volta de sex 11/12 00h30 (03h30 UTC). O container voltou sozinho (restart unless-stopped, 03:31 UTC), sem erro (exit 0, sem OOM), e o treino retomou de rede.pt com 45000 partidas ("checkpoint carregado ... 45000 partidas, 10125000 decisoes, epsilon 0.05"). Perdeu só a avaliação da 45000, que não chegou a rodar. Nenhuma intervenção.
+- Avaliação 45100 (v16): 42-38, V/E/D 9/46/5, posse 19,7%, 62 chutes. Saldo +4.
+- Avaliação 45200 (v16): 30-25, V/E/D 5/55/0, posse 17,1%, 45 chutes. Saldo +5.
+- Avaliação 45300 (v16): 45-42, V/E/D 9/45/6, posse 18,0%, 62 chutes. Saldo +3.
+- Avaliação 45400 (v16): 37-40, V/E/D 3/51/6, posse 18,0%, 58 chutes. Saldo −3.
+- Avaliação 45500 (v16): 48-49, V/E/D 5/49/6, posse 19,6%, 65 chutes. Saldo −1.
+- Avaliação 45600 (v16): 41-38, V/E/D 8/47/5, posse 19,5%, 56 chutes. Saldo +3.
+- Avaliação 45700 (v16): 57-58, V/E/D 5/49/6, posse 19,1%, 73 chutes. Saldo −1.
+- Avaliação 45800 (v16): 53-51, V/E/D 6/50/4, posse 19,5%, 67 chutes. Saldo +2.
+- Avaliação 45900 (v16): 61-56, V/E/D 5/55/0, posse 19,1%, 81 chutes. Saldo +5.
+- Avaliação 46000 (v16): 51-47, V/E/D 7/50/3, posse 19,7%, 69 chutes. Saldo +4. Últimas 3: +2, +5, +4 (média +3,7). Média do bloco 44900–46000 (11 avaliações): +1,8. Gols voltaram ao normal (máx. 61 por lado; o pico de 80-78 na 44800 não se repetiu); perda média 0,14, Q médio −0,85. Posse estável em ~19%. Melhor rede segue a 44000 (+9). Sem mudanças.
+- Avaliação 46100 (v16): 62-60, V/E/D 5/52/3, posse 20,8%, 84 chutes. Saldo +2.
+- Avaliação 46200 (v16): 70-72, V/E/D 4/50/6, posse 20,7%, 94 chutes. Saldo −2.
+- Avaliação 46300 (v16): 52-57, V/E/D 3/49/8, posse 20,6%, 74 chutes. Saldo −5.
+- Avaliação 46400 (v16): 40-43, V/E/D 5/47/8, posse 17,2%, 65 chutes. Saldo −3.
+- Avaliação 46500 (v16): 48-51, V/E/D 7/43/10, posse 18,6%, 67 chutes. Saldo −3.
+- Avaliação 46600 (v16): 44-39, V/E/D 6/53/1, posse 16,3%, 61 chutes. Saldo +5.
+- Avaliação 46700 (v16): 62-68, V/E/D 4/46/10, posse 21,5%, 78 chutes. Saldo −6.
+- Avaliação 46800 (v16): 91-89, V/E/D 7/48/5, posse 23,7%, 104 chutes. Saldo +2.
+- Avaliação 46900 (v16): 110-101, V/E/D 9/51/0, posse 25,9%, 126 chutes. Saldo +9. "Nova melhor" pelo critério (empata em saldo com a 44000, mas com mais gols); copiada para runs/dqn/rede_v16_46900.pt. SUSPEITA: primeira avaliação da v16 com mais de 100 gols por lado.
+- Avaliação 47000 (v16): 86-83, V/E/D 7/49/4, posse 25,7%, 101 chutes. Saldo +3.
+- Avaliação 47100 (v16): 90-88, V/E/D 4/54/2, posse 23,6%, 107 chutes. Saldo +2.
+- Avaliação 47200 (v16): 91-86, V/E/D 9/47/4, posse 25,4%, 103 chutes. Saldo +5.
+- Avaliação 47300 (v16): 73-68, V/E/D 7/51/2, posse 22,8%, 87 chutes. Saldo +5. Últimas 3: +2, +5, +5 (média +4,0). Média do bloco 46100–47300 (13 avaliações): +1,1.
+- ALERTA (sex 11/12, 04h20): sinais de nova troca de gols na v16, como na v14b a partir da 32400. Gols por lado na avaliação subiram de ~45 (até 46000) para ~90 (46800–47200), com 110-101 na 46900. No treino, gols por partida subiram de BRA 0,31 / ARG 0,75 (44000–44300) para BRA 0,49 / ARG 1,08 (47000–47339), com vários 3-3 e 2-4; Q médio subiu de −0,85 para −0,55 (até +3,3 nos jogos de muitos gols); perda média 0,12 → 0,19. Ex.: partida 47191 empatou 3-3 com 3 chutes e recompensa +23 (só gols, chutes e empate dariam −8: o resto vem de faixas/posse/passes). Avisei o Max; nada mudado. Redes seguras guardadas: rede_v16_44000.pt (40-31, +9) e rede_v16_41200.pt.
