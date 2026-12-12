@@ -1475,3 +1475,16 @@ O que a pesquisa diz:
 - Avaliação 67000 (v17): 40-35, V/E/D 9/48/3, posse 20,2%, 59 chutes. Saldo +5.
 - Avaliação 67100 (v17): 40-41, V/E/D 6/47/7, posse 20,9%, 60 chutes. Saldo −1. Últimas 3: +5, +5, −1 (média +3,0). Média do bloco 66000–67100 (12 avaliações): +3,9.
 - **Marco da v17: 19 avaliações seguidas com saldo positivo (65100–67000), média +4,3**, a sequência mais longa do projeto, toda no regime limpo (~26–46 gols por lado). Derrotas por avaliação entre 0 e 8. Posse subiu de ~15% para ~21%. Treino (últimas 300): 0,32 × 0,61 gols por partida, só 2 gols contra; Q médio −1,12, perda 0,14. Sem nova melhor: o +12 da 54800 (fase com troca de gols) ainda não foi superado.
+- Avaliação 67200 (v17): 53-45, V/E/D 11/46/3, posse 20,1%, 66 chutes. Saldo +8.
+- Avaliação 67300 (v17): 35-28, V/E/D 10/47/3, posse 18,9%, 51 chutes. Saldo +7.
+- Avaliação 67400 (v17): 46-45, V/E/D 6/49/5, posse 18,6%, 69 chutes. Saldo +1.
+- Avaliação 67500 (v17): 42-44, V/E/D 5/48/7, posse 18,3%, 63 chutes. Saldo −2. Últimas 3: +7, +1, −2 (média +2,0). Treino (últimas 300): 0,28 × 0,68 gols por partida, 7 gols contra prováveis (subiu de 2); Q médio −1,18, perda 0,14.
+- Avaliação 67600 (v17): 44-41, V/E/D 7/49/4, posse 20,4%, 63 chutes. Saldo +3.
+- Avaliação 67700 (v17): 54-45, V/E/D 10/49/1, posse 20,0%, 68 chutes. Saldo +9.
+- Avaliação 67800 (v17): 78-74, V/E/D 8/48/4, posse 23,1%, 94 chutes. Saldo +4.
+- Avaliação 67900 (v17): 85-88, V/E/D 7/43/10, posse 24,4%, 99 chutes. Saldo −3.
+- Avaliação 68000 (v17): 113-116, V/E/D 7/43/10, posse 28,3%, 130 chutes. Saldo −3.
+- Avaliação 68100 (v17): 87-89, V/E/D 9/40/11, posse 22,9%, 108 chutes. Saldo −2.
+- Avaliação 68200 (v17): 94-91, V/E/D 7/49/4, posse 24,8%, 106 chutes. Saldo +3.
+- Avaliação 68300 (v17): 81-74, V/E/D 10/47/3, posse 22,6%, 95 chutes. Saldo +7. Últimas 3: −2, +3, +7 (média +2,7). Média do bloco 67600–68300 (8 avaliações): +2,25.
+- **ALERTA (sáb 12/12 14h56): troca de gols voltando também na v17.** Gols por lado subiram de ~30–45 (65100–67600) para ~75–115 (67800–68300), com 113-116 na 68000. No treino (últimas 300): 0,46 × 1,09 gols por partida (era 0,28 × 0,68). Estimativa de gol contra pela recompensa (derrota ≤ −35): 21 nas 300 partidas anteriores e 6 nas últimas 300. Com mais gols por partida, essa estimativa fica pouco confiável (um 0-3 normal também dá ~−46). Hipótese: o gol contra direto ficou caro, mas a rede pode estar deixando a Argentina marcar (punição 12), e o ciclo da v16 volta por esse caminho. Max avisado; nada mudado. Para confirmar, falta medir o evento gol_contra_bra de verdade (opção 1, à espera do ok do Max).
