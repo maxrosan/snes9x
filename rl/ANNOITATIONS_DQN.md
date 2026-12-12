@@ -1245,3 +1245,220 @@ O que a pesquisa diz:
 - Avaliação 47200 (v16): 91-86, V/E/D 9/47/4, posse 25,4%, 103 chutes. Saldo +5.
 - Avaliação 47300 (v16): 73-68, V/E/D 7/51/2, posse 22,8%, 87 chutes. Saldo +5. Últimas 3: +2, +5, +5 (média +4,0). Média do bloco 46100–47300 (13 avaliações): +1,1.
 - ALERTA (sex 11/12, 04h20): sinais de nova troca de gols na v16, como na v14b a partir da 32400. Gols por lado na avaliação subiram de ~45 (até 46000) para ~90 (46800–47200), com 110-101 na 46900. No treino, gols por partida subiram de BRA 0,31 / ARG 0,75 (44000–44300) para BRA 0,49 / ARG 1,08 (47000–47339), com vários 3-3 e 2-4; Q médio subiu de −0,85 para −0,55 (até +3,3 nos jogos de muitos gols); perda média 0,12 → 0,19. Ex.: partida 47191 empatou 3-3 com 3 chutes e recompensa +23 (só gols, chutes e empate dariam −8: o resto vem de faixas/posse/passes). Avisei o Max; nada mudado. Redes seguras guardadas: rede_v16_44000.pt (40-31, +9) e rede_v16_41200.pt.
+- Avaliação 47400 (v16): 111-107, V/E/D 7/50/3, posse 26,5%, 123 chutes. Saldo +4.
+- Avaliação 47500 (v16): 84-75, V/E/D 9/51/0, posse 24,2%, 93 chutes. Saldo +9 (empata com a melhor 46900; não trocou).
+- Avaliação 47600 (v16): 82-79, V/E/D 7/49/4, posse 23,3%, 95 chutes. Saldo +3.
+- Avaliação 47700 (v16): 70-69, V/E/D 5/51/4, posse 22,5%, 80 chutes. Saldo +1.
+- Avaliação 47800 (v16): 86-91, V/E/D 5/45/10, posse 24,6%, 97 chutes. Saldo −5.
+- Avaliação 47900 (v16): 70-65, V/E/D 7/51/2, posse 21,7%, 83 chutes. Saldo +5.
+- Avaliação 48000 (v16): 84-81, V/E/D 4/55/1, posse 23,1%, 103 chutes. Saldo +3.
+- Avaliação 48100 (v16): 102-97, V/E/D 7/51/2, posse 27,9%, 116 chutes. Saldo +5.
+- Avaliação 48200 (v16): 108-109, V/E/D 7/45/8, posse 29,4%, 120 chutes. Saldo −1.
+- Avaliação 48300 (v16): 92-85, V/E/D 7/53/0, posse 27,4%, 104 chutes. Saldo +7.
+- Avaliação 48400 (v16): 107-115, V/E/D 4/45/11, posse 29,0%, 123 chutes. Saldo −8.
+- Avaliação 48500 (v16): 123-133, V/E/D 5/40/15, posse 30,4%, 136 chutes. Saldo −10 (pior da v16; 15 derrotas). Últimas 3: +7, −8, −10 (média −3,7). Média do bloco 47400–48500 (12 avaliações): +1,1.
+- Troca de gols PIORANDO (sex 11/12, 06h22): gols por lado nas avaliações em ~100–130 (eram ~90 no bloco anterior e ~45 até 46000), com o saldo virando negativo e as derrotas subindo (11 e 15 nas duas últimas). Treino (últimas 300): gols/partida BRA 0,53 ARG 1,24 (era 0,49 × 1,08), 9 partidas com 6+ gols. Q médio −0,49, perda 0,20. Ainda abaixo dos ~200 por lado da v14b, mas na mesma trajetória. Max avisado de novo; nada mudado (aguardando a decisão dele).
+- Avaliação 48600 (v16): 122-120, V/E/D 7/48/5, posse 30,9%, 135 chutes. Saldo +2.
+- Avaliação 48700 (v16): 101-97, V/E/D 7/50/3, posse 27,4%, 111 chutes. Saldo +4.
+- Avaliação 48800 (v16): 124-133, V/E/D 4/43/13, posse 29,6%, 136 chutes. Saldo −9.
+- Avaliação 48900 (v16): 91-88, V/E/D 7/49/4, posse 24,7%, 102 chutes. Saldo +3.
+- Avaliação 49000 (v16): 109-107, V/E/D 7/48/5, posse 25,6%, 120 chutes. Saldo +2.
+- Avaliação 49100 (v16): 133-139, V/E/D 5/44/11, posse 33,6%, 144 chutes. Saldo −6.
+- Avaliação 49200 (v16): 103-103, V/E/D 4/52/4, posse 28,7%, 118 chutes. Saldo 0.
+- Avaliação 49300 (v16): 151-149, V/E/D 7/48/5, posse 35,9%, 164 chutes. Saldo +2.
+- Avaliação 49400 (v16): 117-110, V/E/D 7/53/0, posse 31,8%, 131 chutes. Saldo +7.
+- Avaliação 49500 (v16): 138-136, V/E/D 7/48/5, posse 31,9%, 151 chutes. Saldo +2.
+- Avaliação 49600 (v16): 142-145, V/E/D 6/45/9, posse 34,2%, 153 chutes. Saldo −3.
+- Avaliação 49700 (v16): 118-117, V/E/D 6/49/5, posse 28,7%, 131 chutes. Saldo +1.
+- Avaliação 49800 (v16): 135-136, V/E/D 6/47/7, posse 31,9%, 146 chutes. Saldo −1. Últimas 3: −3, +1, −1 (média −1,0). Média do bloco 48600–49800 (13 avaliações): +0,3.
+- Troca de gols segue piorando (sex 11/12, 08h25): gols por lado em ~100–150 (pico 151-149 na 49300), posse da avaliação 25–36%. Treino (últimas 300): 0,53 × 1,30 gols por partida, 10 partidas com 6+ gols; Q médio −0,42, perda 0,21. Saldo médio caiu para ~0: o jogo virou troca de gols sem ganho real. Max avisado pela 3ª vez; nada mudado. Lenovo inacessível nesta rodada também: push pendente desde 7f27fb44.
+- Avaliação 49900 (v16): 100-109, V/E/D 0/51/9, posse 27,9%, 115 chutes. Saldo −9 (nenhuma vitória).
+- Avaliação 50000 (v16): 138-134, V/E/D 7/50/3, posse 32,6%, 149 chutes. Saldo +4.
+- Avaliação 50100 (v16): 146-144, V/E/D 6/50/4, posse 31,9%, 161 chutes. Saldo +2.
+- Avaliação 50200 (v16): 138-129, V/E/D 9/51/0, posse 33,6%, 148 chutes. Saldo +9. "Nova melhor" pelo critério (mesmo saldo da 44000 e da 46900, com mais gols); copiada para runs/dqn/rede_v16_50200.pt. SUSPEITA (troca de gols).
+- Avaliação 50300 (v16): 171-169, V/E/D 6/50/4, posse 37,8%, 182 chutes. Saldo +2.
+- Avaliação 50400 (v16): 179-175, V/E/D 8/48/4, posse 36,8%, 189 chutes. Saldo +4.
+- Avaliação 50500 (v16): 157-159, V/E/D 4/50/6, posse 38,8%, 168 chutes. Saldo −2.
+- Avaliação 50600 (v16): 167-161, V/E/D 9/48/3, posse 36,6%, 176 chutes. Saldo +6.
+- Avaliação 50700 (v16): 120-122, V/E/D 7/44/9, posse 31,5%, 132 chutes. Saldo −2.
+- Avaliação 50800 (v16): 113-108, V/E/D 7/51/2, posse 29,3%, 124 chutes. Saldo +5.
+- Avaliação 50900 (v16): 118-112, V/E/D 7/52/1, posse 29,3%, 128 chutes. Saldo +6.
+- Avaliação 51000 (v16): 134-135, V/E/D 6/47/7, posse 31,6%, 144 chutes. Saldo −1. Últimas 3: +5, +6, −1 (média +3,3). Média do bloco 49900–51000 (12 avaliações): +2,0.
+- Troca de gols chegou a ~170–180 por lado (50300: 171-169; 50400: 179-175), perto dos ~200 da v14b; depois voltou a ~110–135. Treino (últimas 300): 0,55 × 1,27 gols por partida; Q médio −0,25 (subindo), perda 0,22. Saldo segue em torno de +2 (sem ganho real). Max avisado pela 4ª vez; nada mudado. Lenovo inacessível pela 3ª rodada seguida: push pendente desde 7f27fb44.
+- Avaliação 51100 (v16): 158-158, V/E/D 6/48/6, posse 37,4%, 169 chutes. Saldo 0.
+- Avaliação 51200 (v16): 161-169, V/E/D 2/48/10, posse 35,8%, 172 chutes. Saldo −8.
+- Avaliação 51300 (v16): 159-159, V/E/D 4/52/4, posse 37,2%, 170 chutes. Saldo 0.
+- Avaliação 51400 (v16): 163-162, V/E/D 5/51/4, posse 38,1%, 174 chutes. Saldo +1.
+- Avaliação 51500 (v16): 167-162, V/E/D 7/51/2, posse 39,4%, 176 chutes. Saldo +5.
+- Avaliação 51600 (v16): 178-189, V/E/D 7/35/18, posse 40,4%, 188 chutes. Saldo −11 (18 derrotas, pior da v16).
+- Avaliação 51700 (v16): 124-129, V/E/D 5/45/10, posse 34,1%, 135 chutes. Saldo −5.
+- Avaliação 51800 (v16): 113-111, V/E/D 7/48/5, posse 33,6%, 125 chutes. Saldo +2.
+- Avaliação 51900 (v16): 140-137, V/E/D 6/51/3, posse 35,6%, 151 chutes. Saldo +3.
+- Avaliação 52000 (v16): 140-149, V/E/D 5/41/14, posse 35,6%, 153 chutes. Saldo −9.
+- Avaliação 52100 (v16): 160-159, V/E/D 7/47/6, posse 39,7%, 175 chutes. Saldo +1.
+- Avaliação 52200 (v16): 140-141, V/E/D 5/49/6, posse 34,5%, 154 chutes. Saldo −1.
+- Avaliação 52300 (v16): 152-159, V/E/D 7/39/14, posse 36,7%, 166 chutes. Saldo −7. Últimas 3: +1, −1, −7 (média −2,3). Média do bloco 51100–52300 (13 avaliações): −2,2 (primeiro bloco negativo da v16).
+- Troca de gols estabilizada em ~140–180 por lado (pico 178-189 na 51600), com o saldo agora negativo e derrotas subindo (até 18). Treino (últimas 300): 0,56 × 1,25 gols por partida; Q médio −0,09 (subindo), perda 0,21. Mesmo quadro da v14b. Max avisado pela 5ª vez; nada mudado. Lenovo inacessível pela 4ª rodada: push pendente desde 7f27fb44.
+- Avaliação 52400 (v16): 99-99, V/E/D 7/46/7, posse 28,7%, 111 chutes. Saldo 0.
+- Avaliação 52500 (v16): 94-92, V/E/D 7/48/5, posse 24,6%, 103 chutes. Saldo +2.
+- Avaliação 52600 (v16): 85-86, V/E/D 7/45/8, posse 24,1%, 98 chutes. Saldo −1.
+- Avaliação 52700 (v16): 119-115, V/E/D 7/50/3, posse 33,0%, 131 chutes. Saldo +4.
+- Avaliação 52800 (v16): 122-129, V/E/D 6/41/13, posse 33,2%, 138 chutes. Saldo −7.
+- Avaliação 52900 (v16): 127-124, V/E/D 6/51/3, posse 35,6%, 136 chutes. Saldo +3.
+- Avaliação 53000 (v16): 153-148, V/E/D 7/51/2, posse 37,2%, 163 chutes. Saldo +5.
+- Avaliação 53100 (v16): 115-109, V/E/D 7/52/1, posse 37,9%, 123 chutes. Saldo +6.
+- Avaliação 53200 (v16): 106-102, V/E/D 7/50/3, posse 37,2%, 113 chutes. Saldo +4.
+- Avaliação 53300 (v16): 106-116, V/E/D 1/48/11, posse 32,3%, 125 chutes. Saldo −10.
+- Avaliação 53400 (v16): 78-84, V/E/D 7/40/13, posse 27,7%, 111 chutes. Saldo −6.
+- Avaliação 53500 (v16): 112-111, V/E/D 6/49/5, posse 34,2%, 124 chutes. Saldo +1. Últimas 3: −10, −6, +1 (média −5,0). Média do bloco 52400–53500 (12 avaliações): +0,1.
+- Troca de gols recuou um pouco: ~80–150 por lado (era ~140–180). Treino (últimas 300): 0,38 × 1,12 gols por partida; Q médio caiu para −0,83, perda 0,19. Saldo segue perto de zero, sem ganho real e ainda longe da fase limpa (~45 por lado até 46000). Max avisado pela 6ª vez; nada mudado. Lenovo inacessível pela 5ª rodada: push pendente desde 7f27fb44.
+- Avaliação 53600 (v16): 102-100, V/E/D 4/54/2, posse 32,2%, 117 chutes. Saldo +2.
+- Avaliação 53700 (v16): 152-158, V/E/D 7/40/13, posse 36,0%, 164 chutes. Saldo −6.
+- Avaliação 53800 (v16): 166-164, V/E/D 7/48/5, posse 37,5%, 176 chutes. Saldo +2.
+- Avaliação 53900 (v16): 124-120, V/E/D 7/50/3, posse 34,3%, 132 chutes. Saldo +4.
+- Avaliação 54000 (v16): 121-119, V/E/D 4/54/2, posse 34,0%, 131 chutes. Saldo +2.
+- Avaliação 54100 (v16): 119-117, V/E/D 9/44/7, posse 33,5%, 130 chutes. Saldo +2.
+- Avaliação 54200 (v16): 101-97, V/E/D 6/52/2, posse 32,7%, 115 chutes. Saldo +4.
+- Avaliação 54300 (v16): 93-89, V/E/D 8/48/4, posse 29,0%, 103 chutes. Saldo +4.
+- Avaliação 54400 (v16): 90-88, V/E/D 7/48/5, posse 30,1%, 103 chutes. Saldo +2.
+- Avaliação 54500 (v16): 84-85, V/E/D 5/49/6, posse 29,1%, 101 chutes. Saldo −1.
+- Avaliação 54600 (v16): 59-52, V/E/D 11/45/4, posse 22,9%, 68 chutes. Saldo +7 (11 vitórias, recorde da v16).
+- Avaliação 54700 (v16): 73-68, V/E/D 8/49/3, posse 25,2%, 85 chutes. Saldo +5. Últimas 3: −1, +7, +5 (média +3,7). Média do bloco 53600–54700 (12 avaliações): +2,25.
+- Troca de gols RECUANDO sozinha: gols por lado caíram de ~150–165 (53700–53800) para ~55–75 (54600–54700), com queda contínua desde 54100. Treino (últimas 300): 0,37 × 0,79 gols por partida (era 0,56 × 1,25), só 2 partidas com 6+ gols; Q médio −1,23, perda 0,17 — números parecidos com a fase limpa (44000). Max avisado; nada mudado. Lenovo inacessível pela 6ª rodada: push pendente desde 7f27fb44.
+- Avaliação 54800 (v16): 103-91, V/E/D 14/44/2, posse 29,1%, 109 chutes. Saldo +12. **NOVA MELHOR** (supera +9 da 44000/46900/50200); copiada para runs/dqn/rede_v16_54800.pt. Recorde da v16 em saldo e vitórias (14). Ainda com muitos gols (fim da troca de gols).
+- Avaliação 54900 (v16): 85-79, V/E/D 10/46/4, posse 26,4%, 98 chutes. Saldo +6.
+- Avaliação 55000 (v16): 74-70, V/E/D 9/46/5, posse 25,4%, 89 chutes. Saldo +4.
+- Avaliação 55100 (v16): 57-50, V/E/D 12/43/5, posse 21,5%, 73 chutes. Saldo +7.
+- Avaliação 55200 (v16): 65-60, V/E/D 5/53/2, posse 23,2%, 80 chutes. Saldo +5.
+- Avaliação 55300 (v16): 43-34, V/E/D 11/47/2, posse 18,5%, 58 chutes. Saldo +9.
+- Avaliação 55400 (v16): 32-24, V/E/D 11/46/3, posse 15,0%, 47 chutes. Saldo +8.
+- Avaliação 55500 (v16): 37-36, V/E/D 7/48/5, posse 15,3%, 55 chutes. Saldo +1.
+- Avaliação 55600 (v16): 53-49, V/E/D 7/50/3, posse 15,4%, 63 chutes. Saldo +4.
+- Avaliação 55700 (v16): 42-39, V/E/D 7/49/4, posse 16,4%, 58 chutes. Saldo +3.
+- Avaliação 55800 (v16): 51-46, V/E/D 6/53/1, posse 18,7%, 65 chutes. Saldo +5.
+- Avaliação 55900 (v16): 36-33, V/E/D 10/43/7, posse 18,3%, 51 chutes. Saldo +3.
+- Avaliação 56000 (v16): 35-37, V/E/D 5/48/7, posse 17,9%, 53 chutes. Saldo −2. Últimas 3: +5, +3, −2 (média +2,0). Média do bloco 54800–56000 (13 avaliações): +5,3 — melhor bloco da v16.
+- Troca de gols ACABOU sozinha: gols por lado de volta a ~35–55 (55300–56000), como na fase limpa. Treino (últimas 300): 0,31 × 0,59 gols por partida, nenhuma com 6+ gols; Q médio −1,21, perda 0,14. Lenovo inacessível pela 7ª rodada: push pendente desde 7f27fb44.
+- Avaliação 56100 (v16): 37-33, V/E/D 8/48/4, posse 15,9%, 51 chutes. Saldo +4.
+- Avaliação 56200 (v16): 39-34, V/E/D 8/49/3, posse 16,9%, 54 chutes. Saldo +5.
+- Avaliação 56300 (v16): 44-45, V/E/D 7/45/8, posse 19,0%, 62 chutes. Saldo −1.
+- Avaliação 56400 (v16): 51-44, V/E/D 11/45/4, posse 21,6%, 64 chutes. Saldo +7.
+- Avaliação 56500 (v16): 50-46, V/E/D 9/46/5, posse 18,7%, 63 chutes. Saldo +4.
+- Avaliação 56600 (v16): 59-52, V/E/D 9/49/2, posse 23,0%, 72 chutes. Saldo +7.
+- Avaliação 56700 (v16): 77-69, V/E/D 9/50/1, posse 23,6%, 91 chutes. Saldo +8.
+- Avaliação 56800 (v16): 107-101, V/E/D 10/46/4, posse 31,8%, 114 chutes. Saldo +6.
+- Avaliação 56900 (v16): 143-143, V/E/D 8/44/8, posse 39,1%, 151 chutes. Saldo 0.
+- Avaliação 57000 (v16): 154-162, V/E/D 11/30/19, posse 40,3%, 161 chutes. Saldo −8 (19 derrotas, pior da v16).
+- Avaliação 57100 (v16): 155-152, V/E/D 11/41/8, posse 40,6%, 164 chutes. Saldo +3.
+- Avaliação 57200 (v16): 159-166, V/E/D 9/35/16, posse 41,7%, 168 chutes. Saldo −7. Últimas 3: −8, +3, −7 (média −4,0). Média do bloco 56100–57200 (12 avaliações): +2,3.
+- TROCA DE GOLS VOLTOU (sex 11/12, 20h37): depois de ~2000 partidas limpas (55300–56500, ~35–55 por lado), os gols subiram de novo rapidamente a partir de 56700 e chegaram a ~155–165 por lado em 57000–57200 (posse ~40%). Treino: 0,60 × 1,19 gols por partida, Q médio −0,02, perda 0,20. Padrão cíclico (sai e volta) na v16: a punição de 12 não basta para eliminar a troca. Max avisado; nada mudado. Lenovo inacessível pela 8ª rodada: push pendente desde 7f27fb44.
+- Avaliação 57300 (v16): 159-166, V/E/D 9/35/16, posse 43,2%, 165 chutes. Saldo −7.
+- Avaliação 57400 (v16): 144-152, V/E/D 10/32/18, posse 38,7%, 150 chutes. Saldo −8.
+- Avaliação 57500 (v16): 131-128, V/E/D 8/47/5, posse 41,8%, 140 chutes. Saldo +3.
+- Avaliação 57600 (v16): 146-147, V/E/D 8/43/9, posse 40,5%, 155 chutes. Saldo −1.
+- Avaliação 57700 (v16): 143-139, V/E/D 8/48/4, posse 39,9%, 150 chutes. Saldo +4.
+- Avaliação 57800 (v16): 148-149, V/E/D 9/41/10, posse 39,0%, 156 chutes. Saldo −1.
+- Avaliação 57900 (v16): 124-134, V/E/D 5/40/15, posse 38,9%, 155 chutes. Saldo −10.
+- Avaliação 58000 (v16): 128-125, V/E/D 7/49/4, posse 37,8%, 134 chutes. Saldo +3.
+- Avaliação 58100 (v16): 115-117, V/E/D 7/44/9, posse 33,9%, 122 chutes. Saldo −2.
+- Avaliação 58200 (v16): 107-110, V/E/D 6/45/9, posse 33,6%, 114 chutes. Saldo −3.
+- Avaliação 58300 (v16): 94-93, V/E/D 8/45/7, posse 31,2%, 102 chutes. Saldo +1.
+- Avaliação 58400 (v16): 85-83, V/E/D 8/46/6, posse 28,1%, 93 chutes. Saldo +2. Últimas 3: −3, +1, +2 (média 0,0). Média do bloco 57300–58400 (12 avaliações): −1,6.
+- Troca de gols ficou em ~140–165 por lado em 57300–57800 e começou a recuar de novo (85-83 na 58400): mesmo ciclo de antes (sobe ~8000 partidas, some, volta). Treino: 0,47 × 1,05 gols por partida, Q médio −0,71, perda 0,20. Saldo médio negativo. Max avisado; nada mudado. Lenovo inacessível pela 9ª rodada: push pendente desde 7f27fb44.
+- Avaliação 58500 (v16): 98-98, V/E/D 9/42/9, posse 30,6%, 105 chutes. Saldo 0.
+- Avaliação 58600 (v16): 98-95, V/E/D 9/45/6, posse 29,5%, 107 chutes. Saldo +3.
+- Avaliação 58700 (v16): 104-101, V/E/D 9/45/6, posse 29,7%, 112 chutes. Saldo +3.
+- Avaliação 58800 (v16): 71-67, V/E/D 8/48/4, posse 28,7%, 82 chutes. Saldo +4.
+- Avaliação 58900 (v16): 72-72, V/E/D 9/42/9, posse 27,8%, 81 chutes. Saldo 0.
+- Avaliação 59000 (v16): 92-90, V/E/D 9/44/7, posse 28,1%, 107 chutes. Saldo +2.
+- Avaliação 59100 (v16): 59-56, V/E/D 8/47/5, posse 22,9%, 67 chutes. Saldo +3.
+- Avaliação 59200 (v16): 76-71, V/E/D 8/49/3, posse 22,0%, 87 chutes. Saldo +5.
+- Avaliação 59300 (v16): 53-52, V/E/D 11/39/10, posse 20,6%, 65 chutes. Saldo +1.
+- Avaliação 59400 (v16): 67-58, V/E/D 9/51/0, posse 20,6%, 77 chutes. Saldo +9 (nenhuma derrota).
+- Avaliação 59500 (v16): 83-83, V/E/D 10/40/10, posse 20,0%, 94 chutes. Saldo 0.
+- Avaliação 59600 (v16): 62-56, V/E/D 7/52/1, posse 19,8%, 73 chutes. Saldo +6.
+- Avaliação 59700 (v16): 58-57, V/E/D 8/45/7, posse 22,1%, 66 chutes. Saldo +1. Últimas 3: 0, +6, +1 (média +2,3). Média do bloco 58500–59700 (13 avaliações): +2,8.
+- Troca de gols recuando outra vez (ciclo): ~100 por lado em 58500–58700, ~55–85 em 59100–59700. Treino: 0,31 × 0,75 gols por partida, nenhuma com 6+ gols; Q médio −1,06, perda 0,16. Sugestões de melhoria passadas ao Max (sex 11/12 22h40): punir gol contra à parte (−30, via last_touch/gol_contra), goal_against 20, zerar prêmios pequenos após gol, critério de melhor rede com limite de gols. Achado: as faixas (checkpoint) pagam só 1x por partida (_cp_pagas), não são o laço; o laço vem do desconto (GAMMA 0,997 faz o −12 adiado valer ~−10) + prêmios pequenos. Max pediu gravação de 5 partidas (EasyPanel ou Pichau) — aguardando ok dele. Lenovo inacessível pela 10ª rodada: push pendente desde 7f27fb44.
+- Avaliação 59800 (v16): 74-72, V/E/D 7/48/5, posse 19,9%, 84 chutes. Saldo +2.
+- Avaliação 59900 (v16): 69-79, V/E/D 4/43/13, posse 19,1%, 83 chutes. Saldo −10.
+- Avaliação 60000 (v16): 60-69, V/E/D 5/41/14, posse 19,6%, 85 chutes. Saldo −9.
+- Avaliação 60100 (v16): 88-84, V/E/D 7/50/3, posse 22,1%, 102 chutes. Saldo +4.
+- Avaliação 60200 (v16): 112-117, V/E/D 8/42/10, posse 23,0%, 128 chutes. Saldo −5.
+- Avaliação 60300 (v16): 87-85, V/E/D 4/54/2, posse 20,1%, 105 chutes. Saldo +2.
+- Avaliação 60400 (v16): 94-96, V/E/D 5/48/7, posse 20,9%, 110 chutes. Saldo −2.
+- Avaliação 60500 (v16): 86-86, V/E/D 5/50/5, posse 20,3%, 103 chutes. Saldo 0.
+- Avaliação 60600 (v16): 78-72, V/E/D 7/52/1, posse 19,5%, 98 chutes. Saldo +6.
+- Avaliação 60700 (v16): 77-76, V/E/D 7/47/6, posse 17,8%, 90 chutes. Saldo +1.
+- Avaliação 60800 (v16): 75-69, V/E/D 9/48/3, posse 19,7%, 90 chutes. Saldo +6.
+- Avaliação 60900 (v16): 72-69, V/E/D 8/47/5, posse 19,4%, 88 chutes. Saldo +3. Últimas 3: +1, +6, +3 (média +3,3). Média do bloco 59800–60900 (12 avaliações): −0,2.
+- Gols por lado em ~70–115 (sem novo pico, mas sem voltar aos ~45 limpos); saldo médio ~0. Treino: 0,39 × 0,88 gols por partida; Q médio −0,83, perda 0,18. v16 estagnada desde ~44000 (melhor 54800). Max segue sem responder à proposta de v17 (gol contra −30) e à gravação. Lenovo inacessível pela 11ª rodada: push pendente desde 7f27fb44.
+- Avaliação 61000 (v16): 72-69, V/E/D 7/49/4, posse 18,1%, 86 chutes. Saldo +3.
+- Avaliação 61100 (v16): 64-64, V/E/D 10/40/10, posse 17,6%, 77 chutes. Saldo 0.
+- Avaliação 61200 (v16): 102-97, V/E/D 7/51/2, posse 22,7%, 119 chutes. Saldo +5.
+- Avaliação 61300 (v16): 98-92, V/E/D 9/48/3, posse 22,8%, 113 chutes. Saldo +6.
+- Avaliação 61400 (v16): 106-100, V/E/D 8/50/2, posse 22,9%, 121 chutes. Saldo +6.
+- Avaliação 61500 (v16): 103-95, V/E/D 11/46/3, posse 23,3%, 117 chutes. Saldo +8.
+- Avaliação 61600 (v16): 104-100, V/E/D 9/46/5, posse 25,0%, 118 chutes. Saldo +4.
+- Avaliação 61700 (v16): 100-96, V/E/D 8/48/4, posse 23,4%, 117 chutes. Saldo +4.
+- Avaliação 61800 (v16): 96-90, V/E/D 9/48/3, posse 23,3%, 112 chutes. Saldo +6.
+- Avaliação 61900 (v16): 76-75, V/E/D 8/45/7, posse 20,0%, 91 chutes. Saldo +1.
+- Avaliação 62000 (v16): 101-96, V/E/D 8/49/3, posse 22,3%, 115 chutes. Saldo +5.
+- Avaliação 62100 (v16): 89-87, V/E/D 8/46/6, posse 22,2%, 102 chutes. Saldo +2.
+- Avaliação 62200 (v16): 69-76, V/E/D 3/47/10, posse 21,2%, 85 chutes. Saldo −7. Últimas 3: +5, +2, −7 (média 0,0). Média do bloco 61000–62200 (13 avaliações): +3,3.
+- Gols por lado estáveis em ~65–105 (sem novo pico); saldo médio voltou a +3,3, mas sem nova melhor (54800, +12). Treino: 0,46 × 1,07 gols por partida, Q médio −0,89, perda 0,20. Max sem responder (v17 e gravação). Lenovo inacessível pela 12ª rodada: push pendente desde 7f27fb44.
+- Avaliação 62300 (v16): 65-86, V/E/D 4/34/22, posse 22,5%, 104 chutes. Saldo −21 (22 derrotas; pior avaliação da v16).
+- Avaliação 62400 (v16): 98-96, V/E/D 6/50/4, posse 24,4%, 117 chutes. Saldo +2.
+- Avaliação 62500 (v16): 136-127, V/E/D 11/47/2, posse 27,2%, 151 chutes. Saldo +9.
+- Avaliação 62600 (v16): 111-105, V/E/D 8/50/2, posse 24,7%, 126 chutes. Saldo +6.
+- Avaliação 62700 (v16): 74-78, V/E/D 9/41/10, posse 23,2%, 101 chutes. Saldo −4.
+- Avaliação 62800 (v16): 75-70, V/E/D 5/55/0, posse 24,0%, 91 chutes. Saldo +5.
+- Avaliação 62900 (v16): 110-112, V/E/D 7/44/9, posse 31,1%, 127 chutes. Saldo −2.
+- Avaliação 63000 (v16): 104-101, V/E/D 4/55/1, posse 29,6%, 117 chutes. Saldo +3.
+- Avaliação 63100 (v16): 129-124, V/E/D 7/51/2, posse 34,3%, 143 chutes. Saldo +5.
+- Avaliação 63200 (v16): 124-126, V/E/D 7/44/9, posse 33,5%, 147 chutes. Saldo −2.
+- Avaliação 63300 (v16): 121-122, V/E/D 5/49/6, posse 31,3%, 137 chutes. Saldo −1.
+- Avaliação 63400 (v16): 125-140, V/E/D 5/35/20, posse 27,9%, 141 chutes. Saldo −15 (20 derrotas). Últimas 3: −2, −1, −15 (média −6,0). Média do bloco 62300–63400 (12 avaliações): −1,25.
+- Novo ciclo de troca de gols subindo (~120–140 por lado em 63100–63400, posse ~30–34%) e duas avaliações muito ruins (62300: −21 com 22 derrotas; 63400: −15 com 20 derrotas). Treino: 0,46 × 1,04 gols por partida, Q médio −0,62, perda 0,19. Ainda acima do limite de alerta (−20 na média das últimas 3). Max sem responder. Lenovo inacessível pela 13ª rodada: push pendente desde 7f27fb44.
+- Avaliação 63500 (v16): 94-90, V/E/D 5/54/1, posse 27,7%, 109 chutes. Saldo +4.
+- Avaliação 63600 (v16): 128-128, V/E/D 4/52/4, posse 28,5%, 143 chutes. Saldo 0.
+- Avaliação 63700 (v16): 137-131, V/E/D 7/52/1, posse 28,1%, 154 chutes. Saldo +6.
+- Avaliação 63800 (v16): 115-117, V/E/D 7/48/5, posse 26,0%, 132 chutes. Saldo −2.
+- Avaliação 63900 (v16): 128-123, V/E/D 7/51/2, posse 27,8%, 144 chutes. Saldo +5.
+- Avaliação 64000 (v16): 120-115, V/E/D 6/53/1, posse 26,5%, 135 chutes. Saldo +5.
+- Avaliação 64100 (v16): 114-109, V/E/D 6/53/1, posse 31,8%, 131 chutes. Saldo +5.
+- Avaliação 64200 (v16): 132-138, V/E/D 7/40/13, posse 35,3%, 148 chutes. Saldo −6.
+- Avaliação 64300 (v16): 134-128, V/E/D 8/50/2, posse 36,2%, 147 chutes. Saldo +6.
+- Avaliação 64400 (v16): 140-131, V/E/D 9/51/0, posse 35,4%, 153 chutes. Saldo +9 (nenhuma derrota).
+- Avaliação 64500 (v16): 109-100, V/E/D 9/51/0, posse 27,6%, 123 chutes. Saldo +9 (nenhuma derrota).
+- Avaliação 64600 (v16): 79-75, V/E/D 6/52/2, posse 23,1%, 101 chutes. Saldo +4. Últimas 3: +9, +9, +4 (média +7,3). Média do bloco 63500–64600 (12 avaliações): +3,75.
+- Gols por lado em ~110–140 (63600–64400), caindo para 79 na 64600; saldo bom apesar da troca (duas avaliações +9 sem derrota), mas sem nova melhor (54800, +12). Treino: 0,40 × 0,93 gols por partida, Q médio −0,56, perda 0,17. Max sem responder. Lenovo inacessível pela 14ª rodada: push pendente desde 7f27fb44.
+
+## v17 — gol contra do Brasil vale −30 (2026-12-12, partida 64722)
+- **Pedido do Max:** "Coloque gol contra valendo -30" (sáb 12/12, 08h49).
+- **Diagnóstico:** a troca de gols da v16 era cíclica (picos de 140–180 gols por lado em ~46800–54700, ~56700–58700 e ~62300–64400). As faixas (`checkpoint`) pagam uma vez por partida (`_cp_pagas`) e não eram a causa. A causa é o desconto: com GAMMA 0,997, o −12 do gol sofrido, que vem segundos depois, vale ~−10 na hora, o mesmo que o +10 do gol feito; os prêmios pequenos (chute, posse, passe, roubada) completam o lucro da volta.
+- **Arquivos mudados:**
+  - `app/rl/snesrl/envs/iss_env.py`: novo campo `own_goal` no RewardConfig (padrão 0 = desligado). No gol da Argentina, se o último toque (`s.last_touch`, senão `_prev.last_touch`) foi de um jogador de linha do Brasil (`lt != KEEPER_BRA and lt < N_BRA`) e não havia finalização da Argentina pendente (`pend`), a punição é `own_goal` NO LUGAR de `goal_against`; conta o evento `gol_contra_bra` e o termo `gol_contra`. Defesa do goleiro e desvio em chute da Argentina continuam valendo `goal_against` (12).
+  - `app/rl/snesrl/run_dqn.py`, linha 48: `own_goal=30.0`. Nada mais mudou (goal_against 12, lr 1e-5, epsilon 0,05).
+  - MD5: run_dqn.py 098fd45d…; iss_env.py (com a correção abaixo) ver o arquivo.
+- **Pesos:** `rede.pt` recebeu a rede da 54800 (melhor da v16, 103-91, +12): `rede`, `alvo`, `ema`, `otimizador` e `melhor_aval` de `rede_v16_54800.pt`; contadores atuais mantidos (partida 64722, decisão 14.562.450). Arquivo montado: `runs/dqn/rede_v17_inicio.pt`. `melhor_aval` = 103-91, então a próxima "nova melhor" precisa passar de +12.
+- **Backups:** `app/rl/snesrl/run_dqn_v16.py.bak` (af790c77…), `app/rl/snesrl/envs/iss_env_v16.py.bak` (dc69b2d7…), `runs/dqn/rede_v16_final.pt` (partida 64722), `runs/dqn/rede_melhor_v16.pt` (= 54800).
+- **Container:** imagem refeita (`snesdqn:gpu` = `latest`) e recriada com `--gpus all --cpus 4 --memory 6g --restart unless-stopped`.
+- **Incidente na troca:** a 1ª versão usava `team(lt)`, que não existe nesse ponto do arquivo (é uma lambda local de outra função). Deu NameError no primeiro gol da Argentina e o container reiniciou 4 vezes em ~2 min (partidas 64723–64734, checkpoint salvo a cada partida, nada perdido). Corrigido para `lt < N_BRA`; erros guardados em `runs/dqn/treino_erros_v17_team.log` e `treino_erros.log` zerado. Desde então sem erro.
+- **Conferência da detecção:** nas primeiras partidas da v17, as derrotas por 0-1 rendem ~−20 (gol sofrido normal) e duas renderam ~−40 (64739: −39,7; 64764: −41,4) = gol contra (−30) + derrota (−10). A detecção funciona.
+- **Atenção:** as demos (`demos_dqn_v10`) foram gravadas com as regras antigas; o Max não faz gol contra nelas, efeito deve ser pequeno.
+- **Critério:** nas avaliações 64900 a 65100 os gols devem cair para ~50 por lado e a média de 3 ficar melhor que −5. Depois, a troca de gols não deve voltar em ciclos.
+- Commit pendente: Lenovo inacessível desde sex 11/12 06h (push parado em 7f27fb44).
+- Avaliação 64700 (v16, rodou antes da troca de versão): 87-96, V/E/D 7/37/16, posse 28,1%, 125 chutes. Saldo −9.
+- Avaliação 64800 (v17, 66 partidas depois da troca — praticamente a rede da 54800): 29-22, V/E/D 8/51/1, posse 14,9%, 39 chutes. Saldo +7.
+- Avaliação 64900 (v17): 43-42, V/E/D 9/43/8, posse 14,6%, 58 chutes. Saldo +1.
+- Avaliação 65000 (v17): 46-47, V/E/D 9/41/10, posse 14,7%, 60 chutes. Saldo −1. Troca de gols sumiu (~22–47 gols por lado, eram ~110–140). Treino da v17 (300 partidas): 0,21 × 0,59 gols por partida (era 0,40 × 0,93), 7 partidas com gol contra provável (~−40 em derrota); Q médio −1,58, perda 0,16. Falta a 65100 para fechar o critério (64900–65100).
+- Avaliação 65100 (v17): 34-28, V/E/D 11/44/5, posse 14,0%, 47 chutes. Saldo +6.
+  - **Critério da v17 (64900–65100): +1, −1, +6, média +2,0. Passou:** a troca de gols sumiu (~28–47 gols por lado, eram ~110–140) e a média ficou bem acima de −5. A v17 fica.
+- Avaliação 65200 (v17): 42-34, V/E/D 10/48/2, posse 15,8%, 54 chutes. Saldo +8 (só 2 derrotas). Últimas 3: −1, +6, +8 (média +4,3). Melhor rede segue a 54800 (+12, ainda da fase com troca de gols).
+- Avaliação 65300 (v17): 32-26, V/E/D 9/48/3, posse 13,7%, 48 chutes. Saldo +6.
+- Avaliação 65400 (v17): 44-42, V/E/D 7/48/5, posse 15,2%, 62 chutes. Saldo +2.
+- Avaliação 65500 (v17): 37-36, V/E/D 9/43/8, posse 15,4%, 52 chutes. Saldo +1.
+- Avaliação 65600 (v17): 42-36, V/E/D 10/46/4, posse 17,1%, 58 chutes. Saldo +6.
+- Avaliação 65700 (v17): 37-33, V/E/D 8/48/4, posse 17,4%, 52 chutes. Saldo +4.
+- Avaliação 65800 (v17): 43-38, V/E/D 8/49/3, posse 17,9%, 58 chutes. Saldo +5.
+- Avaliação 65900 (v17): 33-30, V/E/D 9/45/6, posse 19,4%, 47 chutes. Saldo +3. Últimas 3: +4, +5, +3 (média +4,0). **Marco: oito avaliações seguidas com saldo positivo (65100–65900), média +4,4**, todas no regime limpo (~26–44 gols por lado). Treino (últimas 300): 0,32 × 0,64 gols por partida, 5 com gol contra provável; Q médio −1,25, perda 0,15. Posse subindo devagar (14% → 19%). Melhor rede segue a 54800 (+12).

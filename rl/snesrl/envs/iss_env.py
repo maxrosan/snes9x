@@ -78,6 +78,8 @@ class RewardConfig:
     `ppo7()`, `ppo6()`, `ppo5()` e `legacy()` devolvem os valores dos treinos anteriores."""
     goal: float = 10.0              # gol do Brasil
     goal_against: float = 5.0       # gol da Argentina (punicao)
+    own_goal: float = 0.0           # v17: gol contra do Brasil (ultimo toque de jogador de linha do Brasil, sem
+                                    # finalizacao da Argentina pendente): punicao que SUBSTITUI goal_against. 0 = desliga
     win: float = 0.0                # vitoria: premio na ultima decisao da partida
     draw: float = 0.0               # empate: premio na ultima decisao da partida
     loss: float = 0.0               # derrota: punicao na ultima decisao da partida.
@@ -998,8 +1000,14 @@ class ISSEnv(gym.Env):
                     self._term("faixas", v)
             else:
                 self._score[1] += 1
-                r -= self.rcfg.goal_against
-                self._term("gol", -self.rcfg.goal_against)
+                # v17: gol contra = ultimo toque de um jogador de linha do Brasil sem chute da Argentina pendente
+                lt = s.last_touch if s.last_touch is not None else self._prev.last_touch
+                contra = bool(self.rcfg.own_goal) and not pend and lt is not None and lt != KEEPER_BRA and lt < N_BRA
+                pen = self.rcfg.own_goal if contra else self.rcfg.goal_against
+                if contra:
+                    self._count("gol_contra_bra")
+                r -= pen
+                self._term("gol_contra" if contra else "gol", -pen)
             events.append(f"gol {scored}")
             self._core.load_state(self._states[(self._level, self._opp, STATE_AFTER_BRA_GOAL if scored == "BRA" else STATE_AFTER_ARG_GOAL)])
             self._run(0, 1)
