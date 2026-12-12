@@ -1488,3 +1488,35 @@ O que a pesquisa diz:
 - Avaliação 68200 (v17): 94-91, V/E/D 7/49/4, posse 24,8%, 106 chutes. Saldo +3.
 - Avaliação 68300 (v17): 81-74, V/E/D 10/47/3, posse 22,6%, 95 chutes. Saldo +7. Últimas 3: −2, +3, +7 (média +2,7). Média do bloco 67600–68300 (8 avaliações): +2,25.
 - **ALERTA (sáb 12/12 14h56): troca de gols voltando também na v17.** Gols por lado subiram de ~30–45 (65100–67600) para ~75–115 (67800–68300), com 113-116 na 68000. No treino (últimas 300): 0,46 × 1,09 gols por partida (era 0,28 × 0,68). Estimativa de gol contra pela recompensa (derrota ≤ −35): 21 nas 300 partidas anteriores e 6 nas últimas 300. Com mais gols por partida, essa estimativa fica pouco confiável (um 0-3 normal também dá ~−46). Hipótese: o gol contra direto ficou caro, mas a rede pode estar deixando a Argentina marcar (punição 12), e o ciclo da v16 volta por esse caminho. Max avisado; nada mudado. Para confirmar, falta medir o evento gol_contra_bra de verdade (opção 1, à espera do ok do Max).
+- **Medição de gol contra (sáb 12/12 15h40, pedido do Max), feita no Lenovo:** ambiente conda novo `snesdqn-med` (Python 3.12, torch 2.15 CPU, numpy, pillow, gymnasium 1.4), criado com o ok do Max; o `.venv` do repo está quebrado (aponta para `D:\Codigos\Jarvis\.tools\python\...`, que não existe). Script `D:\snesdqn_medicao\medir_gol_contra.py` (fora do repo): repete `avaliar_fixo` (60 partidas, 2 saídas × 30 noops, epsilon 0, pesos EMA) e conta o evento `gol_contra_bra`. Rede: `rede.pt` da partida 68675. Resultado em `D:\snesdqn_medicao\rede_68675.json`.
+  - **Gols contra: 0 em 60 partidas.** Placar total 57-47 (+10), V/E/D 11/48/1.
+  - Saída do Brasil: 36-25, 11 vitórias e 0 derrotas. Saída da Argentina: 21-22, 29 empates em 30 (1-1, 2-2, 3-3), 1 derrota.
+  - Leitura: sem ações aleatórias, a rede não faz mais gol contra. O padrão que sobra é empate com gols trocados (o time que sofre dá a saída e marca logo em seguida), que passa pelo gol normal da Argentina (−12). O gol contra que aparece no treino deve vir em boa parte das ações aleatórias (epsilon 0,05).
+
+- Avaliação 68400 (v17): 80-71, V/E/D 10/49/1, posse 22,5%, 92 chutes. Saldo +9.
+- Avaliação 68500 (v17): 78-71, V/E/D 8/51/1, posse 22,0%, 89 chutes. Saldo +7.
+- Avaliação 68600 (v17): 77-74, V/E/D 11/41/8, posse 22,0%, 91 chutes. Saldo +3.
+- Avaliação 68700 (v17): 63-58, V/E/D 9/47/4, posse 18,2%, 76 chutes. Saldo +5.
+- Avaliação 68800 (v17): 56-50, V/E/D 9/48/3, posse 22,4%, 71 chutes. Saldo +6. Última avaliação da v17.
+- **Balanço da v17 (64800–68800, 41 avaliações):** saldo médio +3,8, ~49 gols por lado, 35 de 41 positivas (85%). Fim da v16 (56100–64700, 87 avaliações): +1,2, ~97 gols por lado, 56 de 87 positivas (64%).
+
+## v18 — gol da Argentina de 12 para 20 (2026-12-12, partida 68900)
+- **Pedido do Max:** "Sim" (sáb 12/12 15h45) à proposta de subir `goal_against` para 20, a partir da rede atual, depois da medição de gol contra (0 em 60 partidas; a troca que sobrou é empate com gol devolvido, que passa pelo gol normal da Argentina).
+- **Quem aplicou:** a mudança já estava feita quando esta sessão foi aplicá-la (às 15h45 o arquivo já tinha `goal_against=20.0`). Ela foi feita às 15h44–15h45 por outra sessão ou pelo próprio Max, e o script desta sessão parou sem mexer em nada (falhou a conferência do texto antigo). Registro o que encontrei:
+  - `app/rl/snesrl/run_dqn.py`, linha 47: `goal_against` 12,0 → 20,0, com comentário da v18. `own_goal=30.0` mantido. MD5 cabd60ec….
+  - Backups: `app/rl/snesrl/run_dqn_v17.py.bak` (098fd45d…, 15h44), `runs/dqn/rede_v17_final.pt` e `runs/dqn/rede_melhor_v17.pt` (= 54800), ambos 15h45.
+  - Imagem `snesdqn:gpu` = `latest` refeita às 15h45 (16905d87…). Container recriado às 15h45 com `--gpus all --cpus 4 --memory 6g --restart unless-stopped`. Retomou de `rede.pt` na partida 68900 (decisão 15.502.500); sem erro, sem reinício. Dentro do container confere `goal_against=20.0` e `own_goal=30.0`.
+- **Pesos:** continuam os da v17 (não houve troca de rede). `melhor_aval` segue 103-91 (54800, +12).
+- **Agora:** gol normal da Argentina −20; gol contra do Brasil −30; gol do Brasil +10. Devolver um gol custa 10 a mais do que o gol feito rende.
+- **Critério:** nas avaliações 69100 a 69300, os gols por lado devem cair para ~50 e os empates com gol trocado depois da saída da Argentina devem diminuir; a média de 3 deve ficar melhor que −5. Para confirmar o segundo ponto, repetir a medição do Lenovo (`D:\snesdqn_medicao\medir_gol_contra.py`) com a rede da ~69300.
+- Avaliação 68900: não rodou (troca para a v18 na partida 68900).
+- Avaliação 69000 (v18, 100 partidas depois da troca): 39-37, V/E/D 9/44/7, posse 18,9%, 55 chutes. Saldo +2.
+- Avaliação 69100 (v18): 34-25, V/E/D 11/47/2, posse 25,3%, 48 chutes. Saldo +9.
+- Avaliação 69200 (v18): 31-27, V/E/D 7/50/3, posse 24,0%, 49 chutes. Saldo +4.
+- Avaliação 69300 (v18): 37-29, V/E/D 11/46/3, posse 26,2%, 50 chutes. Saldo +8.
+  - **Critério da v18 (69100–69300): +9, +4, +8, média +7,0. Passou:** a troca de gols sumiu de novo (~25–37 gols por lado, eram ~75–115 no fim da v17) e a média ficou bem acima de −5. Média de 3 mais alta do projeto. A v18 fica.
+  - Treino (últimas 300): 0,26 × 0,55 gols por partida; Q médio −1,53, perda 0,16. Posse subiu para ~25%. Melhor rede segue a 54800 (+12).
+- **Vídeos (pedido do Max):** script `D:\snesdqn_medicao\gravar_partidas.py` no Lenovo (env `snesdqn-med` + imageio-ffmpeg, instalado com o ok do Max). Grava 5 partidas fixas (saída BRA noops 1, 3, 7; saída ARG noops 1, 25), epsilon 0, pesos EMA, 15 qps, tela 2×. Rede 68675 (v17): 2-1, 3-3, 3-2, 1-1, 3-3, sem gol contra. Rede 69400 (v18): 2-2, 0-0, 0-0, 0-0, 2-2, sem gol contra. Vídeos em `D:\snesdqn_medicao\videos` e `videos_v18`.
+- Avaliação 69400 (v18): 36-41, V/E/D 6/43/11, posse 18,5%, 57 chutes. Saldo −5 (a rede dos vídeos da v18).
+- Avaliação 69500 (v18): 36-31, V/E/D 9/47/4, posse 25,1%, 50 chutes. Saldo +5.
+- Avaliação 69600 (v18): 44-41, V/E/D 6/51/3, posse 24,2%, 59 chutes. Saldo +3. Últimas 3: −5, +5, +3 (média +1,0). Média da v18 (69000–69600, 7 avaliações): +3,7, gols ~25–44 por lado. Treino (últimas 300): 0,25 × 0,59 gols por partida; Q médio −1,64, perda 0,15.

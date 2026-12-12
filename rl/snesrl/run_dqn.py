@@ -44,7 +44,7 @@ DISPOSITIVO = torch.device("cuda" if torch.cuda.is_available() else "cpu")   # G
 RECOMPENSA = RewardConfig(
     # --- placar ---
     goal=10.0,                  # gol do Brasil
-    goal_against=12.0,           # gol da Argentina (punicao); v16: 5 -> 12, maior que goal (10) + chute (1), contra a troca de gols
+    goal_against=20.0,           # gol da Argentina (punicao); v16: 5 -> 12; v18: 12 -> 20, contra a troca de gols que sobrou na v17 (empates 1-1, 2-2 com gol devolvido)
     own_goal=30.0,               # v17: gol contra do Brasil vale -30 (substitui goal_against nesse caso), contra a troca de gols ciclica da v16
     win=10.0,                   # vitoria: +10 na ultima decisao da partida
     draw=-5.0,                  # empate: SOMADO como esta (negativo = punicao): -5 na ultima decisao
