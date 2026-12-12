@@ -1462,3 +1462,16 @@ O que a pesquisa diz:
 - Avaliação 65700 (v17): 37-33, V/E/D 8/48/4, posse 17,4%, 52 chutes. Saldo +4.
 - Avaliação 65800 (v17): 43-38, V/E/D 8/49/3, posse 17,9%, 58 chutes. Saldo +5.
 - Avaliação 65900 (v17): 33-30, V/E/D 9/45/6, posse 19,4%, 47 chutes. Saldo +3. Últimas 3: +4, +5, +3 (média +4,0). **Marco: oito avaliações seguidas com saldo positivo (65100–65900), média +4,4**, todas no regime limpo (~26–44 gols por lado). Treino (últimas 300): 0,32 × 0,64 gols por partida, 5 com gol contra provável; Q médio −1,25, perda 0,15. Posse subindo devagar (14% → 19%). Melhor rede segue a 54800 (+12).
+- Avaliação 66000 (v17): 34-33, V/E/D 6/49/5, posse 18,6%, 49 chutes. Saldo +1.
+- Avaliação 66100 (v17): 36-34, V/E/D 8/46/6, posse 20,1%, 52 chutes. Saldo +2.
+- Avaliação 66200 (v17): 39-34, V/E/D 7/51/2, posse 22,8%, 54 chutes. Saldo +5.
+- Avaliação 66300 (v17): 36-28, V/E/D 8/52/0, posse 24,9%, 51 chutes. Saldo +8 (nenhuma derrota).
+- Avaliação 66400 (v17): 30-26, V/E/D 6/52/2, posse 19,4%, 46 chutes. Saldo +4.
+- Avaliação 66500 (v17): 46-39, V/E/D 10/47/3, posse 21,2%, 64 chutes. Saldo +7.
+- Avaliação 66600 (v17): 38-33, V/E/D 9/47/4, posse 22,9%, 54 chutes. Saldo +5.
+- Avaliação 66700 (v17): 46-42, V/E/D 8/48/4, posse 22,0%, 62 chutes. Saldo +4.
+- Avaliação 66800 (v17): 41-39, V/E/D 5/52/3, posse 20,8%, 60 chutes. Saldo +2.
+- Avaliação 66900 (v17): 43-38, V/E/D 7/51/2, posse 19,8%, 56 chutes. Saldo +5.
+- Avaliação 67000 (v17): 40-35, V/E/D 9/48/3, posse 20,2%, 59 chutes. Saldo +5.
+- Avaliação 67100 (v17): 40-41, V/E/D 6/47/7, posse 20,9%, 60 chutes. Saldo −1. Últimas 3: +5, +5, −1 (média +3,0). Média do bloco 66000–67100 (12 avaliações): +3,9.
+- **Marco da v17: 19 avaliações seguidas com saldo positivo (65100–67000), média +4,3**, a sequência mais longa do projeto, toda no regime limpo (~26–46 gols por lado). Derrotas por avaliação entre 0 e 8. Posse subiu de ~15% para ~21%. Treino (últimas 300): 0,32 × 0,61 gols por partida, só 2 gols contra; Q médio −1,12, perda 0,14. Sem nova melhor: o +12 da 54800 (fase com troca de gols) ainda não foi superado.
