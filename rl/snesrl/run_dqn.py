@@ -78,7 +78,7 @@ RECOMPENSA = RewardConfig(
     # --- roubadas e perdas de bola ---
     steal=0.2,                  # tomar a bola do adversario (inclui o goleiro pegar a bola)
     steal_against=0.2,           # perder a bola para o adversario (punicao)
-    steal_active=0.0,           # roubada pelo jogador controlado (substitui `steal`, que fica para as sem merito)
+    steal_active=1.0,           # roubada pelo jogador controlado (substitui `steal`, que fica para as sem merito); v19: 0 -> 1, para pressionar e tomar a bola
     chase_ball=0.0,            # jogador controlado correndo rumo a bola quando o Brasil nao a tem. Era 10 ate a partida
                                # 4024 da v7: pagava +7 por partida e virou o objetivo da rede; desde a v8, desligado
                                # (ir na bola vale pela roubada, posse e gol; a imitacao das demos ensina a perseguir)
@@ -89,7 +89,7 @@ RECOMPENSA = RewardConfig(
     ball_potential=0.0,         # desligado desde a partida ~5080 (a v9 piorou a avaliacao); era 3. v9: potencial da posicao da bola com o Brasil (0 = nosso gol, 1 = gol deles): levar a bola
                                 # de um gol ao outro vale +3 na hora (o gol vale +10); recuar ou perder a bola devolve.
     potential_gamma=0.997,      # tem de ser igual a GAMMA (conferido abaixo)       # no maximo 16 px por passo (corrida normal ~14); desde a partida ~2790 da v7
-    loss_dribble=0.0,           # perder a bola driblando ou em passe interceptado (punicao)
+    loss_dribble=1.0,           # perder a bola driblando ou em passe interceptado (punicao); v19: 0 -> 1, trava o laco perder e roubar de volta (-0,2 -1 +1 = -0,2)
     loss_out=0.0,               # Brasil por a bola para fora sem chutar (punicao)
     loss_out_attack_only=False, # loss_out so vale com a bola saindo no campo de ataque
     # --- passes ---

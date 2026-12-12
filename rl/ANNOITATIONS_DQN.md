@@ -1520,3 +1520,29 @@ O que a pesquisa diz:
 - Avaliação 69400 (v18): 36-41, V/E/D 6/43/11, posse 18,5%, 57 chutes. Saldo −5 (a rede dos vídeos da v18).
 - Avaliação 69500 (v18): 36-31, V/E/D 9/47/4, posse 25,1%, 50 chutes. Saldo +5.
 - Avaliação 69600 (v18): 44-41, V/E/D 6/51/3, posse 24,2%, 59 chutes. Saldo +3. Últimas 3: −5, +5, +3 (média +1,0). Média da v18 (69000–69600, 7 avaliações): +3,7, gols ~25–44 por lado. Treino (últimas 300): 0,25 × 0,59 gols por partida; Q médio −1,64, perda 0,15.
+- Avaliação 69700 (v18): 32-29, V/E/D 9/45/6, posse 26,8%, 46 chutes. Saldo +3.
+- Avaliação 69800 (v18): 38-30, V/E/D 8/52/0, posse 34,8%, 52 chutes. Saldo +8 (nenhuma derrota).
+- Avaliação 69900 (v18): 28-26, V/E/D 4/54/2, posse 25,1%, 43 chutes. Saldo +2.
+- Avaliação 70000 (v18): 35-35, V/E/D 4/52/4, posse 31,7%, 52 chutes. Saldo 0.
+- Avaliação 70100 (v18): 42-35, V/E/D 11/45/4, posse 27,7%, 57 chutes. Saldo +7.
+- Avaliação 70200 (v18): 33-25, V/E/D 9/50/1, posse 29,7%, 45 chutes. Saldo +8.
+- Avaliação 70300 (v18): 42-32, V/E/D 11/48/1, posse 25,7%, 55 chutes. Saldo +10 (maior saldo em regime limpo do projeto; a melhor, 54800 +12, era da fase com troca de gols). Últimas 3: +7, +8, +10 (média +8,3, a maior já medida). Média da v18 (69000–70300, 14 avaliações): +4,6; gols ~25–44 por lado; posse subiu para 25–35%. Treino: 0,27 × 0,51 gols por partida; Q médio −1,44, perda 0,14.
+
+- Avaliação 70400 (v18): 34-27, V/E/D 9/49/2, posse 23,4%, 49 chutes. Saldo +7.
+- Avaliação 70500 (v18): 30-25, V/E/D 7/51/2, posse 24,5%, 45 chutes. Saldo +5. Última da v18. **Balanço da v18 (69000–70500, 16 avaliações): saldo médio +4,7**, ~25–44 gols por lado, só uma avaliação negativa (69400, −5). Melhor fase do projeto.
+
+## v19 — premiar a roubada do jogador controlado (2026-12-12, partida 70526)
+- **Pedido do Max:** "eu quero implementar as sugestões que você falou" (sáb 12/12 18h22), depois da análise: ele vê que o agente não tenta tomar a bola, não arma ataque e só marca saindo do meio-campo. A proposta dele (punir mais o gol sofrido) foi analisada e desaconselhada: punir gol ensina a não perder (mais 0-0), não a atacar. As sugestões foram: (1) pagar a roubada ativa; (2) faixas do campo a cada posse; (3) punir mais a perda de bola. Pela regra de uma mudança por vez, a v19 é a (1). A (3) entra junto porque sem ela a (1) abre um laço: perder a bola e roubar de volta rendia −0,2 + 1,0 = +0,8 por volta.
+- **Arquivo mudado:** `app/rl/snesrl/run_dqn.py`
+  - linha 81: `steal_active` 0 → 1,0. Paga o desarme direto do jogador controlado (a Argentina tinha a bola na decisão anterior; não vale goleiro nem bola solta, que seguem com `steal` 0,2).
+  - linha 92: `loss_dribble` 0 → 1,0. Punição por perder a bola driblando ou em passe interceptado (não conta depois de chute, nem goleiro). A volta perder → roubar de volta agora dá −0,2 − 1,0 + 1,0 = −0,2.
+  - O resto ficou igual: goal 10, goal_against 20, own_goal 30, steal 0,2, steal_against 0,2, lr 1e-5, epsilon 0,05. MD5 eeb58bc0….
+- **Pesos:** continuam os da v18 (partida 70526, decisão 15.868.350). `melhor_aval` segue 103-91 (54800).
+- **Backups:** `app/rl/snesrl/run_dqn_v18.py.bak` (cabd60ec…), `runs/dqn/rede_v18_final.pt` (partida 70526; a rede da 70300, +10, já tinha sido sobrescrita pelo treino) e `runs/dqn/rede_melhor_v18.pt` (= 54800).
+- **Container:** imagem refeita e recriada às 18h25 com os mesmos parâmetros. Retomou na partida 70526, sem erro.
+- **Riscos:** (a) `loss_dribble` 1,0 pode deixar a rede com medo de driblar e de passar para frente; (b) a rede pode buscar roubadas mesmo saindo de posição. Sinais a vigiar: posse do Brasil (deve subir), chutes por avaliação (não devem cair), gols sofridos.
+- **Critério:** nas avaliações 70800 a 71000, a média de 3 deve ser melhor que −5, sem troca de gols (gols por lado abaixo de ~60) e sem queda forte de chutes (hoje ~45–57 por avaliação). Para medir roubadas e perdas de verdade, estender o script de medição do Lenovo (contar `roubada_ativa_bra`, `perda_bola`, `chute_bra`).
+- **Próximas na fila (só depois da v19 fechar o critério):** (2) faixas do campo pagas a cada posse.
+- Avaliação 70600 (v19, 74 partidas depois da troca): 31-31, V/E/D 9/42/9, posse 25,3%, 43 chutes. Saldo 0.
+- Avaliação 70700 (v19): 39-37, V/E/D 7/48/5, posse 26,1%, 54 chutes. Saldo +2.
+- Avaliação 70800 (v19): 37-35, V/E/D 5/52/3, posse 29,7%, 56 chutes. Saldo +2. Primeira da janela do critério (70800–71000). Chutes estáveis (43–56), posse subindo (25% → 30%), gols ~31–39 por lado. Treino da v19 (371 partidas): 0,22 × 0,48 gols por partida, posse 21%; Q médio −1,60, perda 0,14. Sem erros.
