@@ -1675,3 +1675,16 @@ O que a pesquisa diz:
 - **Backups:** `app/rl/snesrl/run_dqn_v21.py.bak` (2bb76206…), `runs/dqn/rede_v21_final.pt` (partida 82000), `runs/dqn/rede_melhor_v21.pt` (= 78300).
 - **Container:** imagem refeita e recriada às 13h36 com os mesmos parâmetros. Retomou na partida 82000, sem erro; dentro do container, `possession_bra=0.0`.
 - **Critério:** nas avaliações 82300 a 82500, média de 3 melhor que +5 e mais chutes que o fim da v21 (acima de ~40 por avaliação). Se o saldo ficar abaixo de +2 por mais de 3 avaliações seguidas, sugerir ao Max voltar à v21 (`rede_melhor_v21.pt` + `run_dqn_v21.py.bak`). Próximo passo possível (v23, só com ok do Max): `shot_on_target` 1 → ~2.
+- Avaliação 82100 (v22): 32-24, V/E/D 14/40/6, posse 30,1%, 37 chutes. Saldo +8.
+- Avaliação 82200 (v22): 27-17, V/E/D 12/46/2, posse 34,5%, 35 chutes. Saldo +10.
+- Avaliação 82300 (v22): 28-19, V/E/D 13/43/4, posse 29,9%, 37 chutes. Saldo +9.
+- Avaliação 82400 (v22): 27-19, V/E/D 11/46/3, posse 29,3%, 30 chutes. Saldo +8.
+- Avaliação 82500 (v22): 26-13, V/E/D 15/43/2, posse 33,4%, 29 chutes. Saldo +13.
+  - **Critério da v22 (82300–82500): +9, +8, +13, média +10,0.** Passou no saldo (> +5). **Não passou nos chutes** (37, 30, 29; meta > ~40).
+- Avaliação 82600 (v22): 35-21, V/E/D 17/40/3, posse 32,4%, 43 chutes. Saldo +14.
+- Avaliação 82700 (v22): 30-23, V/E/D 11/45/4, posse 30,7%, 33 chutes. Saldo +7.
+- Avaliação 82800 (v22): 25-22, V/E/D 11/42/7, posse 30,7%, 38 chutes. Saldo +3.
+- Avaliação 82900 (v22): 30-27, V/E/D 10/43/7, posse 30,3%, 38 chutes. Saldo +3. Média da v22 (9 avaliações): +8,3; posse caiu de ~37% para ~30% (esperado: segurar a bola não paga mais); chutes 29–43, sem aumento claro. Treino (992 partidas): 0,24 × 0,36 gols por partida; Q médio −0,48, perda 0,18.
+- Avaliação 83000 (v22): 35-30, V/E/D 9/47/4, posse 29,2%, 46 chutes. Saldo +5.
+- Avaliação 83100 (v22): 30-19, V/E/D 12/47/1, posse 29,0%, 33 chutes. Saldo +11.
+- Avaliação 83200 (v22): 30-29, V/E/D 9/43/8, posse 27,8%, 38 chutes. Saldo +1. Últimas 3: +5, +11, +1 (média +5,7). Média da v22 (12 avaliações): +7,4. Chutes 29–46 (sem aumento claro); posse ~28–30%. Treino (últimas 300): 0,26 × 0,41 gols por partida; Q médio −0,63, perda 0,19.
