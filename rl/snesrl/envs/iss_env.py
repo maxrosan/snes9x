@@ -111,6 +111,10 @@ class RewardConfig:
     progress_power: float = 1.0     # v21: formato do premio de avanco (so com progress_record=True). 1 = linear (cada metro vale
                                     # igual); p > 1 = cada metro vale mais perto do gol adversario: paga ball_progress *
                                     # (f1**p - f0**p), com f = posicao no campo de 0 (nosso gol) a 1 (gol deles)
+    shot_box_bonus: float = 0.0     # v23: bonus extra na finalizacao do Brasil que sai de dentro da area adversaria
+                                    # (chute no gol, defesa, trave ou gol). 0 = desliga
+    box_depth: float = 0.16         # v23: profundidade da area, fracao do comprimento do campo (16,5 m de 105 m)
+    box_half_width: float = 0.30    # v23: meia largura da area, fracao da largura do campo (40,3 m de 68 m)
     throw_in: float = 0.0           # ganhar lateral
     throw_in_against: float = 0.0   # ceder lateral (punicao)
     # --- anti-cera (nao e recompensa: o ambiente aperta o botao no lugar do agente) ---
@@ -570,6 +574,7 @@ class ISSEnv(gym.Env):
         self._shot_done = False             # finalizacao desta bola solta ja contada (ou jogada encerrada)
         self._shot_counted = False          # ... e contada como `chute` (o gol que vier depois nao conta de novo)
         self._pending_shot = None           # (time, tipo, decisoes): finalizacao na linha esperando ver se e gol
+        self._shot_origin = None            # v23: ponto de onde saiu a finalizacao em andamento (bonus de chute da area)
         self._pending_save = None           # (time, goleiro, decisoes): espalmada esperando o desfecho (ppo21)
         self._poss_id = 0                   # muda a cada novo dono da bola
         self._loose_steps = 0               # decisoes desde que a bola saiu do ultimo dono
@@ -641,6 +646,20 @@ class ISSEnv(gym.Env):
         """x da linha de fundo onde fica o gol que `team` ataca."""
         return FIELD_LEN if (team == "BRA") == s.bra_attacks_right else 0
 
+    def _in_box(self, pos) -> bool:
+        """v23: posicao dentro da area que o Brasil ataca."""
+        if pos is None or self._prev is None:
+            return False
+        f = self._prev.attack_x(pos[0]) / FIELD_LEN
+        return f >= 1.0 - self.rcfg.box_depth and abs(pos[1] - FIELD_WID / 2) <= self.rcfg.box_half_width * FIELD_WID
+
+    def _bonus_area(self, tm: str) -> float:
+        """v23: bonus da finalizacao do Brasil que saiu de dentro da area (ponto guardado em _shot_origin)."""
+        if self.rcfg.shot_box_bonus and tm == "BRA" and self._in_box(self._shot_origin):
+            self._count("chute_area_bra")
+            return self.rcfg.shot_box_bonus
+        return 0.0
+
     def _shot_value(self, v: float | None) -> float:
         """Premio da finalizacao do Brasil por desfecho; None = shot_on_target (tabelas antes do ppo21)."""
         return self.rcfg.shot_on_target if v is None else v
@@ -663,7 +682,7 @@ class ISSEnv(gym.Env):
                 self._pending_shot = None
                 if pid == self._poss_id:
                     self._shot_counted = True           # rebote que entre depois nao conta de novo
-                r += self._event(tm, self._shot_value(rc.shot_post), "chute", events, against=rc.shot_against)
+                r += self._event(tm, self._shot_value(rc.shot_post) + self._bonus_area(tm), "chute", events, against=rc.shot_against)
                 self._count(f"fin_{kind}_{tm.lower()}")
             else:
                 self._pending_shot = (tm, kind, ttl - 1, pid)
@@ -682,7 +701,7 @@ class ISSEnv(gym.Env):
             else:
                 self._pending_save = None
                 self._count(f"chute_{kind}_{tm.lower()}")
-                r += self._event(tm, self._shot_value(v), "chute", events, against=rc.shot_against)
+                r += self._event(tm, self._shot_value(v) + self._bonus_area(tm), "chute", events, against=rc.shot_against)
         lo = self._last_owner
         if lo is None or self._shot_done or self._stopped or not (s.in_play and p.in_play):
             return r
@@ -700,13 +719,14 @@ class ISSEnv(gym.Env):
                 y_at = ry + (s.ball[1] - ry) * (gx - rx) / (s.ball[0] - rx)
                 if in_goal_mouth(y_at, rc.save_margin):
                     self._shot_done = self._shot_counted = True
+                    self._shot_origin = self._release   # v23
                     self._count(f"fin_defesa_{tm.lower()}")
                     if rc.shot_parry is not None and s.owner != keeper:   # espalmou: espera o desfecho
                         self._pending_save = (tm, keeper, 1)
                         return r
                     if rc.shot_hold is not None:
                         self._count(f"chute_segurado_{tm.lower()}")
-                    return r + self._event(tm, self._shot_value(rc.shot_hold), "chute", events,
+                    return r + self._event(tm, self._shot_value(rc.shot_hold) + self._bonus_area(tm), "chute", events,
                                            against=rc.shot_against)
             self._shot_done = True                      # o goleiro pegou uma bola que nao era finalizacao
             return r
@@ -733,6 +753,7 @@ class ISSEnv(gym.Env):
             return r
         if in_goal_mouth(y_at) and z_at <= CROSSBAR_Z:
             self._shot_done = True
+            self._shot_origin = self._release   # v23
             self._pending_shot = (tm, "linha", 2, self._poss_id)
         return r
 
@@ -1002,6 +1023,11 @@ class ISSEnv(gym.Env):
                 self._score[0] += 1
                 r += self.rcfg.goal
                 self._term("gol", self.rcfg.goal)
+                if (self.rcfg.shot_box_bonus and self._last_owner is not None and self._last_owner < N_BRA
+                        and self._in_box(self._release)):         # v23: gol de dentro da area
+                    r += self.rcfg.shot_box_bonus
+                    self._term("chute_area", self.rcfg.shot_box_bonus)
+                    self._count("gol_area_bra")
                 if self.rcfg.checkpoint and self._cp_pagas < self.rcfg.checkpoint_regions:   # gol paga as faixas que faltam
                     v = self.rcfg.checkpoint * (self.rcfg.checkpoint_regions - self._cp_pagas)
                     self._cp_pagas = self.rcfg.checkpoint_regions

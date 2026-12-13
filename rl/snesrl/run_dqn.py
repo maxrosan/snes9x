@@ -56,6 +56,7 @@ RECOMPENSA = RewardConfig(
     shot_parry=None,            # goleiro espalma e a bola fica em jogo (None = shot_on_target)
     shot_corner=None,           # goleiro espalma para escanteio (None = shot_on_target; o escanteio ainda paga `corner`)
     shot_post=None,             # bola na linha/trave dentro da boca do gol, sem entrar (None = shot_on_target)
+    shot_box_bonus=3.0,         # v23: +3 na finalizacao (chute no gol, defesa, trave ou gol) que sai de dentro da area adversaria
     # --- escala geral ---
     reward_scale=1.0,           # a recompensa de cada decisao sai multiplicada por isto
     # --- bola parada, faltas, cartoes ---

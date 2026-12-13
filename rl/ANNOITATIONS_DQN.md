@@ -1688,3 +1688,17 @@ O que a pesquisa diz:
 - Avaliação 83000 (v22): 35-30, V/E/D 9/47/4, posse 29,2%, 46 chutes. Saldo +5.
 - Avaliação 83100 (v22): 30-19, V/E/D 12/47/1, posse 29,0%, 33 chutes. Saldo +11.
 - Avaliação 83200 (v22): 30-29, V/E/D 9/43/8, posse 27,8%, 38 chutes. Saldo +1. Últimas 3: +5, +11, +1 (média +5,7). Média da v22 (12 avaliações): +7,4. Chutes 29–46 (sem aumento claro); posse ~28–30%. Treino (últimas 300): 0,26 × 0,41 gols por partida; Q médio −0,63, perda 0,19.
+
+## v23 — bônus por finalizar de dentro da área (dom 13/12, ~17h30)
+
+**Motivo:** nos vídeos da v21/v22 o time leva a bola até perto da área, mas fica rodando no campo adversário e não finaliza. Cerca de 80% dos chutes no gol já viram gol, então o limite é o agente tentar chutar de perto, e não o valor do chute. Max aprovou um bônus específico para chute de dentro da área.
+
+**Mudança (uma só):**
+- `iss_env.py`: novos campos em RewardConfig — `shot_box_bonus` (padrão 0 = desligado), `box_depth=0.16` (fração do comprimento) e `box_half_width=0.30` (fração da largura). O ponto de saída do chute (`_release`) é guardado em `_shot_origin` quando a finalização é detectada. Se o chute do Brasil conta (no gol, defesa, trave) e saiu de dentro da área adversária, soma `shot_box_bonus`. Gol do Brasil com o último toque de jogador nosso a partir da área também soma o bônus (termo `chute_area`). Contadores novos: `chute_area_bra` e `gol_area_bra`.
+- `run_dqn.py`: `shot_box_bonus=3.0`. Chute de fora da área continua +1.
+
+**Procedimento:** backups `run_dqn_v22.py.bak` e `envs/iss_env_v22.py.bak`; rede salva como `rede_v22_final.pt` (partida 84245) e `rede_melhor_v22.pt`. Teste antes de ligar: área no centro do campo vai de f=0,84 até a linha de fundo; meio-campo e lateral ficam fora; 2 partidas aleatórias sem erro. Treino continua da rede atual, a partir da partida 84245.
+
+**MD5:** run_dqn.py ffd8b419…, iss_env.py 270b52b0….
+
+**Critério:** nas avaliações 300–500 partidas depois da troca, média de 3 acima de +5 e mais chutes que a v22 (acima de ~40). Se o saldo cair (média de 3 abaixo de +2 por mais de 3 avaliações), sugerir voltar à v22.
