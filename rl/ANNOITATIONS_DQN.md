@@ -1611,3 +1611,27 @@ O que a pesquisa diz:
 - Avaliação 73800 (v21): 26-20, V/E/D 7/52/1, posse 26,6%, 41 chutes. Saldo +6.
 - Avaliação 73900 (v21): 27-23, V/E/D 8/48/4, posse 24,5%, 44 chutes. Saldo +4.
 - Avaliação 74000 (v21): 37-31, V/E/D 8/50/2, posse 31,7%, 50 chutes. Saldo +6. 11 avaliações da v21, todas positivas, média +6,2. Treino (últimas 300): 0,21 × 0,40 gols por partida; Q médio −1,24, perda 0,13. Proposta da v22 (posse só paga no campo de ataque: possession_bra 0,01 → 0, half_step 0 → 0,02) enviada ao Max, aguardando resposta.
+- Avaliação 74100 (v21): 30-28, V/E/D 8/46/6, posse 31,9%, 42 chutes. Saldo +2.
+- Avaliação 74200 (v21): 45-40, V/E/D 10/45/5, posse 32,3%, 56 chutes. Saldo +5.
+- Avaliação 74300 (v21): 21-17, V/E/D 9/46/5, posse 33,7%, 35 chutes. Saldo +4.
+- Avaliação 74400 (v21): 27-28, V/E/D 9/42/9, posse 36,0%, 44 chutes. Saldo −1 (primeira negativa da v21).
+- Avaliação 74500 (v21): 35-31, V/E/D 8/48/4, posse 35,4%, 47 chutes. Saldo +4.
+- Avaliação 74600 (v21): 43-36, V/E/D 11/45/4, posse 34,6%, 54 chutes. Saldo +7.
+- Avaliação 74700 (v21): 24-16, V/E/D 10/48/2, posse 26,2%, 36 chutes. Saldo +8.
+- Avaliação 74800 (v21): 30-23, V/E/D 8/51/1, posse 29,6%, 42 chutes. Saldo +7.
+- Avaliação 74900 (v21): 24-16, V/E/D 9/50/1, posse 29,1%, 40 chutes. Saldo +8.
+- Avaliação 75000 (v21): 27-19, V/E/D 11/46/3, posse 28,5%, 46 chutes. Saldo +8.
+- Avaliação 75100 (v21): 22-13, V/E/D 10/49/1, posse 26,8%, 36 chutes. Saldo +9 (13 gols sofridos, o menor do projeto).
+- Avaliação 75200 (v21): 27-20, V/E/D 9/49/2, posse 26,1%, 45 chutes. Saldo +7. Últimas 3: +8, +9, +7 (média +8,0). Bloco 74100–75200: +5,7. Defesa cada vez mais forte (13–40 sofridos), ataque parado (35–56 chutes, 21–45 gols). Treino (últimas 300): 0,27 × 0,39 gols por partida; Q médio −0,73 (subiu de −1,3), perda 0,15. Proposta da v22 segue esperando o Max.
+- Avaliação 75300 (v21): 26-24, V/E/D 7/48/5, posse 28,4%, 44 chutes. Saldo +2.
+- Avaliação 75400 (v21): 21-12, V/E/D 12/45/3, posse 29,7%, 36 chutes. Saldo +9 (12 gols sofridos, menor do projeto).
+- Avaliação 75500 (v21): 23-15, V/E/D 11/46/3, posse 31,3%, 32 chutes. Saldo +8.
+- Avaliação 75600 (v21): 29-20, V/E/D 12/45/3, posse 30,9%, 37 chutes. Saldo +9.
+- Avaliação 75700 (v21): 31-21, V/E/D 13/44/3, posse 32,2%, 44 chutes. Saldo +10.
+- Avaliação 75800 (v21): 28-19, V/E/D 12/45/3, posse 31,4%, 42 chutes. Saldo +9.
+- Avaliação 75900 (v21): 33-26, V/E/D 12/43/5, posse 32,8%, 45 chutes. Saldo +7.
+- Avaliação 76000 (v21): 31-21, V/E/D 12/46/2, posse 30,5%, 38 chutes. Saldo +10.
+- Avaliação 76100 (v21): 29-23, V/E/D 12/42/6, posse 31,5%, 41 chutes. Saldo +6.
+- **Avaliação 76200 (v21): 33-20, V/E/D 13/47/0, posse 30,7%, 40 chutes. Saldo +13 — NOVA MELHOR REDE** (empata no saldo com a 71800 e passa nos gols feitos, 33 contra 32). 13 vitórias, nenhuma derrota. Copiada para `runs/dqn/rede_v21_76200.pt`.
+- Avaliação 76300 (v21): 35-26, V/E/D 11/46/3, posse 33,6%, 40 chutes. Saldo +9.
+- Avaliação 76400 (v21): 31-28, V/E/D 7/49/4, posse 29,2%, 42 chutes. Saldo +3. **Bloco 75300–76400: média +7,9, o melhor do projeto**; 11 a 13 vitórias em 10 das 12 avaliações. Ainda assim o ataque não cresceu (32–45 chutes, 21–35 gols feitos): o ganho é a vitória por placar curto e a defesa (12–28 sofridos). Atenção: Q médio do treino subiu para −0,11 (era −1,3 a −0,7) e a perda para 0,20 (era 0,13–0,15). Q subindo foi o primeiro sinal da troca de gols na v14b/v16; aqui os gols seguem baixos (0,26 × 0,38 por partida no treino), então só vigiar.
