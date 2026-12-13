@@ -1723,3 +1723,12 @@ O que a pesquisa diz:
 | 85700 | 34-27 | +7 | 12/43/5 | 46 |
 
 Média geral de 15 avaliações: +5,3 (v22: +7,4 em 12). Janela do critério (84500–84700): média +4,3, um pouco abaixo de +5. As 3 últimas: média +6,3 e 44 chutes, o que passa nos dois pontos do critério. Os chutes subiram de ~29 para ~45 por avaliação, mas os gols sofridos também subiram (27–33). Nenhuma nova melhor (segue 33-17 da 78300). O Pichau ficou inacessível às 17h43 e voltou; o container não parou e não teve erro.
+## v24 — punição por sair com a bola pela lateral/fundo (dom 13/12, ~20h40)
+
+**Motivo:** Max viu nos jogos que o time leva a bola até a lateral e sai de campo com ela. No DQN, perder a bola num drible custava -1 (v19), mas sair de campo conduzindo custava 0. Além disso, o prêmio de avanço já tinha sido pago e não é devolvido quando a bola sai. Para ele, correr colado na lateral e sair valia mais que arriscar um desarme.
+
+**Mudança (uma só):** `run_dqn.py`: `loss_out` 0 → 1.0, com `loss_out_attack_only=False`. Vale para lateral ou tiro de meta do adversário quando o último toque foi do Brasil **sem chute/lançamento** (`_kick_flag`). Chutão de alívio e chute para fora continuam sem punição. O código do iss_env.py não mudou: a punição já existia e estava desligada.
+
+**Procedimento:** backups `run_dqn_v23.py.bak` e `envs/iss_env_v23.py.bak`; rede salva como `rede_v23_final.pt` (partida 86201) e `rede_melhor_v23.pt`. No teste, a config carregou loss_out=1.0 e 2 partidas aleatórias rodaram sem erro. O treino continua da rede atual a partir da partida 86201. MD5 run_dqn.py 9c3f5e54….
+
+**Critério:** nas avaliações de 86500 a 86700, média de 3 ≥ +5 e gols sofridos não maiores que na v23 (~30). Se os gols sofridos subirem, passar para `loss_out_attack_only=True`. Se a média de 3 ficar abaixo de +2 por mais de 3 avaliações, sugerir voltar à v23.

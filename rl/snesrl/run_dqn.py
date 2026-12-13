@@ -92,7 +92,7 @@ RECOMPENSA = RewardConfig(
                                 # de um gol ao outro vale +3 na hora (o gol vale +10); recuar ou perder a bola devolve.
     potential_gamma=0.997,      # tem de ser igual a GAMMA (conferido abaixo)       # no maximo 16 px por passo (corrida normal ~14); desde a partida ~2790 da v7
     loss_dribble=1.0,           # perder a bola driblando ou em passe interceptado (punicao); v19: 0 -> 1, trava o laco perder e roubar de volta (-0,2 -1 +1 = -0,2)
-    loss_out=0.0,               # Brasil por a bola para fora sem chutar (punicao)
+    loss_out=1.0,               # Brasil por a bola para fora sem chutar (punicao); v24: 0 -> 1, igual a perder no drible
     loss_out_attack_only=False, # loss_out so vale com a bola saindo no campo de ataque
     # --- passes ---
     pass_ok=0.1,                # passe certo (bola sai de um jogador e chega num companheiro)
