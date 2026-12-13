@@ -1648,3 +1648,15 @@ O que a pesquisa diz:
 - Avaliação 77500 (v21): 20-13, V/E/D 7/53/0, posse 31,6%, 27 chutes. Saldo +7.
 - Avaliação 77600 (v21): 21-18, V/E/D 5/53/2, posse 35,8%, 28 chutes. Saldo +3.
 - Avaliação 77700 (v21): 26-25, V/E/D 4/53/3, posse 35,0%, 29 chutes. Saldo +1. Últimas 3: +7, +3, +1 (média +3,7). Bloco 76500–77700: média +8,1. **Tendência:** chutes caindo (46 → 27–29), vitórias caindo (17 → 4) e gols feitos caindo (33 → 20–26), com a posse subindo (30% → 36%). A rede está ficando mais passiva: segura a bola e quase não chuta. É o mesmo comportamento que a v22 (posse só no ataque) ataca. Treino: 0,20 × 0,38 gols por partida; Q médio −0,23, perda 0,21.
+- Avaliação 77800 (v21): 25-21, V/E/D 8/48/4, posse 34,2%, 28 chutes. Saldo +4.
+- Avaliação 77900 (v21): 31-19, V/E/D 15/42/3, posse 34,4%, 38 chutes. Saldo +12.
+- Avaliação 78000 (v21): 33-18, V/E/D 16/43/1, posse 35,8%, 44 chutes. Saldo +15.
+- Avaliação 78100 (v21): 30-15, V/E/D 15/44/1, posse 34,9%, 37 chutes. Saldo +15.
+- Avaliação 78200 (v21): 26-13, V/E/D 13/45/2, posse 36,7%, 34 chutes. Saldo +13.
+- **Avaliação 78300 (v21): 33-17, V/E/D 18/40/2, posse 40,2%, 37 chutes. Saldo +16 — NOVA MELHOR REDE do projeto** (recorde de saldo, de vitórias, 18, e de posse, 40%). Copiada para `runs/dqn/rede_v21_78300.pt`.
+- Avaliação 78400 (v21): 40-28, V/E/D 14/44/2, posse 39,2%, 44 chutes. Saldo +12.
+- Avaliação 78500 (v21): 28-23, V/E/D 7/51/2, posse 36,7%, 38 chutes. Saldo +5.
+- Avaliação 78600 (v21): 22-18, V/E/D 8/48/4, posse 38,7%, 30 chutes. Saldo +4.
+- Avaliação 78700 (v21): 28-19, V/E/D 9/51/0, posse 37,3%, 36 chutes. Saldo +9.
+- Avaliação 78800 (v21): 19-18, V/E/D 9/43/8, posse 38,6%, 23 chutes. Saldo +1.
+- Avaliação 78900 (v21): 22-16, V/E/D 13/40/7, posse 38,5%, 31 chutes. Saldo +6. Últimas 3: +9, +1, +6 (média +5,3). **Bloco 77800–78900: média +9,3, o melhor do projeto.** A queda de vitórias do bloco anterior reverteu (13–18 vitórias em 77900–78400); a posse subiu para 35–40%. Chutes seguem baixos (23–44). Treino: 0,22 × 0,34 gols por partida; Q médio −0,01 (subindo devagar), perda 0,22.
