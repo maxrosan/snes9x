@@ -1635,3 +1635,16 @@ O que a pesquisa diz:
 - **Avaliação 76200 (v21): 33-20, V/E/D 13/47/0, posse 30,7%, 40 chutes. Saldo +13 — NOVA MELHOR REDE** (empata no saldo com a 71800 e passa nos gols feitos, 33 contra 32). 13 vitórias, nenhuma derrota. Copiada para `runs/dqn/rede_v21_76200.pt`.
 - Avaliação 76300 (v21): 35-26, V/E/D 11/46/3, posse 33,6%, 40 chutes. Saldo +9.
 - Avaliação 76400 (v21): 31-28, V/E/D 7/49/4, posse 29,2%, 42 chutes. Saldo +3. **Bloco 75300–76400: média +7,9, o melhor do projeto**; 11 a 13 vitórias em 10 das 12 avaliações. Ainda assim o ataque não cresceu (32–45 chutes, 21–35 gols feitos): o ganho é a vitória por placar curto e a defesa (12–28 sofridos). Atenção: Q médio do treino subiu para −0,11 (era −1,3 a −0,7) e a perda para 0,20 (era 0,13–0,15). Q subindo foi o primeiro sinal da troca de gols na v14b/v16; aqui os gols seguem baixos (0,26 × 0,38 por partida no treino), então só vigiar.
+- Avaliação 76500 (v21): 24-13, V/E/D 12/47/1, posse 30,7%, 32 chutes. Saldo +11.
+- Avaliação 76600 (v21): 34-24, V/E/D 13/44/3, posse 29,3%, 38 chutes. Saldo +10.
+- **Avaliação 76700 (v21): 33-18, V/E/D 17/40/3, posse 32,5%, 46 chutes. Saldo +15 — NOVA MELHOR REDE do projeto** (recorde de saldo e de vitórias, 17). Copiada para `runs/dqn/rede_v21_76700.pt`.
+- Avaliação 76800 (v21): 33-24, V/E/D 12/45/3, posse 34,1%, 35 chutes. Saldo +9.
+- Avaliação 76900 (v21): 28-20, V/E/D 10/48/2, posse 30,1%, 32 chutes. Saldo +8.
+- Avaliação 77000 (v21): 33-23, V/E/D 11/48/1, posse 33,1%, 35 chutes. Saldo +10.
+- Avaliação 77100 (v21): 30-25, V/E/D 9/47/4, posse 35,3%, 30 chutes. Saldo +5.
+- Avaliação 77200 (v21): 31-23, V/E/D 12/44/4, posse 31,4%, 36 chutes. Saldo +8.
+- Avaliação 77300 (v21): 27-19, V/E/D 10/48/2, posse 31,6%, 29 chutes. Saldo +8.
+- Avaliação 77400 (v21): 20-10, V/E/D 10/48/2, posse 30,8%, 28 chutes. Saldo +10 (10 gols sofridos, menor do projeto).
+- Avaliação 77500 (v21): 20-13, V/E/D 7/53/0, posse 31,6%, 27 chutes. Saldo +7.
+- Avaliação 77600 (v21): 21-18, V/E/D 5/53/2, posse 35,8%, 28 chutes. Saldo +3.
+- Avaliação 77700 (v21): 26-25, V/E/D 4/53/3, posse 35,0%, 29 chutes. Saldo +1. Últimas 3: +7, +3, +1 (média +3,7). Bloco 76500–77700: média +8,1. **Tendência:** chutes caindo (46 → 27–29), vitórias caindo (17 → 4) e gols feitos caindo (33 → 20–26), com a posse subindo (30% → 36%). A rede está ficando mais passiva: segura a bola e quase não chuta. É o mesmo comportamento que a v22 (posse só no ataque) ataca. Treino: 0,20 × 0,38 gols por partida; Q médio −0,23, perda 0,21.
