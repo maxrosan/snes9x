@@ -1702,3 +1702,24 @@ O que a pesquisa diz:
 **MD5:** run_dqn.py ffd8b419…, iss_env.py 270b52b0….
 
 **Critério:** nas avaliações 300–500 partidas depois da troca, média de 3 acima de +5 e mais chutes que a v22 (acima de ~40). Se o saldo cair (média de 3 abaixo de +2 por mais de 3 avaliações), sugerir voltar à v22.
+### v23 — avaliações até a partida 85700 (dom 13/12, 19h45)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 84300 | 29-25 | +4 | 8/48/4 | 36 |
+| 84400 | 26-19 | +7 | 11/45/4 | 35 |
+| 84500 | 24-24 | 0 | 5/48/7 | 28 |
+| 84600 | 13-12 | +1 | 8/45/7 | 14 |
+| 84700 | 26-14 | +12 | 14/44/2 | 31 |
+| 84800 | 22-19 | +3 | 7/49/4 | 26 |
+| 84900 | 19-19 | 0 | 7/47/6 | 26 |
+| 85000 | 30-23 | +7 | 9/49/2 | 30 |
+| 85100 | 18-17 | +1 | 6/48/6 | 22 |
+| 85200 | 27-20 | +7 | 9/49/2 | 28 |
+| 85300 | 25-16 | +9 | 12/45/3 | 34 |
+| 85400 | 26-17 | +9 | 12/45/3 | 29 |
+| 85500 | 41-33 | +8 | 11/46/3 | 45 |
+| 85600 | 35-31 | +4 | 11/42/7 | 42 |
+| 85700 | 34-27 | +7 | 12/43/5 | 46 |
+
+Média geral de 15 avaliações: +5,3 (v22: +7,4 em 12). Janela do critério (84500–84700): média +4,3, um pouco abaixo de +5. As 3 últimas: média +6,3 e 44 chutes, o que passa nos dois pontos do critério. Os chutes subiram de ~29 para ~45 por avaliação, mas os gols sofridos também subiram (27–33). Nenhuma nova melhor (segue 33-17 da 78300). O Pichau ficou inacessível às 17h43 e voltou; o container não parou e não teve erro.
