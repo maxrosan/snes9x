@@ -69,7 +69,7 @@ RECOMPENSA = RewardConfig(
     throw_in=0.1,               # ganhar lateral
     throw_in_against=0.1,        # ceder lateral (punicao)
     # --- posse e avanco ---
-    possession_bra=0.01,       # por decisao com a bola com o Brasil (bola andando; goleiro nao conta)
+    possession_bra=0.0,        # por decisao com a bola com o Brasil (bola andando; goleiro nao conta); v22: 0,01 -> 0, posse deixa de pagar (a rede enrolava com a bola atras e no campo do adversario)
     possession_arg=0.01,          # por decisao com a bola com a Argentina (punicao)
     half_step=0.0,              # por decisao com a bola com o Brasil no campo adversario
     ball_progress=3.0,          # avanco da bola com o Brasil, por campo inteiro; v20: 0,1 -> 2,0; v21: 2,0 -> 3,0 com progress_power 2
