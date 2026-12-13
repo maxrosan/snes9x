@@ -1546,3 +1546,36 @@ O que a pesquisa diz:
 - Avaliação 70600 (v19, 74 partidas depois da troca): 31-31, V/E/D 9/42/9, posse 25,3%, 43 chutes. Saldo 0.
 - Avaliação 70700 (v19): 39-37, V/E/D 7/48/5, posse 26,1%, 54 chutes. Saldo +2.
 - Avaliação 70800 (v19): 37-35, V/E/D 5/52/3, posse 29,7%, 56 chutes. Saldo +2. Primeira da janela do critério (70800–71000). Chutes estáveis (43–56), posse subindo (25% → 30%), gols ~31–39 por lado. Treino da v19 (371 partidas): 0,22 × 0,48 gols por partida, posse 21%; Q médio −1,60, perda 0,14. Sem erros.
+- Avaliação 70900 (v19): 23-26, V/E/D 5/47/8, posse 27,8%, 37 chutes. Saldo −3.
+- Avaliação 71000 (v19): 27-28, V/E/D 4/51/5, posse 26,2%, 43 chutes. Saldo −1.
+  - **Critério da v19 (70800–71000): +2, −3, −1, média −0,7.** Passou no limite formal (melhor que −5, sem troca de gols), mas ficou bem abaixo da v18 (+4,7).
+- Avaliação 71100 (v19): 40-42, V/E/D 6/47/7, posse 31,8%, 58 chutes. Saldo −2.
+- Avaliação 71200 (v19): 15-26, V/E/D 3/43/14, posse 25,8%, 36 chutes. Saldo −11 (pior desde a v17; menor número de gols feitos do projeto).
+- Avaliação 71300 (v19): 33-33, V/E/D 10/41/9, posse 27,2%, 47 chutes. Saldo 0.
+- Avaliação 71400 (v19): 27-20, V/E/D 11/45/4, posse 27,7%, 43 chutes. Saldo +7.
+- Avaliação 71500 (v19): 29-26, V/E/D 7/49/4, posse 25,8%, 45 chutes. Saldo +3.
+- Avaliação 71600 (v19): 34-32, V/E/D 10/42/8, posse 33,4%, 47 chutes. Saldo +2.
+- Avaliação 71700 (v19): 37-32, V/E/D 8/49/3, posse 31,2%, 49 chutes. Saldo +5. Últimas 3: +3, +2, +5 (média +3,3).
+- **Balanço da v19 até aqui (70600–71700, 12 avaliações): saldo médio +0,3** (v18: +4,7). A média de 3 ficou negativa por 5 avaliações seguidas (71000–71400; pior −4,7), que é o sinal combinado para avisar o Max e sugerir voltar à v18. Desde a 71400 voltou a ficar positiva. Posse um pouco maior (26–33%, v18 23–35%), chutes iguais ou um pouco menores (36–58), gols feitos menores (15–40). Leitura: a roubada paga, mas a perda de bola a −1 parece deixar o ataque mais travado. Max avisado (sáb 12/12 20h30); nada mudado.
+- **Avaliação 71800 (v19): 32-19, V/E/D 13/47/0, posse 32,4%, 45 chutes. Saldo +13 — NOVA MELHOR REDE do projeto** (supera a 54800, +12, que era da fase com troca de gols). Recorde de vitórias (13) e nenhuma derrota, em regime limpo (19 gols sofridos em 60 jogos, o menor do projeto). Copiada para `runs/dqn/rede_v19_71800.pt` (também é `rede_melhor_v19.pt`). É a mesma rede dos vídeos `v19_*` (gravados com o `rede.pt` da 71800; o vídeo usa os mesmos pesos EMA da avaliação).
+- Avaliação 71900 (v19): 30-22, V/E/D 8/52/0, posse 33,7%, 44 chutes. Saldo +8 (nenhuma derrota). Últimas 3 da v19: +5, +13, +8 (média +8,7, a maior do projeto). Balanço final da v19 (70600–71900, 14 avaliações): +1,6, com começo fraco (70900–71300) e fim forte (71400–71900, média +6,3).
+
+## v20 — prêmio por avançar com a bola de 0,1 para 2,0 (2026-12-12, partida 71916)
+- **Pedido do Max:** "Sim" (sáb 12/12 20h39). Nos vídeos da v19 (rede 71800), ele viu que o agente pega a bola e fica enrolando lá atrás, sem querer avançar. Diagnóstico: perder a bola custa −1,2 (loss_dribble 1 + steal_against 0,2) e avançar quase não paga (ball_progress 0,1 por campo), então segurar a bola atrás é a escolha "racional".
+- **Arquivo mudado:** `app/rl/snesrl/run_dqn.py`, linha 75: `ball_progress` 0,1 → 2,0. Nada mais mudou (steal_active 1, loss_dribble 1, goal_against 20, own_goal 30, lr 1e-5, epsilon 0,05). MD5 5f9777d6….
+- **Por que não dá laço:** com `progress_record=True`, só paga o trecho que passa do ponto mais avançado da posse; ir e voltar não rende, recuar não desconta. A conta zera quando a Argentina pega a bola, na bola parada e no chutão forçado. Perder e roubar de volta não repaga o avanço já feito. Passe certo para frente paga o avanço. Isso substitui a ideia de faixas pagas a cada posse, que pagariam tudo de uma vez ao recuperar a bola perto da área.
+- **Pesos:** continuam os da v19 (partida 71916, decisão 16.181.100). `melhor_aval` = 32-19 (71800, +13).
+- **Backups:** `app/rl/snesrl/run_dqn_v19.py.bak` (eeb58bc0…), `runs/dqn/rede_v19_final.pt` (partida 71916), `runs/dqn/rede_melhor_v19.pt` = `rede_v19_71800.pt` (melhor do projeto).
+- **Container:** imagem refeita e recriada às 20h42 com os mesmos parâmetros. Retomou na partida 71916, sem erro.
+- **Observação:** a v20 foi decidida olhando o meio da v19 (fraco), e a v19 terminou com as duas melhores avaliações do projeto (71800 +13, 71900 +8). Max avisado; a rede da 71800 está guardada se ele quiser voltar.
+- **Riscos:** avançar sem cuidado e perder mais a bola; jogo aberto e volta da troca de gols. Vigiar gols sofridos, derrotas, chutes e posse.
+- **Critério:** nas avaliações 72200 a 72400, a média de 3 deve ser melhor que +3 (a v19 terminou bem; −5 seria frouxo demais), sem troca de gols (gols por lado abaixo de ~60), com mais chutes ou mais gols feitos que no fim da v19 (~44–49 chutes, ~30 gols).
+- Avaliação 72000 (v20, 84 partidas depois da troca): 26-20, V/E/D 9/48/3, posse 29,4%, 44 chutes. Saldo +6.
+- Avaliação 72100 (v20): 48-40, V/E/D 11/46/3, posse 31,0%, 63 chutes. Saldo +8.
+- Avaliação 72200 (v20): 32-27, V/E/D 9/47/4, posse 33,3%, 45 chutes. Saldo +5.
+- Avaliação 72300 (v20): 28-17, V/E/D 11/49/0, posse 27,4%, 44 chutes. Saldo +11 (nenhuma derrota).
+- Avaliação 72400 (v20): 23-19, V/E/D 8/48/4, posse 28,0%, 38 chutes. Saldo +4.
+  - **Critério da v20 (72200–72400): +5, +11, +4, média +6,7.** Passou no saldo (> +3) e sem troca de gols (17–32 gols por lado). **Não passou no ataque:** chutes (45, 44, 38) e gols feitos (32, 28, 23) ficaram iguais ou abaixo do fim da v19 (~44–49 chutes, ~30 gols). A melhora veio da defesa (17–27 gols sofridos).
+- Avaliação 72500 (v20): 30-25, V/E/D 9/47/4, posse 24,2%, 46 chutes. Saldo +5.
+- Avaliação 72600 (v20): 21-16, V/E/D 9/47/4, posse 24,5%, 37 chutes. Saldo +5.
+- Avaliação 72700 (v20): 40-36, V/E/D 9/46/5, posse 28,6%, 53 chutes. Saldo +4. **Todas as 8 avaliações da v20 positivas, média +6,0, o bloco mais regular do projeto.** Treino da v20 (884 partidas): 0,21 × 0,42 gols por partida; Q médio −1,37, perda 0,14. Melhor rede segue a 71800 (+13).
