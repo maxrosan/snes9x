@@ -108,6 +108,9 @@ class RewardConfig:
     progress_record: bool = True    # True: so paga o que passa do ponto mais avancado da posse (recuo nao desconta
                                     # e refazer o mesmo trecho nao paga de novo). False: regra do ppo6 (recuo desconta)
     progress_against: float = 0.0   # avanco da bola com a Argentina (punicao, por campo inteiro; so com progress_record=False)
+    progress_power: float = 1.0     # v21: formato do premio de avanco (so com progress_record=True). 1 = linear (cada metro vale
+                                    # igual); p > 1 = cada metro vale mais perto do gol adversario: paga ball_progress *
+                                    # (f1**p - f0**p), com f = posicao no campo de 0 (nosso gol) a 1 (gol deles)
     throw_in: float = 0.0           # ganhar lateral
     throw_in_against: float = 0.0   # ceder lateral (punicao)
     # --- anti-cera (nao e recompensa: o ambiente aperta o botao no lugar do agente) ---
@@ -798,9 +801,15 @@ class ISSEnv(gym.Env):
                         self._bra_record = ax
                     elif ax > self._bra_record:
                         dphi = (ax - self._bra_record) / FIELD_LEN
+                        if rc.progress_power != 1.0:     # v21: cada metro vale mais perto do gol adversario
+                            f0 = min(max(self._bra_record / FIELD_LEN, 0.0), 1.0)
+                            f1 = min(max(ax / FIELD_LEN, 0.0), 1.0)
+                            dpag = f1 ** rc.progress_power - f0 ** rc.progress_power
+                        else:
+                            dpag = dphi
                         self._bra_record = ax
-                        r += rc.ball_progress * dphi
-                        self._term("progresso", rc.ball_progress * dphi)
+                        r += rc.ball_progress * dpag
+                        self._term("progresso", rc.ball_progress * dpag)
                         self._ep_stats["progress_sum"] += dphi
                 else:
                     self._bra_record = None

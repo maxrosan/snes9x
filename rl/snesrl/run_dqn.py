@@ -72,8 +72,9 @@ RECOMPENSA = RewardConfig(
     possession_bra=0.01,       # por decisao com a bola com o Brasil (bola andando; goleiro nao conta)
     possession_arg=0.01,          # por decisao com a bola com a Argentina (punicao)
     half_step=0.0,              # por decisao com a bola com o Brasil no campo adversario
-    ball_progress=2.0,          # avanco da bola com o Brasil, por campo inteiro; v20: 0,1 -> 2,0, para avancar compensar o risco de perder a bola (-1,2)
+    ball_progress=3.0,          # avanco da bola com o Brasil, por campo inteiro; v20: 0,1 -> 2,0; v21: 2,0 -> 3,0 com progress_power 2
     progress_record=True,       # True: so paga o que passa do ponto mais avancado da posse; False: recuo desconta
+    progress_power=2.0,         # v21: avanco quadratico: nossa area ao meio +0,75, meio a entrada da area +1,4, area ao gol +0,8 (total 3)
     progress_against=0.1,        # avanco da bola com a Argentina (punicao; so com progress_record=False)
     # --- roubadas e perdas de bola ---
     steal=0.2,                  # tomar a bola do adversario (inclui o goleiro pegar a bola)

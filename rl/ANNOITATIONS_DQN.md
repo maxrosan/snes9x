@@ -1579,3 +1579,35 @@ O que a pesquisa diz:
 - Avaliação 72500 (v20): 30-25, V/E/D 9/47/4, posse 24,2%, 46 chutes. Saldo +5.
 - Avaliação 72600 (v20): 21-16, V/E/D 9/47/4, posse 24,5%, 37 chutes. Saldo +5.
 - Avaliação 72700 (v20): 40-36, V/E/D 9/46/5, posse 28,6%, 53 chutes. Saldo +4. **Todas as 8 avaliações da v20 positivas, média +6,0, o bloco mais regular do projeto.** Treino da v20 (884 partidas): 0,21 × 0,42 gols por partida; Q médio −1,37, perda 0,14. Melhor rede segue a 71800 (+13).
+- Avaliação 72800 (v20): 32-30, V/E/D 6/50/4, posse 26,5%, 50 chutes. Saldo +2. Nove avaliações seguidas positivas na v20 (72000–72800).
+- Avaliação 72900 (v20): 22-16, V/E/D 7/52/1, posse 29,1%, 38 chutes. Saldo +6. Última da v20. **Balanço da v20 (72000–72900, 10 avaliações): todas positivas, média +5,6**; defesa melhor (16–40 sofridos), ataque igual ao da v19 (chutes 37–63, gols feitos 21–48).
+
+## v21 — avanço crescente: cada metro vale mais perto do gol adversário (2026-12-12, partida 72904)
+- **Pedido do Max:** "Premiar por etapas do campo. Começando menor do campo de defesa, tendo pontuação maior perto da área do adversário" e "Sim" (sáb 12/12 22h15–22h17). Contexto: a v20 melhorou a defesa, mas não liga defesa e ataque (chutes e gols feitos não subiram).
+- **Arquivos mudados:**
+  - `app/rl/snesrl/envs/iss_env.py`: novo campo `progress_power` no RewardConfig (padrão 1,0 = linear, igual a antes). Com `progress_record=True` e `progress_power` ≠ 1, o avanço paga `ball_progress * (f1**p − f0**p)`, com f = posição no campo de 0 (nosso gol) a 1 (gol deles), limitada a [0, 1]. Continua pagando só o que passa do ponto mais avançado da posse e zerando quando a Argentina pega a bola. MD5 7959f336….
+  - `app/rl/snesrl/run_dqn.py`: `ball_progress` 2,0 → 3,0 e `progress_power=2.0` (novo). MD5 2bb76206….
+  - Quanto paga um ataque (conferido no código): da nossa área (f 0,05) ao meio +0,74; do meio à entrada da área (f 0,85) +1,42; da área ao gol +0,83; total ~3. Antes (v20, linear 2,0): +0,9, +0,7, +0,3.
+  - Resto igual: goal 10, goal_against 20, own_goal 30, steal_active 1, loss_dribble 1, steal 0,2, steal_against 0,2, lr 1e-5, epsilon 0,05.
+- **Teste antes de ligar:** partida de 900 passos com ações aleatórias na imagem nova: `progress_power 2.0`, `ball_progress 3.0`, termo "progresso" +1,79, sem erro.
+- **Pesos:** continuam os da v20 (partida 72904, decisão 16.403.400). `melhor_aval` segue 32-19 (71800, +13).
+- **Backups:** `app/rl/snesrl/run_dqn_v20.py.bak` (5f9777d6…), `app/rl/snesrl/envs/iss_env_v20.py.bak` (d23e3544…), `runs/dqn/rede_v20_final.pt` (partida 72904), `runs/dqn/rede_melhor_v20.pt` (= 71800).
+- **Container:** imagem refeita; treino parado, teste rodado com o treino parado (dentro do limite de 4 CPUs) e container recriado às 22h20 com os mesmos parâmetros. Retomou na partida 72904, sem erro.
+- **Riscos:** levar a bola até a área e perder lá (o avanço já foi pago); jogo mais aberto e mais gols sofridos. Vigiar chutes, gols feitos, gols sofridos e derrotas.
+- **Critério:** nas avaliações 73200 a 73400, média de 3 melhor que +3, gols por lado abaixo de ~60 e MAIS ataque que na v20: chutes acima de ~50 por avaliação ou gols feitos acima de ~35. Se o saldo cair para baixo de +2 por mais de 3 avaliações seguidas, sugerir ao Max voltar à v20 (`rede_v20_final.pt`) ou à 71800.
+- Avaliação 73000 (v21, 96 partidas depois da troca): 33-30, V/E/D 8/47/5, posse 29,2%, 48 chutes. Saldo +3.
+- Avaliação 73100 (v21): 33-25, V/E/D 10/48/2, posse 34,2%, 47 chutes. Saldo +8. Treino da v21 (203 partidas): 0,21 × 0,41 gols por partida; Q médio −1,33, perda 0,13; sem erro.
+- Avaliação 73200 (v21): 39-34, V/E/D 11/43/6, posse 32,4%, 51 chutes. Saldo +5. Primeira da janela do critério (73200–73400).
+- Avaliação 73300 (v21): 31-22, V/E/D 11/47/2, posse 35,7%, 44 chutes. Saldo +9.
+- Avaliação 73400 (v21): 29-24, V/E/D 9/47/4, posse 31,1%, 44 chutes. Saldo +5.
+  - **Critério da v21 (73200–73400): +5, +9, +5, média +6,3.** Passou no saldo (> +3) e sem troca de gols. **Ataque: só a 73200 passou da meta** (51 chutes, 39 gols); a 73300 e a 73400 ficaram em 44 chutes e 29–31 gols, no nível da v20.
+- Avaliação 73500 (v21): 34-28, V/E/D 8/50/2, posse 28,2%, 50 chutes. Saldo +6.
+- Avaliação 73600 (v21): 30-23, V/E/D 9/49/2, posse 27,6%, 43 chutes. Saldo +7.
+- Avaliação 73700 (v21): 28-21, V/E/D 9/49/2, posse 25,4%, 40 chutes. Saldo +7. **Todas as 8 avaliações da v21 positivas, média +6,25** (v20: +5,6). Derrotas baixas (2–6). Mas a posse caiu de ~35% para ~25% e os chutes ficaram em 40–51: o ataque não cresceu. Nos vídeos da rede 73246 o Max viu que ela continua enrolando na defesa e às vezes faz gol contra (1 em 5 partidas). Treino da v21 (862 partidas): 0,24 × 0,43 gols por partida; Q médio −1,34, perda 0,13.
+- **Medição de onde o Brasil fica com a bola (dom 13/12 00h05, Lenovo, script `D:\snesdqn_medicao\medir_tercos.py`):** 60 partidas, epsilon 0, pesos EMA. Conta as decisões com a bola em jogo com o Brasil, por terço do campo, e os gols contra.
+  - v19, rede 71800 (melhor, +13): 29-16, 13/47/0, 42 chutes. Posse 32% do jogo; dessa posse, **75% no terço de defesa**, 20% no meio, 5% no ataque. Gols contra: 1 (em 1 partida).
+  - v21, rede 73805: 30-25, 8/49/3, 44 chutes. Posse 26% do jogo; **66% no terço de defesa**, 26% no meio, 8% no ataque. Gols contra: 2 (em 2 partidas).
+  - Leitura: confirma o que o Max vê nos vídeos — a rede enrola com a bola na defesa (2/3 da posse). A v21 melhorou pouco (75% → 66% na defesa, 5% → 8% no ataque). Uma causa direta: `possession_bra` paga +0,01 por decisão com a bola em qualquer lugar, inclusive na defesa (~150 decisões por partida = ~+1,5 por enrolar). Gol contra voltou a aparecer, ~3% das partidas.
+- Avaliação 73800 (v21): 26-20, V/E/D 7/52/1, posse 26,6%, 41 chutes. Saldo +6.
+- Avaliação 73900 (v21): 27-23, V/E/D 8/48/4, posse 24,5%, 44 chutes. Saldo +4.
+- Avaliação 74000 (v21): 37-31, V/E/D 8/50/2, posse 31,7%, 50 chutes. Saldo +6. 11 avaliações da v21, todas positivas, média +6,2. Treino (últimas 300): 0,21 × 0,40 gols por partida; Q médio −1,24, perda 0,13. Proposta da v22 (posse só paga no campo de ataque: possession_bra 0,01 → 0, half_step 0 → 0,02) enviada ao Max, aguardando resposta.
