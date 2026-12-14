@@ -1794,3 +1794,21 @@ A v24 tem média de +7,4 nas 19 avaliações (v23: +5,9; v22: +7,4; v21: melhore
 | 89400 | 40-28 | +12 | 15/42/3 | 40 |
 
 Média do bloco: +7,2, com uma queda isolada na 88600 (-4, 10 derrotas) que voltou logo. Os gols feitos e os chutes subiram (até 40 gols e 44 chutes), mas os gols sofridos também (20–30, antes 12–27). Média geral da v24: +7,3 em 32 avaliações. Sem nova melhor (segue 33-17 da 78300); container sem erro.
+### v24 — avaliações 89500–90600 (seg 14/12, 3h53)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 89500 | 33-31 | +2 | 10/42/8 | 43 |
+| 89600 | 28-26 | +2 | 6/50/4 | 43 |
+| 89700 | 19-18 | +1 | 6/49/5 | 34 |
+| 89800 | 28-21 | +7 | 10/47/3 | 40 |
+| 89900 | 27-18 | +9 | 10/49/1 | 36 |
+| 90000 | 21-17 | +4 | 7/50/3 | 29 |
+| 90100 | 26-21 | +5 | 9/47/4 | 39 |
+| 90200 | 24-18 | +6 | 8/50/2 | 37 |
+| 90300 | 32-26 | +6 | 8/50/2 | 44 |
+| 90400 | 38-30 | +8 | 12/44/4 | 46 |
+| 90500 | 34-20 | +14 | 15/43/2 | 42 |
+| 90600 | 30-18 | +12 | 15/41/4 | 41 |
+
+Média do bloco: +6,3. Houve uma fase fraca em 89500–89700 (+1 a +2) e depois uma recuperação: as 3 últimas deram média +11,3, com 15 vitórias na 90500 e na 90600. Os chutes ficam em ~40 por avaliação. Os gols sofridos passaram de 30 só de forma isolada (31 na 89500, 30 na 90400), sem sequência. A posse caiu para ~25% (era ~29%). Média geral da v24: +7,0 em 44 avaliações. Sem nova melhor (segue 33-17 da 78300); container sem erro.
