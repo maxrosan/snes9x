@@ -1830,3 +1830,22 @@ Média do bloco: +6,3. Houve uma fase fraca em 89500–89700 (+1 a +2) e depois 
 | 91800 | 27-17 | +10 | 12/46/2 | 42 |
 
 Média do bloco: **+11,5**, o maior de todo o projeto (o melhor bloco anterior era +9,6 na v21). Todas as 12 avaliações deram pelo menos +7. A posse voltou para 31–36%, e os chutes ficam entre 40 e 52. Três avaliações (90800, 91100, 91200) **empataram o saldo recorde de +16**, mas não viraram "nova melhor" porque o desempate é gols feitos (28/26/30 contra 33 da 78300). Por isso guardei uma cópia extra da rede atual: `rede_v24_91900.pt`. Média geral da v24: +8,0 em 56 avaliações. Container sem erro.
+### v24 — avaliações 91900–93100 (seg 14/12, 7h57) — NOVA MELHOR 32-15
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 91900 | 30-19 | +11 | 11/47/2 | 47 |
+| **92000** | **32-15** | **+17** | **17/43/0** | 46 |
+| 92100 | 33-27 | +6 | 9/46/5 | 47 |
+| 92200 | 37-27 | +10 | 11/48/1 | 44 |
+| 92300 | 22-16 | +6 | 9/48/3 | 31 |
+| 92400 | 32-20 | +12 | 14/44/2 | 40 |
+| 92500 | 32-17 | +15 | 12/46/2 | 43 |
+| 92600 | 32-17 | +15 | 13/45/2 | 47 |
+| 92700 | 25-15 | +10 | 13/44/3 | 34 |
+| 92800 | 36-25 | +11 | 13/45/2 | 57 |
+| 92900 | 27-22 | +5 | 10/45/5 | 40 |
+| 93000 | 28-18 | +10 | 11/45/4 | 39 |
+| 93100 | 24-14 | +10 | 14/43/3 | 53 |
+
+**Nova melhor na partida 92000: 32-15 (+17), com 17 vitórias, 43 empates e 0 derrotas.** É o primeiro recorde desde a 78300 (33-17, +16). Cópias: `rede_v24_92000.pt` e `rede_melhor_v24.pt`. Média do bloco: +10,6, todas as avaliações em +5 ou mais. Média geral da v24: +8,5 em 69 avaliações. Container sem erro.
