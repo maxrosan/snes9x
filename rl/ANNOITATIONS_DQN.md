@@ -1732,3 +1732,28 @@ Média geral de 15 avaliações: +5,3 (v22: +7,4 em 12). Janela do critério (84
 **Procedimento:** backups `run_dqn_v23.py.bak` e `envs/iss_env_v23.py.bak`; rede salva como `rede_v23_final.pt` (partida 86201) e `rede_melhor_v23.pt`. No teste, a config carregou loss_out=1.0 e 2 partidas aleatórias rodaram sem erro. O treino continua da rede atual a partir da partida 86201. MD5 run_dqn.py 9c3f5e54….
 
 **Critério:** nas avaliações de 86500 a 86700, média de 3 ≥ +5 e gols sofridos não maiores que na v23 (~30). Se os gols sofridos subirem, passar para `loss_out_attack_only=True`. Se a média de 3 ficar abaixo de +2 por mais de 3 avaliações, sugerir voltar à v23.
+### v23 — últimas avaliações (85800–86200)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 85800 | 17-12 | +5 | 9/47/4 | 23 |
+| 85900 | 33-30 | +3 | 8/47/5 | 35 |
+| 86000 | 25-15 | +10 | 11/48/1 | 25 |
+| 86100 | 29-22 | +7 | 10/47/3 | 30 |
+| 86200 | 25-16 | +9 | 11/47/2 | 32 |
+
+Média das 20 avaliações da v23: +5,9.
+
+### v24 — avaliações até a partida 86900 (dom 13/12, 21h47)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 86300 | 35-35 | 0 | 8/44/8 | 38 |
+| 86400 | 30-26 | +4 | 8/47/5 | 37 |
+| 86500 | 31-25 | +6 | 9/48/3 | 39 |
+| 86600 | 21-11 | +10 | 12/45/3 | 25 |
+| 86700 | 18-20 | -2 | 6/46/8 | 26 |
+| 86800 | 25-19 | +6 | 7/50/3 | 34 |
+| 86900 | 29-15 | +14 | 15/44/1 | 31 |
+
+Na janela do critério (86500–86700), a média ficou em +4,7, perto de +5, com gols sofridos de 11 a 25, abaixo de 30. As 3 últimas tiveram média +6. A 86900 (+14, 15 vitórias e 1 derrota) é a segunda melhor avaliação já registrada, mas não passou a 33-17. Média geral da v24 até aqui: +5,4. Sem nova melhor; container sem erro.
