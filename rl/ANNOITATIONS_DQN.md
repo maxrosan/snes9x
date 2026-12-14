@@ -1757,3 +1757,21 @@ Média das 20 avaliações da v23: +5,9.
 | 86900 | 29-15 | +14 | 15/44/1 | 31 |
 
 Na janela do critério (86500–86700), a média ficou em +4,7, perto de +5, com gols sofridos de 11 a 25, abaixo de 30. As 3 últimas tiveram média +6. A 86900 (+14, 15 vitórias e 1 derrota) é a segunda melhor avaliação já registrada, mas não passou a 33-17. Média geral da v24 até aqui: +5,4. Sem nova melhor; container sem erro.
+### v24 — avaliações 87000–88100 (seg 14/12, 23h49 de dom 13/12)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 87000 | 25-12 | +13 | 14/44/2 | 29 |
+| 87100 | 21-13 | +8 | 9/50/1 | 26 |
+| 87200 | 26-21 | +5 | 7/50/3 | 27 |
+| 87300 | 29-16 | +13 | 15/43/2 | 34 |
+| 87400 | 31-20 | +11 | 11/49/0 | 41 |
+| 87500 | 25-19 | +6 | 10/46/4 | 38 |
+| 87600 | 29-20 | +9 | 9/48/3 | 32 |
+| 87700 | 25-17 | +8 | 10/48/2 | 34 |
+| 87800 | 30-20 | +10 | 10/46/4 | 38 |
+| 87900 | 24-17 | +7 | 10/47/3 | 28 |
+| 88000 | 24-18 | +6 | 7/52/1 | 28 |
+| 88100 | 34-27 | +7 | 9/49/2 | 40 |
+
+A v24 tem média de +7,4 nas 19 avaliações (v23: +5,9; v22: +7,4; v21: melhores blocos +9,6). Nas últimas 12, a média é +8,6, todas positivas (+5 a +13). Os gols sofridos ficam entre 12 e 27, abaixo da v23. Nas 5 partidas gravadas na 86981 não teve gol contra. Sem nova melhor (segue 33-17 da 78300); container sem erro.
