@@ -1775,3 +1775,22 @@ Na janela do critério (86500–86700), a média ficou em +4,7, perto de +5, com
 | 88100 | 34-27 | +7 | 9/49/2 | 40 |
 
 A v24 tem média de +7,4 nas 19 avaliações (v23: +5,9; v22: +7,4; v21: melhores blocos +9,6). Nas últimas 12, a média é +8,6, todas positivas (+5 a +13). Os gols sofridos ficam entre 12 e 27, abaixo da v23. Nas 5 partidas gravadas na 86981 não teve gol contra. Sem nova melhor (segue 33-17 da 78300); container sem erro.
+### v24 — avaliações 88200–89400 (seg 14/12, 1h51)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 88200 | 27-17 | +10 | 12/46/2 | 35 |
+| 88300 | 28-18 | +10 | 10/47/3 | 35 |
+| 88400 | 28-17 | +11 | 12/46/2 | 34 |
+| 88500 | 24-14 | +10 | 11/48/1 | 24 |
+| 88600 | 20-24 | -4 | 6/44/10 | 22 |
+| 88700 | 27-25 | +2 | 8/46/6 | 30 |
+| 88800 | 31-21 | +10 | 12/46/2 | 34 |
+| 88900 | 38-30 | +8 | 10/46/4 | 44 |
+| 89000 | 34-27 | +7 | 11/44/5 | 40 |
+| 89100 | 29-24 | +5 | 7/50/3 | 34 |
+| 89200 | 25-20 | +5 | 10/45/5 | 33 |
+| 89300 | 30-23 | +7 | 9/49/2 | 35 |
+| 89400 | 40-28 | +12 | 15/42/3 | 40 |
+
+Média do bloco: +7,2, com uma queda isolada na 88600 (-4, 10 derrotas) que voltou logo. Os gols feitos e os chutes subiram (até 40 gols e 44 chutes), mas os gols sofridos também (20–30, antes 12–27). Média geral da v24: +7,3 em 32 avaliações. Sem nova melhor (segue 33-17 da 78300); container sem erro.
