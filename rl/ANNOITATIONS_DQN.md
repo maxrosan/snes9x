@@ -1921,3 +1921,42 @@ Média do bloco: +8,3. Nas 3 últimas, os gols sofridos subiram (32, 28, 27). S�
 | 97900 | 38-32 | +6 | 12/42/6 | 46 |
 
 Média do bloco: +8,8. Gols sofridos entre 11 e 32; só a 97900 passou de 30, sem sequência. Sem nova melhor (segue 36-19 da 93800). Média geral da v24: +8,5 em 117 avaliações. O Lenovo seguia fora às 16h04, então o commit continua pendente.
+### v24 — avaliações 98000–99200 (seg 14/12, 18h05)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 98000 | 30-25 | +5 | 10/45/5 | 38 |
+| 98100 | 28-19 | +9 | 14/41/5 | 34 |
+| 98200 | 40-28 | +12 | 14/44/2 | 47 |
+| 98300 | 30-19 | +11 | 12/47/1 | 42 |
+| 98400 | 39-28 | +11 | 14/43/3 | 52 |
+| 98500 | 45-34 | +11 | 12/46/2 | 59 |
+| 98600 | 37-29 | +8 | 13/42/5 | 46 |
+| 98700 | 24-12 | +12 | 14/44/2 | 31 |
+| 98800 | 37-25 | +12 | 14/44/2 | 45 |
+| 98900 | 44-34 | +10 | 14/42/4 | 56 |
+| 99000 | 36-28 | +8 | 12/44/4 | 48 |
+| 99100 | 37-22 | +15 | 17/41/2 | 47 |
+| 99200 | 37-22 | +15 | 19/37/4 | 45 |
+
+Média do bloco: **+10,7**. Os jogos ficaram mais abertos: 37–45 gols feitos e 45–59 chutes por avaliação. Os gols sofridos passaram de 30 na 98500 e na 98900, mas não em sequência. A 99200 teve 19 vitórias em 60 partidas, recorde de vitórias numa avaliação, mas pelo saldo (+15) não foi nova melhor (segue 36-19 da 93800). A posse caiu para 22–26%. Média geral da v24: +8,7 em 130 avaliações.
+
+Vídeos da rede 99119 (gravados no Pichau, container separado --cpus 1, porque o Lenovo estava fora): 1-1, 1-1, 1-0, 0-0, 0-0; uma saída com a bola pela lateral (partida 3); nenhum chute nas 2 partidas com saída da Argentina. Max perguntou sobre dar à rede 10 s de memória. Análise: não vale retreinar agora; se for testar, a opção barata é um histórico curto da RAM (1/2/4/8 s) com warm-start. Sugeri medir antes de onde saem os gols sofridos e o que ele faz na saída da Argentina, e gravar demos novas do Max saindo da saída da Argentina. Aguardando a decisão do Max. O commit segue pendente (o Lenovo estava fora às 18h05).
+### v24 — avaliações 99300–100400 (seg 14/12, 20h06) — NOVA MELHOR 45-24
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 99300 | 42-26 | +16 | 13/45/2 | 59 |
+| 99400 | 40-29 | +11 | 13/45/2 | 50 |
+| 99500 | 35-22 | +13 | 14/45/1 | 40 |
+| 99600 | 30-21 | +9 | 13/43/4 | 38 |
+| 99700 | 35-23 | +12 | 14/43/3 | 45 |
+| 99800 | 21-13 | +8 | 11/44/5 | 37 |
+| 99900 | 32-23 | +9 | 13/43/4 | 48 |
+| **100000** | **45-24** | **+21** | **23/33/4** | 64 |
+| 100100 | 28-16 | +12 | 16/40/4 | 50 |
+| 100200 | 35-20 | +15 | 19/37/4 | 46 |
+| 100300 | 30-18 | +12 | 15/42/3 | 38 |
+| 100400 | 36-25 | +11 | 16/39/5 | 51 |
+
+**Nova melhor na partida 100000: 45-24 (+21)**, com 23 vitórias, 33 empates e 4 derrotas. Supera com folga o recorde anterior (36-19, +17). Cópias: `rede_v24_100000.pt`, e `rede_melhor_v24.pt` foi atualizada (a da 93800 continua em `rede_v24_93800.pt`). Média do bloco: **+12,4**, o melhor bloco do projeto. As vitórias por avaliação subiram para 15–23 e a posse ficou em 21–29%. Média geral da v24: +9,0 em 142 avaliações. Container sem erro.
