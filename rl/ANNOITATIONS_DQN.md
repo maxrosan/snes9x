@@ -1849,3 +1849,39 @@ Média do bloco: **+11,5**, o maior de todo o projeto (o melhor bloco anterior e
 | 93100 | 24-14 | +10 | 14/43/3 | 53 |
 
 **Nova melhor na partida 92000: 32-15 (+17), com 17 vitórias, 43 empates e 0 derrotas.** É o primeiro recorde desde a 78300 (33-17, +16). Cópias: `rede_v24_92000.pt` e `rede_melhor_v24.pt`. Média do bloco: +10,6, todas as avaliações em +5 ou mais. Média geral da v24: +8,5 em 69 avaliações. Container sem erro.
+### v24 — avaliações 93200–94300 (seg 14/12, 9h59) — NOVA MELHOR 36-19
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 93200 | 35-20 | +15 | 14/45/1 | 57 |
+| 93300 | 29-25 | +4 | 10/44/6 | 51 |
+| 93400 | 24-23 | +1 | 8/45/7 | 35 |
+| 93500 | 29-17 | +12 | 13/44/3 | 43 |
+| 93600 | 36-22 | +14 | 16/42/2 | 44 |
+| 93700 | 37-27 | +10 | 14/41/5 | 56 |
+| **93800** | **36-19** | **+17** | **16/42/2** | 50 |
+| 93900 | 26-14 | +12 | 13/45/2 | 40 |
+| 94000 | 32-28 | +4 | 6/52/2 | 54 |
+| 94100 | 30-25 | +5 | 8/49/3 | 38 |
+| 94200 | 25-19 | +6 | 9/48/3 | 34 |
+| 94300 | 27-23 | +4 | 9/46/5 | 36 |
+
+**Nova melhor na partida 93800: 36-19 (+17).** Empata o saldo da 92000 e ganha no desempate por gols feitos (36 contra 32). Cópias: `rede_v24_93800.pt`, e `rede_melhor_v24.pt` foi atualizada (a da 92000 continua em `rede_v24_92000.pt`). Média do bloco: +8,7. As 4 últimas caíram para +4 a +6, com gols sofridos de 19 a 28. Média geral da v24: +8,5 em 81 avaliações. Container sem erro.
+### v24 — avaliações 94400–95500 (seg 14/12, 12h01)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 94400 | 31-22 | +9 | 10/49/1 | 36 |
+| 94500 | 21-15 | +6 | 10/46/4 | 28 |
+| 94600 | 34-28 | +6 | 10/46/4 | 43 |
+| 94700 | 18-14 | +4 | 6/52/2 | 35 |
+| 94800 | 22-13 | +9 | 12/45/3 | 33 |
+| 94900 | 29-17 | +12 | 14/44/2 | 44 |
+| 95000 | 32-21 | +11 | 13/45/2 | 47 |
+| 95100 | 30-21 | +9 | 12/44/4 | 44 |
+| 95200 | 39-25 | +14 | 15/43/2 | 44 |
+| 95300 | 27-18 | +9 | 10/49/1 | 35 |
+| 95400 | 30-26 | +4 | 8/46/6 | 43 |
+| 95500 | 32-23 | +9 | 10/49/1 | 39 |
+
+Média do bloco: +8,5. Depois da queda da 94000–94300, voltou ao patamar de +8 a +9. A posse estabilizou em ~25–27%, e os gols sofridos ficaram entre 13 e 28. Sem nova melhor (segue 36-19 da 93800). Média geral da v24: +8,5 em 93 avaliações. Container sem erro.
