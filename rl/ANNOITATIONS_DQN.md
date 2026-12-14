@@ -1885,3 +1885,39 @@ Média do bloco: **+11,5**, o maior de todo o projeto (o melhor bloco anterior e
 | 95500 | 32-23 | +9 | 10/49/1 | 39 |
 
 Média do bloco: +8,5. Depois da queda da 94000–94300, voltou ao patamar de +8 a +9. A posse estabilizou em ~25–27%, e os gols sofridos ficaram entre 13 e 28. Sem nova melhor (segue 36-19 da 93800). Média geral da v24: +8,5 em 93 avaliações. Container sem erro.
+### v24 — avaliações 95600–96700 (seg 14/12, 14h03)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 95600 | 28-14 | +14 | 9/50/1 | 37 |
+| 95700 | 27-20 | +7 | 10/47/3 | 39 |
+| 95800 | 26-20 | +6 | 14/38/8 | 37 |
+| 95900 | 28-18 | +10 | 11/48/1 | 37 |
+| 96000 | 27-19 | +8 | 10/48/2 | 29 |
+| 96100 | 28-20 | +8 | 10/48/2 | 46 |
+| 96200 | 22-10 | +12 | 12/47/1 | 31 |
+| 96300 | 30-17 | +13 | 12/47/1 | 37 |
+| 96400 | 26-19 | +7 | 10/47/3 | 33 |
+| 96500 | 35-32 | +3 | 8/47/5 | 39 |
+| 96600 | 32-28 | +4 | 9/46/5 | 41 |
+| 96700 | 35-27 | +8 | 11/46/3 | 40 |
+
+Média do bloco: +8,3. Nas 3 últimas, os gols sofridos subiram (32, 28, 27). Só a 96500 passou de 30, então ainda não há sequência acima de 30. Sem nova melhor (segue 36-19 da 93800). Média geral da v24: +8,5 em 105 avaliações. Vídeos da melhor rede (93800) gravados no Pichau num container separado (--cpus 1), porque o Lenovo estava fora: 1-0 e quatro 0-0, sem gol contra. Commit pendente: o Lenovo estava inacessível às 14h03.
+### v24 — avaliações 96800–97900 (seg 14/12, 16h04)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 96800 | 37-27 | +10 | 12/46/2 | 45 |
+| 96900 | 28-16 | +12 | 13/45/2 | 37 |
+| 97000 | 26-11 | +15 | 12/44/4 | 31 |
+| 97100 | 27-21 | +6 | 6/54/0 | 38 |
+| 97200 | 31-23 | +8 | 9/50/1 | 36 |
+| 97300 | 37-26 | +11 | 11/47/2 | 48 |
+| 97400 | 31-23 | +8 | 10/46/4 | 39 |
+| 97500 | 31-26 | +5 | 7/51/2 | 39 |
+| 97600 | 27-20 | +7 | 9/49/2 | 36 |
+| 97700 | 32-26 | +6 | 11/44/5 | 40 |
+| 97800 | 30-19 | +11 | 15/40/5 | 37 |
+| 97900 | 38-32 | +6 | 12/42/6 | 46 |
+
+Média do bloco: +8,8. Gols sofridos entre 11 e 32; só a 97900 passou de 30, sem sequência. Sem nova melhor (segue 36-19 da 93800). Média geral da v24: +8,5 em 117 avaliações. O Lenovo seguia fora às 16h04, então o commit continua pendente.
