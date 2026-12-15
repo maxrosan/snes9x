@@ -2131,3 +2131,26 @@ Média: +13,1. Resumo da v24 (partidas 86201–111169): 249 avaliações, média
 **Procedimento:** backup `run_dqn_v24.py.bak`; rede atual salva como `rede_v24_final.pt` (partida 111169, md5 8c458172…). Conferido que os pesos de `rede.pt` são idênticos aos da 104500. O treino recomeçou na partida 111169, com "checkpoint carregado" e sem erro. MD5 run_dqn.py 6dea3ad8….
 
 **Critério:** as avaliações logo depois da troca devem ficar perto do nível da 104500 (blocos de +23 a +28). Se em ~2000 partidas a média ficar abaixo de +15, a taxa menor não segurou; avaliar com o Max. A memória de replay recomeça vazia, então as primeiras avaliações podem oscilar.
+### v25 — primeiras avaliações (111200–112800, ter 15/12, 16h31)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 111200 | 44-13 | +31 | 28/31/1 | 61 |
+| 111300 | 52-18 | +34 | 21/37/2 | 63 |
+| 111400 | 33-13 | +20 | 20/40/0 | 48 |
+| 111500 | 52-28 | +24 | 24/34/2 | 62 |
+| 111600 | 38-16 | +22 | 24/32/4 | 58 |
+| 111700 | 43-14 | +29 | 32/24/4 | 62 |
+| 111800 | 37-12 | +25 | 26/33/1 | 56 |
+| 111900 | 43-22 | +21 | 20/39/1 | 62 |
+| 112000 | 45-13 | +32 | 21/39/0 | 61 |
+| 112100 | 38-6 | +32 | 25/35/0 | 61 |
+| 112200 | 42-17 | +25 | 24/32/4 | 65 |
+| 112300 | 44-21 | +23 | 23/37/0 | 69 |
+| 112400 | 37-16 | +21 | 23/34/3 | 64 |
+| 112500 | 38-12 | +26 | 24/33/3 | 54 |
+| 112600 | 63-24 | +39 | 32/27/1 | 84 |
+| 112700 | 52-28 | +24 | 25/32/3 | 75 |
+| 112800 | 47-23 | +24 | 23/32/2 | 67 |
+
+Média das 17 avaliações: **+26,6**, todas em +20 ou mais. A v25 voltou ao nível do pico da v24 (+23 a +28) e passou bem do critério (+15). A defesa melhorou: gols sofridos de 6 a 28, média ~17, contra ~23 no fim da v24. A posse ficou em 29–40%. Sem nova melhor (74-22 segue; a 112600 com +39 foi a mais perto). Container sem erro. A linha de código da v25 segue sem commit (o run_dqn.py do Lenovo tem edições de outra pessoa; aguardando o Max).
