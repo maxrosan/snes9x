@@ -2070,3 +2070,21 @@ Média do bloco: +24,0, um pouco abaixo do bloco anterior (+28,3) mas ainda muit
 | 107800 | 48-22 | +26 | 22/37/1 | 83 |
 
 Média do bloco: +23,1, estável no patamar de +23 a +28 das últimas ~8 horas. Sem nova melhor (segue 74-22 da 104500, há ~3300 partidas). Os gols sofridos ficaram entre 14 e 26, e os chutes entre 48 e 83. Média geral da v24: +13,6 em 216 avaliações. Vídeos da rede 106636 (Pichau, 1 CPU): 0-0, 0-0, 1-1, 1-1, 0-0; pela primeira vez houve chute e gol numa partida com saída da Argentina (a partida 4). Container sem erro. O Lenovo voltou às 8h16.
+### v24 — avaliações 107900–109000 (ter 15/12, 10h18) — queda de patamar
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 107900 | 35-19 | +16 | 18/40/2 | 70 |
+| 108000 | 29-18 | +11 | 13/45/2 | 54 |
+| 108100 | 35-14 | +21 | 14/43/3 | 57 |
+| 108200 | 26-14 | +12 | 11/45/4 | 48 |
+| 108300 | 23-15 | +8 | 11/46/3 | 48 |
+| 108400 | 28-23 | +5 | 12/41/7 | 63 |
+| 108500 | 31-12 | +19 | 19/37/4 | 59 |
+| 108600 | 31-23 | +8 | 11/46/3 | 66 |
+| 108700 | 29-29 | 0 | 12/37/11 | 66 |
+| 108800 | 33-21 | +12 | 14/43/3 | 52 |
+| 108900 | 32-17 | +15 | 15/44/1 | 63 |
+| 109000 | 39-29 | +10 | 12/44/4 | 70 |
+
+Média do bloco: **+11,4**, contra +23 a +28 nas ~10 horas anteriores. Os gols feitos caíram de ~45 para ~31 por avaliação, os sofridos ficaram parecidos (12–29) e a posse caiu para 22–27%. A 108700 (29-29, 11 derrotas) foi a pior da fase. Não acionou nenhum critério (a média de 3 segue bem acima de +2; gols sofridos sem sequência acima de 30). Pode ser oscilação comum do treino (esquecimento parcial). Sem nova melhor (segue 74-22 da 104500, há ~4500 partidas). Média geral da v24: +13,4 em 228 avaliações. Container sem erro.
