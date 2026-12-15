@@ -2088,3 +2088,21 @@ Média do bloco: +23,1, estável no patamar de +23 a +28 das últimas ~8 horas. 
 | 109000 | 39-29 | +10 | 12/44/4 | 70 |
 
 Média do bloco: **+11,4**, contra +23 a +28 nas ~10 horas anteriores. Os gols feitos caíram de ~45 para ~31 por avaliação, os sofridos ficaram parecidos (12–29) e a posse caiu para 22–27%. A 108700 (29-29, 11 derrotas) foi a pior da fase. Não acionou nenhum critério (a média de 3 segue bem acima de +2; gols sofridos sem sequência acima de 30). Pode ser oscilação comum do treino (esquecimento parcial). Sem nova melhor (segue 74-22 da 104500, há ~4500 partidas). Média geral da v24: +13,4 em 228 avaliações. Container sem erro.
+### v24 — avaliações 109100–110200 (ter 15/12, 12h20)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 109100 | 36-22 | +14 | 16/42/2 | 57 |
+| 109200 | 37-15 | +22 | 21/36/3 | 51 |
+| 109300 | 45-29 | +16 | 16/42/2 | 67 |
+| 109400 | 35-22 | +13 | 15/43/2 | 61 |
+| 109500 | 32-18 | +14 | 18/38/4 | 63 |
+| 109600 | 48-25 | +23 | 18/39/3 | 77 |
+| 109700 | 46-33 | +13 | 15/43/2 | 62 |
+| 109800 | 40-25 | +15 | 17/40/3 | 73 |
+| 109900 | 32-24 | +8 | 13/42/5 | 57 |
+| 110000 | 39-25 | +14 | 17/39/4 | 52 |
+| 110100 | 41-22 | +19 | 17/39/4 | 73 |
+| 110200 | 41-27 | +14 | 16/42/2 | 71 |
+
+Média do bloco: +15,4, uma recuperação parcial depois dos +11,4 do bloco anterior, mas ainda abaixo do pico de +23 a +28. Os gols sofridos ficaram entre 15 e 33 (só a 109700 passou de 30). Sem nova melhor desde a 104500 (~5700 partidas). Média geral da v24: +13,5 em 240 avaliações. Chegou à partida 110000, ponto combinado para avaliar o próximo passo; opções levadas ao Max. Container sem erro.
