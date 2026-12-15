@@ -1960,3 +1960,113 @@ Vídeos da rede 99119 (gravados no Pichau, container separado --cpus 1, porque o
 | 100400 | 36-25 | +11 | 16/39/5 | 51 |
 
 **Nova melhor na partida 100000: 45-24 (+21)**, com 23 vitórias, 33 empates e 4 derrotas. Supera com folga o recorde anterior (36-19, +17). Cópias: `rede_v24_100000.pt`, e `rede_melhor_v24.pt` foi atualizada (a da 93800 continua em `rede_v24_93800.pt`). Média do bloco: **+12,4**, o melhor bloco do projeto. As vitórias por avaliação subiram para 15–23 e a posse ficou em 21–29%. Média geral da v24: +9,0 em 142 avaliações. Container sem erro.
+### v24 — avaliações 100500–101600 (seg 14/12, 22h08)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 100500 | 27-17 | +10 | 13/44/3 | 35 |
+| 100600 | 40-25 | +15 | 15/45/0 | 54 |
+| 100700 | 32-20 | +12 | 17/38/5 | 45 |
+| 100800 | 36-21 | +15 | 14/44/2 | 56 |
+| 100900 | 41-28 | +13 | 17/39/4 | 45 |
+| 101000 | 27-18 | +9 | 10/49/1 | 35 |
+| 101100 | 36-18 | +18 | 21/36/3 | 62 |
+| 101200 | 47-37 | +10 | 14/42/4 | 55 |
+| 101300 | 44-27 | +17 | 20/37/3 | 56 |
+| 101400 | 36-17 | +19 | 22/35/3 | 49 |
+| 101500 | 26-16 | +10 | 11/48/1 | 40 |
+| 101600 | 36-19 | +17 | 20/37/3 | 43 |
+
+Média do bloco: **+13,8**, novo melhor bloco do projeto, com todas as avaliações em +9 ou mais. Quatro avaliações deram de +17 a +19, mas nenhuma passou o recorde (45-24, +21 da 100000). As vitórias ficaram entre 10 e 22 por avaliação. Gols sofridos entre 16 e 37; só a 101200 (37) passou de 30. Média geral da v24: +9,4 em 154 avaliações. Container sem erro. Às 22h08 o Pichau e o Lenovo ficaram fora por ~1 min; o Pichau voltou em seguida.
+### v24 — avaliações 101700–102900 (ter 15/12, 0h11) — DUAS NOVAS MELHORES; recorde 45-17 (+28)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 101700 | 41-20 | +21 | 22/37/1 | 52 |
+| 101800 | 44-26 | +18 | 22/34/4 | 50 |
+| 101900 | 40-20 | +20 | 21/37/2 | 45 |
+| 102000 | 48-34 | +14 | 17/41/2 | 57 |
+| 102100 | 38-25 | +13 | 18/37/5 | 49 |
+| 102200 | 42-22 | +20 | 25/30/5 | 53 |
+| 102300 | 47-45 | +2 | 9/44/7 | 68 |
+| 102400 | 46-29 | +17 | 19/38/3 | 50 |
+| **102500** | **48-27** | **+21** | 23/35/2 | 61 |
+| 102600 | 36-23 | +13 | 15/43/2 | 51 |
+| **102700** | **45-17** | **+28** | **25/33/2** | 56 |
+| 102800 | 42-14 | +28 | 23/36/1 | 57 |
+| 102900 | 51-31 | +20 | 21/38/1 | 63 |
+
+**Nova melhor na partida 102700: 45-17 (+28)**, com 25 vitórias, 33 empates e 2 derrotas. Copiada como `rede_v24_102700.pt`, e `rede_melhor_v24.pt` foi atualizada (a 100000 continua em `rede_v24_100000.pt`). A 102500 (48-27, +21) também foi nova melhor, mas o `rede_melhor.pt` dela foi sobrescrito pela 102700 antes da checagem, então não ficou cópia separada. A 102800 empatou o saldo +28 (42-14), mas perdeu no desempate por gols feitos. Média do bloco: **+18,1**, de longe o melhor do projeto. Houve uma queda isolada na 102300 (47-45, +2), que voltou logo. Os gols feitos subiram para 40–51 por avaliação e os chutes para 45–68. Média geral da v24: +10,1 em 167 avaliações. Container sem erro. O Lenovo estava fora (commit pendente).
+### v24 — avaliações 103000–104100 (ter 15/12, 2h12) — recorde 70-21 (+49)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 103000 | 40-18 | +22 | 25/32/3 | 69 |
+| 103100 | 44-23 | +21 | 23/35/2 | 66 |
+| 103200 | 49-21 | +28 | 24/32/4 | 65 |
+| 103300 | 50-22 | +28 | 19/40/1 | 67 |
+| 103400 | 24-6 | +18 | 19/40/1 | 56 |
+| 103500 | 48-21 | +27 | 26/34/0 | 76 |
+| 103600 | 46-15 | +31 | 26/32/2 | 69 |
+| 103700 | 50-26 | +24 | 19/40/1 | 74 |
+| 103800 | 41-17 | +24 | 23/35/2 | 59 |
+| 103900 | 39-14 | +25 | 23/34/3 | 50 |
+| 104000 | 41-22 | +19 | 18/41/1 | 63 |
+| **104100** | **70-21** | **+49** | **21/39/0** | 89 |
+
+Novas melhores neste bloco: 103200 (49-21), 103300 (50-22), 103600 (46-15, +31) e **104100 (70-21, +49)**. Só a última ficou guardada (`rede_v24_104100.pt` e `rede_melhor_v24.pt`); as intermediárias foram sobrescritas no `rede_melhor.pt` entre checagens. Média do bloco: **+26,3** (o anterior foi +18,1). A 104100 é atípica: 70 gols em só 21 vitórias e 39 empates, ou seja, poucas partidas concentraram muitos gols. Pode ser uma jogada repetida que o goleiro da CPU não defende (um "atalho" do jogo); vale gravar vídeos para ver. A posse subiu para 30–38% e os chutes para 50–89. Média geral da v24: +11,2 em 179 avaliações. Container sem erro; o Lenovo estava fora (commit pendente).
+### v24 — avaliações 104200–105300 (ter 15/12, 4h14) — NOVA MELHOR 74-22 (+52)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 104200 | 45-29 | +16 | 22/32/6 | 63 |
+| 104300 | 45-19 | +26 | 25/33/2 | 69 |
+| 104400 | 51-21 | +30 | 23/35/2 | 72 |
+| **104500** | **74-22** | **+52** | **36/23/1** | 86 |
+| 104600 | 60-24 | +36 | 24/35/1 | 81 |
+| 104700 | 52-26 | +26 | 25/33/2 | 70 |
+| 104800 | 43-19 | +24 | 23/33/4 | 56 |
+| 104900 | 47-30 | +17 | 17/38/5 | 69 |
+| 105000 | 48-15 | +33 | 24/32/4 | 68 |
+| 105100 | 42-19 | +23 | 26/30/4 | 61 |
+| 105200 | 47-16 | +31 | 22/37/1 | 66 |
+| 105300 | 47-22 | +25 | 22/34/4 | 86 |
+
+**Nova melhor na partida 104500: 74-22 (+52)**, com 36 vitórias, 23 empates e 1 derrota. Copiada como `rede_v24_104500.pt`, e `rede_melhor_v24.pt` foi atualizada (a 104100 continua em `rede_v24_104100.pt`). Aqui os gols estão bem distribuídos (36 vitórias), o que reduz a suspeita de "atalho" levantada na 104100. Média do bloco: **+28,3**. Os gols sofridos ficaram entre 15 e 30, e a posse em 29–38%. Média geral da v24: +12,3 em 191 avaliações. Container sem erro; o Lenovo segue fora (commit pendente).
+### v24 — avaliações 105400–106500 (ter 15/12, 6h15)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 105400 | 44-15 | +29 | 26/31/3 | 54 |
+| 105500 | 47-28 | +19 | 22/33/5 | 68 |
+| 105600 | 55-24 | +31 | 20/40/0 | 74 |
+| 105700 | 33-20 | +13 | 16/41/3 | 57 |
+| 105800 | 49-20 | +29 | 16/39/5 | 71 |
+| 105900 | 31-19 | +12 | 16/40/4 | 50 |
+| 106000 | 45-23 | +22 | 19/38/3 | 70 |
+| 106100 | 40-19 | +21 | 19/38/3 | 60 |
+| 106200 | 44-17 | +27 | 22/38/0 | 70 |
+| 106300 | 53-18 | +35 | 31/27/2 | 70 |
+| 106400 | 31-12 | +19 | 21/35/4 | 62 |
+| 106500 | 46-15 | +31 | 19/41/0 | 64 |
+
+Média do bloco: +24,0, um pouco abaixo do bloco anterior (+28,3) mas ainda muito alto. Sem nova melhor (segue 74-22 da 104500). Os gols sofridos ficaram entre 12 e 28. Média geral da v24: +12,9 em 203 avaliações. Vídeos da 104500 (gravados no Pichau, 1 CPU): 1-0, 1-0, 1-0, 0-0, 0-0; nas 2 partidas com saída da Argentina nenhum chute, o mesmo ponto fraco de todas as gravações. Container sem erro; o Lenovo segue fora (commit pendente).
+### v24 — avaliações 106600–107800 (ter 15/12, 8h16)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 106600 | 33-20 | +13 | 14/42/4 | 48 |
+| 106700 | 38-19 | +19 | 19/35/6 | 61 |
+| 106800 | 33-14 | +19 | 20/39/1 | 61 |
+| 106900 | 52-17 | +35 | 30/30/0 | 80 |
+| 107000 | 47-26 | +21 | 22/34/4 | 77 |
+| 107100 | 53-20 | +33 | 28/30/2 | 78 |
+| 107200 | 48-14 | +34 | 26/30/4 | 68 |
+| 107300 | 44-22 | +22 | 23/34/3 | 73 |
+| 107400 | 40-22 | +18 | 20/35/5 | 64 |
+| 107500 | 42-20 | +22 | 17/42/1 | 61 |
+| 107600 | 43-25 | +18 | 20/38/2 | 67 |
+| 107700 | 40-20 | +20 | 18/41/1 | 73 |
+| 107800 | 48-22 | +26 | 22/37/1 | 83 |
+
+Média do bloco: +23,1, estável no patamar de +23 a +28 das últimas ~8 horas. Sem nova melhor (segue 74-22 da 104500, há ~3300 partidas). Os gols sofridos ficaram entre 14 e 26, e os chutes entre 48 e 83. Média geral da v24: +13,6 em 216 avaliações. Vídeos da rede 106636 (Pichau, 1 CPU): 0-0, 0-0, 1-1, 1-1, 0-0; pela primeira vez houve chute e gol numa partida com saída da Argentina (a partida 4). Container sem erro. O Lenovo voltou às 8h16.
