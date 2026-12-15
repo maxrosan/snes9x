@@ -2154,3 +2154,21 @@ Média: +13,1. Resumo da v24 (partidas 86201–111169): 249 avaliações, média
 | 112800 | 47-23 | +24 | 23/32/2 | 67 |
 
 Média das 17 avaliações: **+26,6**, todas em +20 ou mais. A v25 voltou ao nível do pico da v24 (+23 a +28) e passou bem do critério (+15). A defesa melhorou: gols sofridos de 6 a 28, média ~17, contra ~23 no fim da v24. A posse ficou em 29–40%. Sem nova melhor (74-22 segue; a 112600 com +39 foi a mais perto). Container sem erro. A linha de código da v25 segue sem commit (o run_dqn.py do Lenovo tem edições de outra pessoa; aguardando o Max).
+### v25 — avaliações 112900–114000 (ter 15/12, 18h33)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 112900 | 63-23 | +40 | 32/24/4 | 81 |
+| 113000 | 45-18 | +27 | 28/31/1 | 63 |
+| 113100 | 46-17 | +29 | 29/29/2 | 65 |
+| 113200 | 49-8 | +41 | 29/30/1 | 76 |
+| 113300 | 48-18 | +30 | 24/33/3 | 69 |
+| 113400 | 55-24 | +31 | 29/27/4 | 79 |
+| 113500 | 53-18 | +35 | 34/24/2 | 83 |
+| 113600 | 57-19 | +38 | 27/31/2 | 82 |
+| 113700 | 69-22 | +47 | 26/32/2 | 87 |
+| 113800 | 59-24 | +35 | 23/35/2 | 77 |
+| 113900 | 61-16 | +45 | 26/33/1 | 85 |
+| 114000 | 48-21 | +27 | 26/33/1 | 69 |
+
+Média do bloco: **+35,4**, o maior de todo o projeto (a v24 chegou a +28,3). Todas as avaliações ficaram em +27 ou mais. Gols feitos de 45 a 69, sofridos de 8 a 24 (a 113200 sofreu só 8). Sem nova melhor: 74-22 (+52) segue; a 113700 (+47) e a 113900 (+45) chegaram perto. A v25 (taxa 5e-6) está subindo de forma estável, sem as quedas da v24. Média da v25: +30,3 em 29 avaliações. Container sem erro.
