@@ -2106,3 +2106,28 @@ Média do bloco: **+11,4**, contra +23 a +28 nas ~10 horas anteriores. Os gols f
 | 110200 | 41-27 | +14 | 16/42/2 | 71 |
 
 Média do bloco: +15,4, uma recuperação parcial depois dos +11,4 do bloco anterior, mas ainda abaixo do pico de +23 a +28. Os gols sofridos ficaram entre 15 e 33 (só a 109700 passou de 30). Sem nova melhor desde a 104500 (~5700 partidas). Média geral da v24: +13,5 em 240 avaliações. Chegou à partida 110000, ponto combinado para avaliar o próximo passo; opções levadas ao Max. Container sem erro.
+### v24 — últimas avaliações (110300–111100)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 110300 | 43-23 | +20 | 21/37/2 | 62 |
+| 110400 | 38-30 | +8 | 12/44/4 | 68 |
+| 110500 | 44-24 | +20 | 21/38/1 | 77 |
+| 110600 | 34-24 | +10 | 13/41/6 | 64 |
+| 110700 | 37-23 | +14 | 16/42/2 | 62 |
+| 110800 | 26-16 | +10 | 11/48/1 | 58 |
+| 110900 | 25-14 | +11 | 11/49/0 | 57 |
+| 111000 | 41-25 | +16 | 19/37/4 | 70 |
+| 111100 | 35-26 | +9 | 12/45/3 | 74 |
+
+Média: +13,1. Resumo da v24 (partidas 86201–111169): 249 avaliações, média +13,5. Melhor: 74-22 (+52, 104500). O pico dos blocos foi de +23 a +28 (102700–107800); depois caiu para +11 a +15 e ficou sem recorde por ~6700 partidas.
+
+## v25 — volta à rede 104500 e taxa de aprendizado pela metade (ter 15/12, ~13h50)
+
+**Motivo:** depois do pico (blocos de +23 a +28), a v24 caiu para +11 a +15 e passou ~6700 partidas sem recorde. Isso indica que a rede "esqueceu" parte do que sabia. Max escolheu voltar para a melhor rede (74-22) e diminuir o ritmo de aprendizado pela metade, para ela mudar menos de uma vez.
+
+**Mudança:** `run_dqn.py`: `TAXA_APRENDIZADO` 1e-5 → 5e-6 (o código força essa taxa ao carregar o checkpoint). As recompensas não mudaram (iguais às da v24). Pesos: o `rede.pt` foi remontado com os pesos da `rede_v24_104500.pt` em rede, alvo e EMA, e o otimizador do mesmo checkpoint. Contadores (partida 111169, decisão 25013025) e `melhor_aval` (74-22) mantidos, para o log seguir contínuo e a régua de "nova melhor" continuar 74-22.
+
+**Procedimento:** backup `run_dqn_v24.py.bak`; rede atual salva como `rede_v24_final.pt` (partida 111169, md5 8c458172…). Conferido que os pesos de `rede.pt` são idênticos aos da 104500. O treino recomeçou na partida 111169, com "checkpoint carregado" e sem erro. MD5 run_dqn.py 6dea3ad8….
+
+**Critério:** as avaliações logo depois da troca devem ficar perto do nível da 104500 (blocos de +23 a +28). Se em ~2000 partidas a média ficar abaixo de +15, a taxa menor não segurou; avaliar com o Max. A memória de replay recomeça vazia, então as primeiras avaliações podem oscilar.
