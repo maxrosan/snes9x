@@ -2319,3 +2319,21 @@ Média do bloco: +26,9, abaixo dos anteriores (+31 a +36). A partir da 122100 os
 | 123900 | 33-10 | +23 | 24/35/1 | 51 |
 
 Média do bloco: +23,8. É o terceiro bloco seguido em queda: +35,8, depois +26,9 e agora +23,8. A defesa voltou ao normal (10–26 sofridos, só a 123700 com 34), mas o ataque caiu (~44 gols por avaliação, contra 50–60 antes). A posse está em 23–28%. Sem nova melhor (103-11 segue, há ~8400 partidas). Média da v25: +34,7 em 128 avaliações. A queda se confirmou de forma lenta; recomendação ao Max: voltar à rede da 115500 mantendo a taxa 5e-6. Container sem erro.
+### v25 — avaliações 124000–125100 (qua 16/12, 12h50)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 124000 | 57-27 | +30 | 27/32/1 | 86 |
+| 124100 | 47-25 | +22 | 23/36/1 | 55 |
+| 124200 | 51-28 | +23 | 25/33/2 | 63 |
+| 124300 | 47-21 | +26 | 20/40/0 | 74 |
+| 124400 | 36-13 | +23 | 24/34/2 | 58 |
+| 124500 | 32-19 | +13 | 15/43/2 | 49 |
+| 124600 | 39-14 | +25 | 27/30/3 | 52 |
+| 124700 | 32-15 | +17 | 20/36/4 | 54 |
+| 124800 | 40-22 | +18 | 21/36/3 | 62 |
+| 124900 | 48-34 | +14 | 17/40/3 | 62 |
+| 125000 | 51-19 | +32 | 25/35/0 | 82 |
+| 125100 | 44-18 | +26 | 22/35/3 | 63 |
+
+Média do bloco: +22,4, o quarto bloco seguido em queda (+35,8 → +26,9 → +23,8 → +22,4), ainda que mais devagar. O ataque segue mais fraco (32–57 gols). Gols sofridos entre 13 e 34 (só a 124900 passou de 30). Sem nova melhor (103-11 segue, há ~9700 partidas). Média da v25: +33,6 em 140 avaliações. Aguardando a resposta do Max sobre voltar à rede da 115500 (v26). Container sem erro.
