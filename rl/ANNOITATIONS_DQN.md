@@ -2172,3 +2172,40 @@ Média das 17 avaliações: **+26,6**, todas em +20 ou mais. A v25 voltou ao ní
 | 114000 | 48-21 | +27 | 26/33/1 | 69 |
 
 Média do bloco: **+35,4**, o maior de todo o projeto (a v24 chegou a +28,3). Todas as avaliações ficaram em +27 ou mais. Gols feitos de 45 a 69, sofridos de 8 a 24 (a 113200 sofreu só 8). Sem nova melhor: 74-22 (+52) segue; a 113700 (+47) e a 113900 (+45) chegaram perto. A v25 (taxa 5e-6) está subindo de forma estável, sem as quedas da v24. Média da v25: +30,3 em 29 avaliações. Container sem erro.
+### v25 — avaliações 114100–115200 (ter 15/12, 20h35) — NOVAS MELHORES: 75-18 e 82-19 (+63)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| **114100** | **75-18** | **+57** | 42/17/1 | 94 |
+| 114200 | 52-16 | +36 | 34/25/1 | 77 |
+| 114300 | 73-19 | +54 | 35/20/5 | 95 |
+| 114400 | 60-17 | +43 | 26/31/3 | 104 |
+| 114500 | 69-27 | +42 | 28/31/1 | 101 |
+| 114600 | 55-28 | +27 | 25/33/2 | 87 |
+| 114700 | 70-28 | +42 | 26/32/2 | 107 |
+| 114800 | 55-20 | +35 | 29/30/1 | 89 |
+| **114900** | **82-19** | **+63** | **34/22/4** | 99 |
+| 115000 | 62-22 | +40 | 28/31/1 | 92 |
+| 115100 | 66-17 | +49 | 35/24/1 | 104 |
+| 115200 | 67-25 | +42 | 36/19/5 | 105 |
+
+Primeiros recordes da v25: 114100 (75-18, +57) e **114900 (82-19, +63)**. Só a última ficou guardada: `rede_v25_114900.pt` e `rede_melhor_v25.pt`. A 114100 foi sobrescrita no `rede_melhor.pt` antes da checagem. A 104500 da v24 continua em `rede_v24_104500.pt`. Média do bloco: **+44,2**, de novo o maior do projeto. Os chutes passaram de 100 por avaliação e os gols sofridos ficaram entre 16 e 28. Média da v25: +34,4 em 41 avaliações. Container sem erro. O Lenovo estava fora às 20h35 (commit pendente).
+### v25 — avaliações 115300–116500 (ter 15/12, 22h37) — NOVA MELHOR 103-11 (+92)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 115300 | 73-22 | +51 | 33/26/1 | 89 |
+| 115400 | 69-14 | +55 | 32/27/1 | 87 |
+| **115500** | **103-11** | **+92** | **41/19/0** | 121 |
+| 115600 | 91-12 | +79 | 39/18/3 | 113 |
+| 115700 | 99-19 | +80 | 35/24/1 | 123 |
+| 115800 | 77-14 | +63 | 29/28/3 | 92 |
+| 115900 | 71-8 | +63 | 32/28/0 | 94 |
+| 116000 | 101-24 | +77 | 40/20/0 | 120 |
+| 116100 | 57-14 | +43 | 33/27/0 | 85 |
+| 116200 | 58-22 | +36 | 29/29/2 | 84 |
+| 116300 | 51-19 | +32 | 29/29/2 | 69 |
+| 116400 | 45-16 | +29 | 24/36/0 | 70 |
+| 116500 | 61-20 | +41 | 37/23/0 | 83 |
+
+**Nova melhor na partida 115500: 103-11 (+92)**, com 41 vitórias, 19 empates e 0 derrotas. Copiada como `rede_v25_115500.pt`, e `rede_melhor_v25.pt` foi atualizada (a 114900 continua em `rede_v25_114900.pt`). Média do bloco: **+57,0**. Entre 115500 e 116000 as avaliações ficaram em +63 a +92; depois o saldo voltou para +29 a +43 (116100–116500), ainda acima de todos os blocos anteriores a esta noite. A defesa segue muito forte (8 a 24 sofridos). Média da v25: +39,8 em 54 avaliações. Container sem erro.
