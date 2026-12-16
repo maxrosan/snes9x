@@ -2209,3 +2209,113 @@ Primeiros recordes da v25: 114100 (75-18, +57) e **114900 (82-19, +63)**. Só a 
 | 116500 | 61-20 | +41 | 37/23/0 | 83 |
 
 **Nova melhor na partida 115500: 103-11 (+92)**, com 41 vitórias, 19 empates e 0 derrotas. Copiada como `rede_v25_115500.pt`, e `rede_melhor_v25.pt` foi atualizada (a 114900 continua em `rede_v25_114900.pt`). Média do bloco: **+57,0**. Entre 115500 e 116000 as avaliações ficaram em +63 a +92; depois o saldo voltou para +29 a +43 (116100–116500), ainda acima de todos os blocos anteriores a esta noite. A defesa segue muito forte (8 a 24 sofridos). Média da v25: +39,8 em 54 avaliações. Container sem erro.
+### v25 — avaliações 116600–117700 (qua 16/12, 0h40)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 116600 | 54-28 | +26 | 28/30/2 | 76 |
+| 116700 | 56-22 | +34 | 30/28/2 | 97 |
+| 116800 | 48-18 | +30 | 30/27/3 | 70 |
+| 116900 | 65-20 | +45 | 30/29/1 | 85 |
+| 117000 | 55-16 | +39 | 35/25/0 | 73 |
+| 117100 | 54-22 | +32 | 31/28/1 | 107 |
+| 117200 | 47-18 | +29 | 26/33/1 | 70 |
+| 117300 | 59-16 | +43 | 32/28/0 | 75 |
+| 117400 | 50-9 | +41 | 30/29/1 | 57 |
+| 117500 | 42-15 | +27 | 28/30/2 | 65 |
+| 117600 | 37-19 | +18 | 21/36/3 | 51 |
+| 117700 | 45-12 | +33 | 32/27/1 | 61 |
+
+Média do bloco: +33,1. É estável, mas abaixo do pico de 115500–116000 (+63 a +92). Só a 117600 ficou abaixo de +20. Gols sofridos entre 9 e 28. Sem nova melhor (103-11 segue). Média da v25: +38,6 em 66 avaliações. Container sem erro; o Lenovo estava fora à 0h40 (commit pendente).
+### v25 — avaliações 117800–119000 (qua 16/12, 2h42)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 117800 | 55-11 | +44 | 28/30/2 | 68 |
+| 117900 | 68-26 | +42 | 28/29/3 | 92 |
+| 118000 | 36-13 | +23 | 23/35/2 | 73 |
+| 118100 | 45-11 | +34 | 29/31/0 | 73 |
+| 118200 | 48-19 | +29 | 29/30/1 | 74 |
+| 118300 | 67-23 | +44 | 32/24/4 | 89 |
+| 118400 | 65-31 | +34 | 31/26/3 | 85 |
+| 118500 | 49-22 | +27 | 28/29/3 | 74 |
+| 118600 | 73-23 | +50 | 34/21/5 | 90 |
+| 118700 | 46-15 | +31 | 24/35/1 | 74 |
+| 118800 | 53-26 | +27 | 28/28/4 | 71 |
+| 118900 | 58-19 | +39 | 27/33/0 | 78 |
+| 119000 | 58-28 | +30 | 29/30/1 | 82 |
+
+Média do bloco: +34,9, estável no patamar de ~+33 a +35 depois do pico. Todas as avaliações em +23 ou mais. Gols sofridos entre 11 e 31 (só a 118400 passou de 30). Sem nova melhor (103-11 segue). Média da v25: +38,0 em 79 avaliações. Container sem erro; o Lenovo estava fora às 2h42 (commit pendente).
+### v25 — avaliações 119100–120200 (qua 16/12, 4h44)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 119100 | 53-19 | +34 | 26/33/1 | 73 |
+| 119200 | 53-16 | +37 | 32/27/1 | 65 |
+| 119300 | 53-27 | +26 | 27/30/3 | 68 |
+| 119400 | 47-21 | +26 | 25/34/1 | 66 |
+| 119500 | 55-16 | +39 | 29/27/4 | 69 |
+| 119600 | 45-24 | +21 | 21/37/2 | 53 |
+| 119700 | 48-20 | +28 | 28/31/1 | 64 |
+| 119800 | 43-16 | +27 | 24/34/2 | 57 |
+| 119900 | 49-26 | +23 | 20/39/1 | 61 |
+| 120000 | 46-21 | +25 | 28/29/3 | 64 |
+| 120100 | 60-20 | +40 | 29/31/0 | 70 |
+| 120200 | 61-15 | +46 | 32/26/2 | 83 |
+
+Média do bloco: +31,0, levemente abaixo dos dois blocos anteriores (+33,1 e +34,9), mas com todas as avaliações em +21 ou mais e as duas últimas subindo (+40, +46). Gols sofridos entre 15 e 27. Sem nova melhor (103-11 segue, há ~4700 partidas). Média da v25: +37,1 em 91 avaliações. Container sem erro. O Lenovo está fora desde ~0h40 (commit pendente).
+### v25 — avaliações 120300–121400 (qua 16/12, 6h45)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 120300 | 60-14 | +46 | 32/28/0 | 74 |
+| 120400 | 49-19 | +30 | 26/32/2 | 70 |
+| 120500 | 56-21 | +35 | 22/35/3 | 63 |
+| 120600 | 57-12 | +45 | 26/34/0 | 71 |
+| 120700 | 47-23 | +24 | 25/33/2 | 56 |
+| 120800 | 43-16 | +27 | 27/31/2 | 53 |
+| 120900 | 48-20 | +28 | 28/32/0 | 73 |
+| 121000 | 60-15 | +45 | 34/23/3 | 72 |
+| 121100 | 59-22 | +37 | 30/26/4 | 71 |
+| 121200 | 58-22 | +36 | 34/23/3 | 71 |
+| 121300 | 49-14 | +35 | 31/29/0 | 73 |
+| 121400 | 54-13 | +41 | 31/29/0 | 72 |
+
+Média do bloco: +35,8, ligeiramente acima do bloco anterior (+31,0). Todas as avaliações em +24 ou mais. Gols sofridos entre 12 e 23, sem nenhuma acima de 30. Sem nova melhor (103-11 segue, há ~6000 partidas). Média da v25: +36,9 em 103 avaliações. Container sem erro. O Lenovo segue fora desde ~0h40 (commit pendente).
+### v25 — avaliações 121500–122700 (qua 16/12, 8h46) — defesa piorando
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 121500 | 43-15 | +28 | 25/33/2 | 58 |
+| 121600 | 55-20 | +35 | 28/30/2 | 77 |
+| 121700 | 51-24 | +27 | 23/36/1 | 72 |
+| 121800 | 49-11 | +38 | 27/32/1 | 73 |
+| 121900 | 67-23 | +44 | 31/26/3 | 85 |
+| 122000 | 47-20 | +27 | 25/31/4 | 63 |
+| 122100 | 43-35 | +8 | 17/34/9 | 66 |
+| 122200 | 48-23 | +25 | 26/32/2 | 66 |
+| 122300 | 60-30 | +30 | 26/32/2 | 68 |
+| 122400 | 47-18 | +29 | 27/30/3 | 56 |
+| 122500 | 46-23 | +23 | 26/31/3 | 63 |
+| 122600 | 53-36 | +17 | 21/35/4 | 69 |
+| 122700 | 50-31 | +19 | 24/31/5 | 58 |
+
+Média do bloco: +26,9, abaixo dos anteriores (+31 a +36). A partir da 122100 os gols sofridos subiram (35, 30, 36, 31): **a 122600 e a 122700 passaram de 30 em sequência**, o que aciona o critério de alerta. As 3 últimas tiveram média +19,7, logo abaixo da linha de +20. A posse caiu para 23–24%. Sem nova melhor (103-11 segue, há ~7200 partidas). Média da v25: +35,8 em 116 avaliações. Situação levada ao Max (opções: esperar, voltar à rede da 115500, loss_out_attack_only). Container sem erro; o Lenovo segue fora (commit pendente).
+### v25 — avaliações 122800–123900 (qua 16/12, 10h48) — queda lenta confirmada
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 122800 | 44-18 | +26 | 25/35/0 | 55 |
+| 122900 | 42-20 | +22 | 23/33/4 | 61 |
+| 123000 | 39-26 | +13 | 20/33/7 | 55 |
+| 123100 | 42-14 | +28 | 28/31/1 | 70 |
+| 123200 | 44-17 | +27 | 29/28/3 | 56 |
+| 123300 | 45-21 | +24 | 25/34/1 | 58 |
+| 123400 | 44-23 | +21 | 21/39/0 | 68 |
+| 123500 | 42-23 | +19 | 23/32/5 | 49 |
+| 123600 | 40-25 | +15 | 19/37/4 | 56 |
+| 123700 | 65-34 | +31 | 25/35/0 | 78 |
+| 123800 | 56-20 | +36 | 28/31/1 | 75 |
+| 123900 | 33-10 | +23 | 24/35/1 | 51 |
+
+Média do bloco: +23,8. É o terceiro bloco seguido em queda: +35,8, depois +26,9 e agora +23,8. A defesa voltou ao normal (10–26 sofridos, só a 123700 com 34), mas o ataque caiu (~44 gols por avaliação, contra 50–60 antes). A posse está em 23–28%. Sem nova melhor (103-11 segue, há ~8400 partidas). Média da v25: +34,7 em 128 avaliações. A queda se confirmou de forma lenta; recomendação ao Max: voltar à rede da 115500 mantendo a taxa 5e-6. Container sem erro.
