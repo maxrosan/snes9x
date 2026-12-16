@@ -2356,3 +2356,21 @@ Média do bloco: +22,4, o quarto bloco seguido em queda (+35,8 → +26,9 → +23
 | 126400 | 43-15 | +28 | 20/39/1 | 72 |
 
 Média do bloco: +25,2, um pouco acima do anterior (+22,4). A queda parou e o treino estabilizou em +20 a +32, com todas as avaliações em +20 ou mais. Gols sofridos entre 10 e 26, sem nenhuma acima de 30. Sem nova melhor (103-11 segue, há ~11000 partidas). Média da v25: +32,9 em 153 avaliações. O Max ainda não respondeu sobre voltar à rede da 115500. Container sem erro.
+### v25 — avaliações 126500–127600 (qua 16/12, 16h54)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 126500 | 43-23 | +20 | 24/32/4 | 57 |
+| 126600 | 47-26 | +21 | 22/36/2 | 74 |
+| 126700 | 45-20 | +25 | 25/34/1 | 57 |
+| 126800 | 50-23 | +27 | 28/31/1 | 61 |
+| 126900 | 49-24 | +25 | 23/36/1 | 61 |
+| 127000 | 42-15 | +27 | 22/38/0 | 49 |
+| 127100 | 50-20 | +30 | 28/31/1 | 67 |
+| 127200 | 37-20 | +17 | 21/35/4 | 53 |
+| 127300 | 43-22 | +21 | 24/33/3 | 69 |
+| 127400 | 39-22 | +17 | 19/39/2 | 67 |
+| 127500 | 42-20 | +22 | 23/32/5 | 49 |
+| 127600 | 36-22 | +14 | 18/38/4 | 64 |
+
+Média do bloco: +22,2, de novo um pouco abaixo (+25,2 no anterior). As 3 últimas deram média +17,7, abaixo da linha de +20. Os gols feitos caem aos poucos (36–50) e os sofridos estão estáveis (15–26). Sem nova melhor (103-11 segue, há ~12100 partidas). Média da v25: +32,1 em 165 avaliações. Recomendação mantida: voltar à rede da 115500 (v26), aguardando o Max. Container sem erro.
