@@ -2374,3 +2374,20 @@ Média do bloco: +25,2, um pouco acima do anterior (+22,4). A queda parou e o tr
 | 127600 | 36-22 | +14 | 18/38/4 | 64 |
 
 Média do bloco: +22,2, de novo um pouco abaixo (+25,2 no anterior). As 3 últimas deram média +17,7, abaixo da linha de +20. Os gols feitos caem aos poucos (36–50) e os sofridos estão estáveis (15–26). Sem nova melhor (103-11 segue, há ~12100 partidas). Média da v25: +32,1 em 165 avaliações. Recomendação mantida: voltar à rede da 115500 (v26), aguardando o Max. Container sem erro.
+### v25 — última avaliação
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 127700 | 48-24 | +24 | 26/32/2 | 57 |
+
+Resumo da v25 (partidas 111169–127777): 166 avaliações, média +32,0. Subiu de +26 para um pico de +63 a +92 (115500–116000; melhor 103-11, +92). Depois perdeu desempenho devagar por ~11000 partidas, até +22 a +25.
+
+## v26 — volta à rede 115500 e taxa de aprendizado pela metade de novo (qua 16/12, ~17h10)
+
+**Motivo:** com a taxa 5e-6, a v25 subiu até +92 e depois "esqueceu" devagar até +22. A taxa menor diminuiu as quedas, mas não acabou com elas. Max aprovou voltar para a melhor rede (103-11) e reduzir de novo o ritmo de aprendizado, para ela segurar mais tempo o que aprendeu.
+
+**Mudança:** `run_dqn.py`: `TAXA_APRENDIZADO` 5e-6 → 2,5e-6. As recompensas não mudaram (iguais às da v24/v25). Pesos: o `rede.pt` foi remontado com os pesos da `rede_v25_115500.pt` em rede, alvo e EMA, e o otimizador do mesmo checkpoint. Contadores (partida 127777, decisão 28749825) e `melhor_aval` (103-11) mantidos.
+
+**Procedimento:** backup `run_dqn_v25.py.bak`; rede atual salva como `rede_v25_final.pt` (partida 127777, md5 72cf8291…). Conferido que os pesos de `rede.pt` são idênticos aos da 115500. O treino recomeçou na partida 127777, com "checkpoint carregado" e sem erro. MD5 run_dqn.py (Pichau) a1aa6b74….
+
+**Critério:** em ~2000 partidas (até ~129800), a média deve ficar perto do nível da 115500 (blocos de +60 ou mais). Se ficar abaixo de +40, a taxa menor não ajudou; reavaliar com o Max. A memória de replay recomeça vazia, então as primeiras avaliações podem oscilar.

@@ -157,7 +157,7 @@ N_PASSOS = 3                # n-step: o alvo soma as recompensas reais das proxi
                             # (6 desde a partida ~4930 da v9, para o valor do gol voltar mais rapido; era 3)
                             # a estimativa da rede. Era 10 (~2,7 s) da v4 a v6: nesse prazo o resultado dependia quase
                             # so da situacao e o efeito da acao tomada agora se perdia. 1 = DQN de um passo
-TAXA_APRENDIZADO = 5e-6   # v25: 1e-5 -> 5e-6, recomecando da rede 104500 (74-22). v14 (partida 13300): 1e-5 a partir da rede da 11700; era 3e-5 (v8b a v13) e 1e-4 ate a 5248
+TAXA_APRENDIZADO = 2.5e-6 # v26: 5e-6 -> 2,5e-6, recomecando da rede 115500 (103-11). v25: 1e-5 -> 5e-6, recomecando da rede 104500 (74-22). v14 (partida 13300): 1e-5 a partir da rede da 11700; era 3e-5 (v8b a v13) e 1e-4 ate a 5248
 # Epsilon fixo: 0,3 por pedido do Max (desde a partida 282 da v2) ate a ~905 da v7; 0,05 desde entao. So mudar quando ele mandar
 EPSILON_INICIO, EPSILON_FIM = 0.05, 0.05   # fixo; 0,3 ate a partida ~905 (2026-12-05), 0,05 a pedido do Max
 EPSILON_DECISOES = 45_000   # decisoes ate epsilon chegar ao fim (~50 partidas)
