@@ -12,6 +12,7 @@ As recompensas ficam em RECOMPENSA, logo abaixo (separadas das do run.py, para a
 Uso (python = D:\\snesAgent\\rl\\.venv\\Scripts\\python.exe):
   python run_dqn.py                      joga uma partida com a rede salva (ou nova), sem tela
   python run_dqn.py --tela               idem, com janela em tempo real
+  python run_dqn.py --tela --minutos 6   partida de 6 minutos (de 1 a 6; so para jogar, o treino usa 1)
   python run_dqn.py --treinar 100        treina por 100 partidas (salva em rl/runs/dqn/rede.pt ao fim de cada uma)
   python run_dqn.py --treinar 100 --tela treina mostrando a tela (o mais rapido possivel)
 """
@@ -156,7 +157,7 @@ N_PASSOS = 3                # n-step: o alvo soma as recompensas reais das proxi
                             # (6 desde a partida ~4930 da v9, para o valor do gol voltar mais rapido; era 3)
                             # a estimativa da rede. Era 10 (~2,7 s) da v4 a v6: nesse prazo o resultado dependia quase
                             # so da situacao e o efeito da acao tomada agora se perdia. 1 = DQN de um passo
-TAXA_APRENDIZADO = 1e-5   # v14 (partida 13300): 1e-5 a partir da rede da 11700; era 3e-5 (v8b a v13) e 1e-4 ate a 5248
+TAXA_APRENDIZADO = 5e-6   # v25: 1e-5 -> 5e-6, recomecando da rede 104500 (74-22). v14 (partida 13300): 1e-5 a partir da rede da 11700; era 3e-5 (v8b a v13) e 1e-4 ate a 5248
 # Epsilon fixo: 0,3 por pedido do Max (desde a partida 282 da v2) ate a ~905 da v7; 0,05 desde entao. So mudar quando ele mandar
 EPSILON_INICIO, EPSILON_FIM = 0.05, 0.05   # fixo; 0,3 ate a partida ~905 (2026-12-05), 0,05 a pedido do Max
 EPSILON_DECISOES = 45_000   # decisoes ate epsilon chegar ao fim (~50 partidas)
@@ -521,6 +522,17 @@ def epsilon_em(decisao: int) -> float:
     return EPSILON_INICIO + f * (EPSILON_FIM - EPSILON_INICIO)
 
 
+def desenhar_placar(screen, fonte, placar, resta_s: float):
+    """Com --tela: placar (Brasil x Argentina) e tempo que falta da partida, numa faixa no alto da tela do jogo."""
+    import pygame
+    resta = max(int(np.ceil(resta_s)), 0)
+    img = fonte.render(f"BRA {placar[0]} x {placar[1]} ARG    {resta // 60}:{resta % 60:02d}", True, (255, 255, 255))
+    fundo = pygame.Surface((img.get_width() + 20, img.get_height() + 6), pygame.SRCALPHA)
+    fundo.fill((0, 0, 0, 170))
+    screen.blit(fundo, (8, 8))
+    screen.blit(img, (18, 11))
+
+
 def main():
     ap = argparse.ArgumentParser(description="ISS Deluxe com DQN: joga uma partida ou treina.")
     ap.add_argument("--tela", action="store_true", help="mostra a tela do jogo numa janela")
@@ -533,13 +545,22 @@ def main():
     ap.add_argument("--modelo", default=str(MODELO_PADRAO),
                     help="checkpoint (rede, rede alvo, otimizador, contadores): carregado se existir e salvo ao fim "
                          "de cada partida de treino. Retomar continua o epsilon e a contagem de partidas")
+    ap.add_argument("--minutos", type=float, default=1.0, metavar="M",
+                    help="sem --treinar: duracao de cada partida em minutos de jogo (padrao 1, maximo 6). "
+                         "O treino e a avaliacao seguem com 1 minuto")
     a = ap.parse_args()
+    if not 0 < a.minutos <= 6:
+        ap.error("--minutos tem de ser maior que 0 e no maximo 6")
+    if a.treinar and a.minutos != 1.0:
+        ap.error("--minutos so vale para jogar (sem --treinar): a rede treina e e avaliada em partidas de 1 minuto")
+    segundos = 60.0 * a.minutos
 
     if a.tela:
         import pygame
-        env = ISSEnv(obs_type="pixels+ram", render_mode="rgb_array", reward=RECOMPENSA, action_mode="single")
+        env = ISSEnv(obs_type="pixels+ram", render_mode="rgb_array", reward=RECOMPENSA, action_mode="single",
+                     episode_seconds=segundos)
     else:
-        env = ISSEnv(obs_type="pixels+ram", reward=RECOMPENSA, action_mode="single")
+        env = ISSEnv(obs_type="pixels+ram", reward=RECOMPENSA, action_mode="single", episode_seconds=segundos)
 
     rede, alvo, ema = build_NN(), build_NN(), build_NN()
     otimizador = torch.optim.Adam(rede.parameters(), lr=TAXA_APRENDIZADO)
@@ -580,6 +601,7 @@ def main():
         screen = pygame.display.set_mode((w * SCALE + (painel.largura if painel else 0), h * SCALE))
         pygame.display.set_caption("ISS Deluxe - DQN")
         clock = pygame.time.Clock()
+        fonte_placar = pygame.font.SysFont("segoeui", 26, bold=True)
 
     n_partidas = max(a.partidas, 1) if a.treinar == 0 else (10**9 if a.treinar < 0 else a.treinar)
     fechou_janela = False
@@ -648,6 +670,7 @@ def main():
                 screen.blit(pygame.transform.scale(surf, (w * SCALE, h * SCALE)), (0, 0))
                 if painel:
                     screen.blit(painel.superficie, (w * SCALE, 0))
+                desenhar_placar(screen, fonte_placar, info["score"], (env.episode_frames - info["frame"]) / 60)
                 pygame.display.flip()
                 if not a.treinar:
                     clock.tick(DECISIONS_PER_S)
