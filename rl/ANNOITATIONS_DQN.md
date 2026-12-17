@@ -2499,3 +2499,28 @@ Resumo da v26 (partidas 127777–139921, nível 1): caiu de +58 para ~+30 nas pr
 **O que esperar:** queda forte no começo (a rede nem finaliza no nível 5). Acompanhar se volta a chutar e marcar. Critério inicial: em ~3000 partidas, a média das avaliações deve sair do negativo. Se o saldo ficar parado em torno de -60 por 60 jogos, avaliar com o Max (opções: subida gradual de nível, taxa maior).
 
 **Lenovo/repo:** a mudança no run_dqn.py foi aplicada ao arquivo do repo (que tem também o --minutos). Os estados lvl5 não estão no git (não versionados no repo).
+### v27 — primeiras avaliações no nível 5 (qui 17/12, 13h38)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 140000 | 0-69 | -69 | 0/23/37 | 0 |
+| 140100 | 0-52 | -52 | 0/27/33 | 0 |
+
+Como esperado: nenhum chute, posse de ~15% e 80 partidas de treino somando 0-91. As duas viraram "nova melhor" só porque a régua foi zerada. Container sem erro.
+### v27 — avaliações 140200–141200 (qui 17/12, 15h39)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 140200 | 0-45 | 0/30/30 | 0 | 15,6% |
+| 140300 | 0-53 | 0/26/34 | 0 | 16,2% |
+| 140400 | 0-63 | 0/18/42 | 0 | 15,2% |
+| 140500 | 0-50 | 0/22/38 | 1 | 13,4% |
+| 140600 | 0-48 | 0/29/31 | 4 | 14,1% |
+| 140700 | 0-44 | 0/27/33 | 4 | 13,9% |
+| 140800 | 0-50 | 0/22/38 | 6 | 14,3% |
+| 140900 | 0-57 | 0/24/36 | 2 | 13,8% |
+| 141000 | 0-25 | 0/39/21 | 4 | 12,9% |
+| 141100 | 0-33 | 0/36/24 | 2 | 12,7% |
+| 141200 | 0-56 | 0/20/40 | 2 | 10,8% |
+
+Ainda sem gols no nível 5 (~1300 partidas). Os chutes apareceram a partir da 140500 (1–6 por avaliação). Os gols sofridos oscilam de 25 a 63, sem tendência clara. A posse caiu de ~16% para ~11%. Partidas de treino (últimas 200): 0-156, 7 chutes. Container sem erro.
