@@ -2524,3 +2524,25 @@ Como esperado: nenhum chute, posse de ~15% e 80 partidas de treino somando 0-91.
 | 141200 | 0-56 | 0/20/40 | 2 | 10,8% |
 
 Ainda sem gols no nível 5 (~1300 partidas). Os chutes apareceram a partir da 140500 (1–6 por avaliação). Os gols sofridos oscilam de 25 a 63, sem tendência clara. A posse caiu de ~16% para ~11%. Partidas de treino (últimas 200): 0-156, 7 chutes. Container sem erro.
+### v27 — avaliações 141300–142500 e critério (qui 17/12, 17h42)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 141300 | 0-53 | 0/23/37 | 5 | 13,4% |
+| 141400 | 0-53 | 0/21/39 | 2 | 12,5% |
+| 141500 | 0-47 | 0/24/36 | 9 | 14,0% |
+| 141600 | 0-42 | 0/25/35 | 5 | 14,2% |
+| 141700 | 0-67 | 0/18/42 | 6 | 13,5% |
+| 141800 | 0-47 | 0/31/29 | 3 | 12,5% |
+| 141900 | 0-41 | 0/27/33 | 4 | 14,8% |
+| 142000 | 0-41 | 0/26/34 | 7 | 12,1% |
+| 142100 | 0-47 | 0/24/36 | 3 | 13,1% |
+| 142200 | 0-55 | 0/18/42 | 9 | 15,8% |
+| 142300 | 0-48 | 0/21/39 | 15 | 15,0% |
+| 142400 | 0-43 | 0/28/32 | 9 | 11,1% |
+| 142500 | 0-53 | 0/21/39 | 14 | 14,4% |
+
+~2600 partidas no nível 5 e ainda 0 gols nas avaliações. Os chutes sobem de forma clara (de 0–6 para 9–15 nas últimas). Os gols sofridos caíram pouco: média ~51 até a 141300 e ~48 entre 141400 e 142500. Posse estável em 11–16%. Treino (últimas 500 partidas): 1-370, 66 chutes; primeiro gol de treino no nível 5 na partida 142143 (1-2). Container sem erro.
+
+**Critério (~143000):** não vai ser atingido; a média segue perto de -48. Levado ao Max: esperar mais (os chutes estão subindo), subida gradual de nível, ou taxa maior. Nada aplicado.
+**Decisão (qui 17/12, 18h17):** o Max deixou a escolha comigo ("faça o que for melhor"). Escolhi esperar, sem mudar nada, porque os chutes subindo são o primeiro sinal de aprendizado no nível 5. Novo critério: se até ~145000 não sair gol nas avaliações, passar para a subida gradual de nível (2 → 3 → 5), avisando o Max antes de aplicar.
