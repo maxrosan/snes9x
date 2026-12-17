@@ -2391,3 +2391,89 @@ Resumo da v25 (partidas 111169–127777): 166 avaliações, média +32,0. Subiu 
 **Procedimento:** backup `run_dqn_v25.py.bak`; rede atual salva como `rede_v25_final.pt` (partida 127777, md5 72cf8291…). Conferido que os pesos de `rede.pt` são idênticos aos da 115500. O treino recomeçou na partida 127777, com "checkpoint carregado" e sem erro. MD5 run_dqn.py (Pichau) a1aa6b74….
 
 **Critério:** em ~2000 partidas (até ~129800), a média deve ficar perto do nível da 115500 (blocos de +60 ou mais). Se ficar abaixo de +40, a taxa menor não ajudou; reavaliar com o Max. A memória de replay recomeça vazia, então as primeiras avaliações podem oscilar.
+### v26 — avaliações 127800–131200 (qua 16/12, até ~22h50)
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 127800 | 90-18 | +72 | 31/28/1 | 108 |
+| 127900 | 52-17 | +35 | 23/37/0 | 77 |
+| 128000 | 57-18 | +39 | 28/29/3 | 79 |
+| 128100 | 75-10 | +65 | 31/28/1 | 90 |
+| 128200 | 95-16 | +79 | 29/30/1 | 124 |
+| 128300 | 80-23 | +57 | 29/30/1 | 105 |
+| 128400 | 71-19 | +52 | 33/25/2 | 89 |
+| 128500 | 80-12 | +68 | 30/30/0 | 102 |
+| 128600 | 74-20 | +54 | 33/26/1 | 88 |
+| 128700 | 50-17 | +33 | 29/29/2 | 73 |
+| 128800 | 43-16 | +27 | 25/35/0 | 67 |
+| 128900 | 47-19 | +28 | 24/34/2 | 72 |
+| 129000 | 53-32 | +21 | 22/35/3 | 75 |
+| 129100 | 54-23 | +31 | 27/33/0 | 88 |
+| 129200 | 62-28 | +34 | 33/23/4 | 72 |
+| 129300 | 67-29 | +38 | 35/22/3 | 92 |
+| 129400 | 51-26 | +25 | 24/35/1 | 61 |
+| 129500 | 55-25 | +30 | 26/33/1 | 84 |
+| 129600 | 55-17 | +38 | 31/24/5 | 68 |
+| 129700 | 46-17 | +29 | 27/32/1 | 60 |
+| 129800 | 55-29 | +26 | 29/25/6 | 77 |
+| 129900 | 59-16 | +43 | 34/25/1 | 72 |
+| 130000 | 50-20 | +30 | 28/31/1 | 80 |
+| 130100 | 44-12 | +32 | 29/30/1 | 68 |
+| 130200 | 42-20 | +22 | 23/34/3 | 50 |
+| 130300 | 51-11 | +40 | 33/27/0 | 80 |
+| 130400 | 49-15 | +34 | 33/27/0 | 88 |
+| 130500 | 51-17 | +34 | 28/32/0 | 67 |
+| 130600 | 53-24 | +29 | 29/28/3 | 70 |
+| 130700 | 72-17 | +55 | 39/21/0 | 85 |
+| 130800 | 62-21 | +41 | 31/26/3 | 80 |
+| 130900 | 44-24 | +20 | 22/36/2 | 56 |
+| 131000 | 55-24 | +31 | 28/28/4 | 65 |
+| 131100 | 46-13 | +33 | 32/26/2 | 76 |
+| 131200 | 48-25 | +23 | 20/37/3 | 71 |
+
+Por trecho: 127800–128600 deu **+57,9** (logo depois da volta à 103-11); 128700–129800 deu **+30,0**; 129900–131200 deu **+33,4**. Na janela do critério (127800–129800, 21 avaliações) a média foi +42,0, acima da linha de +40, mas puxada pelas primeiras avaliações. A rede começou perto do nível da 115500 e em ~900 partidas caiu para ~+30, onde ficou. **A taxa menor (2,5e-6) não impediu a queda; só a deixou mais estável no patamar.** É o mesmo padrão da v25 (pico e depois esquecimento), só que mais rápido. Isso sugere que a causa não é só a taxa de aprendizado. Sem nova melhor (103-11 segue). Média da v26: +38,5 em 35 avaliações. Container sem erro. Situação levada ao Max.
+### Medição: redes em começos de partida novos (qua 16/12, ~23h)
+
+**Pergunta:** os recordes (103-11, 82-19, 74-22) são força real ou sorte de ter acertado justamente os 60 começos fixos da avaliação? A dúvida surgiu porque, depois de voltar para a 103-11 (v26), as avaliações caíram de ~+60 para ~+30 em ~900 partidas.
+
+**Método:** em um container separado (`--cpus 1`, sem mexer no treino), cada rede jogou 120 partidas novas: as 2 saídas × noops 31–60 e 61–90. A avaliação de sempre usa noops 1–30. Epsilon 0, mesma função de jogo do `avaliar_fixo`. Controle: a 103-11 também jogou nos 60 começos de sempre.
+
+| rede | 60 de sempre | novos 31–60 | novos 61–90 | média nos novos (por 60) |
+|---|---|---|---|---|
+| 103-11 (115500, v25) | 106-15 (+91) | 68-16 (+52) | 59-18 (+41) | **+46,5** |
+| 82-19 (114900, v25) | — | 65-15 (+50) | 52-13 (+39) | **+44,5** |
+| 74-22 (104500, v24) | — | 52-23 (+29) | 33-21 (+12) | **+20,5** |
+| atual (EMA, partida 131275, v26) | — | 43-21 (+22) | 50-31 (+19) | **+20,5** |
+
+**Conclusões:**
+1. O controle reproduz o recorde (+91 contra +92), então a avaliação é praticamente determinística.
+2. Os recordes são **metade força real, metade sorte de seleção**: a 103-11 faz +92 nos 60 de sempre, mas **+46** em começos novos. O mesmo vale para a 82-19 (+63 → +45) e a 74-22 (+52 → +20).
+3. Mesmo assim, a 103-11 e a 82-19 são **de verdade ~2× mais fortes** que a rede atual (+46 contra +20 em começos novos). Ou seja, o treino de fato piora a rede depois de voltar para a melhor; não é só ilusão da avaliação.
+4. A rede atual também cai nos começos novos (~+30 nos de sempre contra ~+20 nos novos).
+
+**Implicações:** (a) a "nota da melhor" está inflada pela seleção entre centenas de avaliações. Uma avaliação com mais começos (ex.: 120 ou 180) daria uma régua mais honesta, ao custo de 2–3× mais tempo por avaliação. (b) A melhor rede real hoje é a 103-11 (~+46 por 60 jogos em começos nunca vistos). (c) Algo no treino degrada redes boas mesmo com taxa 2,5e-6; investigar.
+
+Cópia da rede atual usada na medição: `runs/dqn/rede_med_atual.pt` (partida ~131275). Duração: 16,6 min.
+### Medições de qui 17/12 (~13h)
+
+**A v26 decolou.** Depois da queda inicial para ~+30, a partir de ~134800 o treino subiu sem parar. Novas melhores: 136900 (134-12), 138400, 138500 (147-14) e **139700 (147-13, +134, 50V/10E/0D)**. Cópias: `rede_v26_139700.pt` e `rede_melhor_v26.pt` (md5 7ed4f902…). As intermediárias foram sobrescritas entre checagens. Avaliações 138900–139700: +104 a +134. A queda depois da volta para a 103-11 era temporária: com a taxa 2,5e-6 o treino se recuperou e passou muito o nível anterior. A conclusão de qua 16/12 ("a taxa menor não ajudou") foi precipitada. `rede_oficial.pt` = cópia da 103-11 (115500), feita antes de ver a subida; a oficial de fato passa a ser a 139700.
+
+Q e perda média por 1000 partidas: Q subiu de ~1 (128000–133000) para 2,1 (135000), 3,0 (137000) e 4,1 (138000); a perda acompanhou, de 0,33 para 0,59.
+
+**Começos novos (noops 31–90, 120 partidas, por 60 jogos):**
+
+| rede | 60 de sempre | novos 31–60 | novos 61–90 | média nos novos |
+|---|---|---|---|---|
+| 139700 (melhor v26) | 147-13 (+134) | 142-14 (+128) | 107-22 (+85) | **+106,5** |
+| atual EMA (139724) | — | 148-15 (+133) | 122-15 (+107) | **+120** |
+
+Ao contrário da 103-11 (que caía de +92 para +46), a força da v26 é quase toda real.
+
+**Nível 5 (Argentina, estados `lvl5/argentina` copiados do Lenovo para `runs/estados_lvl5`):** o DQN sempre treinou no **nível 1** (ISSEnv sem `opponents` usa os estados de nível 1). A rede 139700 contra a Argentina no nível 5:
+
+| começos | gols | V/E/D |
+|---|---|---|
+| 60 de sempre (noops 1–30) | **0-57** | 0/19/41 |
+| novos (noops 31–60) | **0-75** | 0/18/42 |
+
+Nenhum gol em 120 partidas, 132 sofridos, 0 vitórias. A rede está especializada na CPU do nível 1; no nível 5 ela não consegue nem finalizar. Resultados em `runs/dqn/medicao_novos_20261217.json` e `runs/dqn/medicao_lvl5_20261217.json`.
