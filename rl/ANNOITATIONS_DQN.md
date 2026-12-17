@@ -2477,3 +2477,25 @@ Ao contrário da 103-11 (que caía de +92 para +46), a força da v26 é quase to
 | novos (noops 31–60) | **0-75** | 0/18/42 |
 
 Nenhum gol em 120 partidas, 132 sofridos, 0 vitórias. A rede está especializada na CPU do nível 1; no nível 5 ela não consegue nem finalizar. Resultados em `runs/dqn/medicao_novos_20261217.json` e `runs/dqn/medicao_lvl5_20261217.json`.
+### v26 — últimas avaliações e resumo
+
+| partida | gols | saldo | V/E/D | chutes |
+|---|---|---|---|---|
+| 139800 | 138-16 | +122 | 48/11/1 | 150 |
+| 139900 | 132-12 | +120 | 49/11/0 | 159 |
+
+Resumo da v26 (partidas 127777–139921, nível 1): caiu de +58 para ~+30 nas primeiras ~1000 partidas, ficou nesse patamar até ~134000 e depois subiu até +104 a +134. Melhor: **147-13 (+134, 139700)**, que faz +106 em começos novos e 0-132 no nível 5.
+
+## v27 — CPU no nível 5 (qui 17/12, ~13h25)
+
+**Motivo:** a medição mostrou que o DQN sempre treinou contra a CPU no **nível 1**. A melhor rede (147-13 no nível 1) fez **0-132 em 120 partidas no nível 5**. Max decidiu ir direto para o nível 5, sem subida gradual ("ele aprenderá se chutar o suficiente para o gol").
+
+**Mudança:** `run_dqn.py`: novas constantes `ADVERSARIOS = ("argentina",)` e `NIVEL = 5`, passadas ao ISSEnv (`opponents=ADVERSARIOS, level=NIVEL`) no treino e na avaliação. Os estados de nível 5 da Argentina (`lvl5/argentina/bra_kickoff.state`, `arg_kickoff.state`, copiados do Lenovo) foram para `app/rl/games/iss_deluxe/states/lvl5/argentina/` no Pichau, dentro da imagem. Recompensas e taxa (2,5e-6) iguais às da v26.
+
+**Checkpoint:** o treino continua da rede atual (partida 139921, pesos inalterados). `melhor_aval` foi zerado (None), porque a régua da "nova melhor" recomeça no nível 5: a primeira avaliação vira a melhor e `rede_melhor.pt` passa a ser do nível 5.
+
+**Procedimento:** backup `snesrl/run_dqn_v26.py.bak`; rede salva como `rede_v26_final.pt` (139921, md5 17450b20…) e `rede_melhor_v26_fim.pt` (= 139700, md5 7ed4f902…; também em `rede_v26_139700.pt`). Teste: 1 partida aleatória no nível 5, informando nível 5 e adversário argentina, sem erro. O treino recomeçou com "checkpoint carregado"; as primeiras partidas de treino já são no nível 5 (ex.: 0-3, 0-1). MD5 run_dqn.py (Pichau) 6909ac29….
+
+**O que esperar:** queda forte no começo (a rede nem finaliza no nível 5). Acompanhar se volta a chutar e marcar. Critério inicial: em ~3000 partidas, a média das avaliações deve sair do negativo. Se o saldo ficar parado em torno de -60 por 60 jogos, avaliar com o Max (opções: subida gradual de nível, taxa maior).
+
+**Lenovo/repo:** a mudança no run_dqn.py foi aplicada ao arquivo do repo (que tem também o --minutos). Os estados lvl5 não estão no git (não versionados no repo).

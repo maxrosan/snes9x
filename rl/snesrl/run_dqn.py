@@ -157,6 +157,8 @@ N_PASSOS = 3                # n-step: o alvo soma as recompensas reais das proxi
                             # (6 desde a partida ~4930 da v9, para o valor do gol voltar mais rapido; era 3)
                             # a estimativa da rede. Era 10 (~2,7 s) da v4 a v6: nesse prazo o resultado dependia quase
                             # so da situacao e o efeito da acao tomada agora se perdia. 1 = DQN de um passo
+ADVERSARIOS = ("argentina",)  # v27: joga contra a CPU no nivel NIVEL (estados states/lvl<N>/argentina)
+NIVEL = 5                   # v27: nivel da CPU, 1 a 5. Ate a v26 era o nivel 1 (ISSEnv sem opponents)
 TAXA_APRENDIZADO = 2.5e-6 # v26: 5e-6 -> 2,5e-6, recomecando da rede 115500 (103-11). v25: 1e-5 -> 5e-6, recomecando da rede 104500 (74-22). v14 (partida 13300): 1e-5 a partir da rede da 11700; era 3e-5 (v8b a v13) e 1e-4 ate a 5248
 # Epsilon fixo: 0,3 por pedido do Max (desde a partida 282 da v2) ate a ~905 da v7; 0,05 desde entao. So mudar quando ele mandar
 EPSILON_INICIO, EPSILON_FIM = 0.05, 0.05   # fixo; 0,3 ate a partida ~905 (2026-12-05), 0,05 a pedido do Max
@@ -558,9 +560,10 @@ def main():
     if a.tela:
         import pygame
         env = ISSEnv(obs_type="pixels+ram", render_mode="rgb_array", reward=RECOMPENSA, action_mode="single",
-                     episode_seconds=segundos)
+                     episode_seconds=segundos, opponents=ADVERSARIOS, level=NIVEL)
     else:
-        env = ISSEnv(obs_type="pixels+ram", reward=RECOMPENSA, action_mode="single", episode_seconds=segundos)
+        env = ISSEnv(obs_type="pixels+ram", reward=RECOMPENSA, action_mode="single", episode_seconds=segundos,
+                     opponents=ADVERSARIOS, level=NIVEL)
 
     rede, alvo, ema = build_NN(), build_NN(), build_NN()
     otimizador = torch.optim.Adam(rede.parameters(), lr=TAXA_APRENDIZADO)
