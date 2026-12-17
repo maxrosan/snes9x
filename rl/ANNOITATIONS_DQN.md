@@ -2546,3 +2546,22 @@ Ainda sem gols no nível 5 (~1300 partidas). Os chutes apareceram a partir da 14
 
 **Critério (~143000):** não vai ser atingido; a média segue perto de -48. Levado ao Max: esperar mais (os chutes estão subindo), subida gradual de nível, ou taxa maior. Nada aplicado.
 **Decisão (qui 17/12, 18h17):** o Max deixou a escolha comigo ("faça o que for melhor"). Escolhi esperar, sem mudar nada, porque os chutes subindo são o primeiro sinal de aprendizado no nível 5. Novo critério: se até ~145000 não sair gol nas avaliações, passar para a subida gradual de nível (2 → 3 → 5), avisando o Max antes de aplicar.
+### v27 — avaliações 142600–143800 (qui 17/12, 19h45)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 142600 | 0-41 | 0/29/31 | 11 | 11,2% |
+| 142700 | 0-46 | 0/25/35 | 19 | 14,5% |
+| 142800 | 0-42 | 0/26/34 | 9 | 14,7% |
+| 142900 | 0-36 | 0/30/30 | 14 | 13,1% |
+| 143000 | 0-51 | 0/22/38 | 19 | 14,1% |
+| 143100 | 0-43 | 0/27/33 | 16 | 13,3% |
+| 143200 | 0-49 | 0/21/39 | 17 | 12,6% |
+| 143300 | 0-59 | 0/20/40 | 21 | 14,5% |
+| 143400 | 0-49 | 0/22/38 | 20 | 14,6% |
+| 143500 | 0-36 | 0/28/32 | 23 | 14,7% |
+| 143600 | 0-31 | 0/33/27 | 16 | 12,5% |
+| 143700 | 0-50 | 0/20/40 | 19 | 15,0% |
+| 143800 | 0-48 | 0/26/34 | 17 | 15,7% |
+
+Ainda 0 gols nas avaliações. Os chutes seguem subindo: média ~17 por avaliação (antes ~5–9). Gols sofridos médios ~45 (antes ~48). Posse 11–16%. Treino (últimas 500 partidas): 0-393, 90 chutes. Container sem erro. Vídeos de 5 partidas (rede 142973): 0x0, 0x2, 0x1, 0x2, 0x0. Segue a decisão de esperar até ~145000.
