@@ -2586,3 +2586,20 @@ Ainda 0 gols nas avaliações. Os chutes seguem subindo: média ~17 por avaliaç
 
 **Critério de 145000 atingido (sem gol).** Pelo combinado, proposta ao Max antes de aplicar: subida gradual (nível 3 com Argentina, estados lvl3/argentina já existem no Lenovo; subir para 4 e 5 quando a média ficar positiva). Alternativa anotada: os estados `ataque/lvl5` (posições de ataque perto/longe do gol no nível 5) poderiam treinar a finalização direto no nível 5, mas exigem mudança no código. Treino segue no nível 5 até a resposta.
 **Decisão do Max (qui 17/12, 22h08):** não baixar o nível; continuar esperando no nível 5. O que ele quer ver subir: chutes e posse de bola. Avaliação 145100: 0-31, 22 chutes, posse 14,0%. Vídeos (rede 145189): 0x1, 0x1, 0x0, 0x1, 0x0.
+### v27 — avaliações 145200–146200 (qui 17/12, 23h48)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 145200 | 0-45 | 0/26/34 | 26 | 13,5% |
+| 145300 | 0-42 | 0/27/33 | 18 | 14,0% |
+| 145400 | 0-51 | 0/17/43 | 26 | 11,8% |
+| 145500 | 0-40 | 0/27/33 | 20 | 14,6% |
+| 145600 | 0-54 | 0/23/37 | 17 | 13,5% |
+| 145700 | 0-36 | 0/32/28 | 19 | 11,7% |
+| 145800 | 0-43 | 0/29/31 | 24 | 11,8% |
+| 145900 | 0-54 | 0/18/42 | 31 | 13,6% |
+| 146000 | 0-44 | 0/24/36 | 21 | 12,6% |
+| 146100 | 0-46 | 0/24/36 | 27 | 13,9% |
+| 146200 | 0-35 | 0/32/28 | 24 | 13,0% |
+
+Chutes continuam subindo: média ~23 por avaliação (antes ~20; recorde 31 na 145900). Posse parada: média ~13% (antes ~14%). Gols sofridos médios ~44 (bloco anterior ~41). Ainda 0 gols. Treino (últimas 500): 0-323, 112 chutes, posse média 11,7%. Container sem erro. Segue no nível 5, sem mudanças (decisão do Max).
