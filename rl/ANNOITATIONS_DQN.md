@@ -2768,3 +2768,21 @@ Chutes subiram: média ~27 (antes ~24), todas as avaliações com 22 ou mais. Po
 | 157300 | 0-31 | 0/31/29 | 23 | 15,3% |
 
 Mais dois gols em avaliações (156400 e 156900; agora 5 no nível 5). Chutes: média ~28 (antes ~27; pico 35 na 156600). Posse: média ~14,5% (antes ~14,0%), 11 de 12 acima de 14%. Gols sofridos ~36 (estável). Treino (últimas 500): 0-338, 148 chutes, posse 13,7% (antes 13,2%). Container sem erro. Segue no nível 5, sem mudanças.
+### v27 — avaliações 157400–158500 (sex 18/12, 20h10)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 157400 | 0-29 | 0/34/26 | 22 | 14,8% |
+| 157500 | 0-37 | 0/27/33 | 25 | 15,3% |
+| 157600 | 0-41 | 0/27/33 | 28 | 14,1% |
+| 157700 | 0-40 | 0/26/34 | 18 | 13,1% |
+| 157800 | 0-33 | 0/31/29 | 23 | 16,0% |
+| 157900 | 0-41 | 0/24/36 | 20 | 14,4% |
+| 158000 | 0-34 | 0/30/30 | 21 | 14,0% |
+| 158100 | 0-28 | 0/34/26 | 14 | 13,3% |
+| 158200 | 0-34 | 0/31/29 | 21 | 13,1% |
+| 158300 | 0-30 | 0/32/28 | 30 | 15,0% |
+| 158400 | 0-44 | 0/22/38 | 28 | 13,9% |
+| 158500 | 0-39 | 0/31/29 | 28 | 15,1% |
+
+Chutes recuaram: média ~23 (antes ~28). Posse estável em patamar mais alto: média ~14,3% (antes ~14,5%), com 16,0% na 157800 (maior do nível 5). Gols sofridos ~36 (estável). Sem gols neste bloco. Treino (últimas 500): 0-335, 137 chutes, posse 12,9%. Container sem erro. Segue no nível 5, sem mudanças.
