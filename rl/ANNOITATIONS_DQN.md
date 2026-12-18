@@ -2565,3 +2565,23 @@ Ainda sem gols no nível 5 (~1300 partidas). Os chutes apareceram a partir da 14
 | 143800 | 0-48 | 0/26/34 | 17 | 15,7% |
 
 Ainda 0 gols nas avaliações. Os chutes seguem subindo: média ~17 por avaliação (antes ~5–9). Gols sofridos médios ~45 (antes ~48). Posse 11–16%. Treino (últimas 500 partidas): 0-393, 90 chutes. Container sem erro. Vídeos de 5 partidas (rede 142973): 0x0, 0x2, 0x1, 0x2, 0x0. Segue a decisão de esperar até ~145000.
+### v27 — avaliações 143900–145000 e critério de 145000 (qui 17/12, 21h47)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 143900 | 0-43 | 0/27/33 | 12 | 14,2% |
+| 144000 | 0-43 | 0/30/30 | 18 | 14,4% |
+| 144100 | 0-46 | 0/24/36 | 27 | 15,6% |
+| 144200 | 0-50 | 0/24/36 | 28 | 15,0% |
+| 144300 | 0-38 | 0/29/31 | 14 | 14,0% |
+| 144400 | 0-39 | 0/32/28 | 25 | 12,8% |
+| 144500 | 0-37 | 0/27/33 | 23 | 13,0% |
+| 144600 | 0-45 | 0/24/36 | 21 | 13,2% |
+| 144700 | 0-41 | 0/31/29 | 23 | 13,9% |
+| 144800 | 0-44 | 0/29/31 | 17 | 14,0% |
+| 144900 | 0-33 | 0/33/27 | 10 | 17,3% |
+| 145000 | 0-32 | 0/33/27 | 20 | 14,0% |
+
+~5000 partidas no nível 5: 0 gols nas avaliações. Defesa melhorando de forma contínua (sofridos médios por bloco: ~51 → ~48 → ~45 → ~41). Chutes ~20 por avaliação, mas nenhum vira gol (o goleiro do nível 5 defende tudo). Treino (últimas 500): 0-373, 95 chutes. Container sem erro.
+
+**Critério de 145000 atingido (sem gol).** Pelo combinado, proposta ao Max antes de aplicar: subida gradual (nível 3 com Argentina, estados lvl3/argentina já existem no Lenovo; subir para 4 e 5 quando a média ficar positiva). Alternativa anotada: os estados `ataque/lvl5` (posições de ataque perto/longe do gol no nível 5) poderiam treinar a finalização direto no nível 5, mas exigem mudança no código. Treino segue no nível 5 até a resposta.
