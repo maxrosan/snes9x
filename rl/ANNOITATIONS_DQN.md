@@ -2658,3 +2658,21 @@ Chutes seguem subindo: média ~27 por avaliação (antes ~23; recorde 36 na 1468
 | 149900 | 0-29 | 0/36/24 | 12 | 14,1% |
 
 Mais dois gols em avaliações (149500 e 149700; agora 3 no nível 5). Posse estável: média ~13,8% (antes ~14,1%). Chutes caíram de novo: média ~19 (antes ~23, pico ~27). Gols sofridos estáveis: média ~39. Treino (últimas 500): 0-343, 114 chutes, posse média 13,1% (antes 12,7%). Container sem erro. Segue no nível 5, sem mudanças.
+### v27 — avaliações 150000–151100 (sex 18/12, 7h56)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 150000 | 0-39 | 0/29/31 | 19 | 12,7% |
+| 150100 | 0-43 | 0/24/36 | 18 | 13,1% |
+| 150200 | 0-38 | 0/28/32 | 20 | 12,0% |
+| 150300 | 0-37 | 0/29/31 | 25 | 13,1% |
+| 150400 | 0-31 | 0/38/22 | 19 | 13,4% |
+| 150500 | 0-20 | 0/43/17 | 18 | 11,8% |
+| 150600 | 0-35 | 0/27/33 | 27 | 14,4% |
+| 150700 | 0-43 | 0/24/36 | 27 | 11,4% |
+| 150800 | 0-41 | 0/27/33 | 29 | 14,0% |
+| 150900 | 0-35 | 0/30/30 | 36 | 12,5% |
+| 151000 | 0-32 | 0/33/27 | 27 | 12,9% |
+| 151100 | 0-35 | 0/30/30 | 26 | 13,7% |
+
+Nova melhor no nível 5: 150500 (0-20, 43 empates) — saldo negativo, então não copiei como rede_v27_*. Chutes voltaram a subir: média ~24 (antes ~19), 26–36 nas últimas seis. Posse parada: média ~12,9% (antes ~13,8%). Gols sofridos caíram: média ~36 (antes ~39). Sem gol neste bloco. Treino (últimas 500): 2-329, 150 chutes (recorde), posse média 12,3%. Container sem erro. Segue no nível 5, sem mudanças.
