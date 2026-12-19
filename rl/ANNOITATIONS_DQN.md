@@ -2935,3 +2935,22 @@ Mais dois gols (167700 e 168400; agora 11 no nível 5). Chutes subiram: média ~
 | 169800 | 0-38 | 0/25/35 | 23 | 16,2% |
 
 Mais um gol (169500; agora 12 no nível 5). Chutes: média ~26 (antes ~30; 41 na 168700). Posse subiu de novo: média ~15,8% (antes ~15,6%), o maior patamar do nível 5, 10 de 12 acima de 15%. Gols sofridos caíram: ~36 (antes ~39). Treino (últimas 500): 0-345, 127 chutes, posse 14,5% (recorde no treino). Container sem erro (2 dias). Segue no nível 5, sem mudanças.
+### v27 — avaliações 169900–171100 (sáb 19/12, 16h56)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 169900 | 0-38 | 0/28/32 | 22 | 17,1% |
+| 170000 | 0-34 | 0/30/30 | 25 | 15,7% |
+| 170100 | 0-45 | 0/24/36 | 25 | 16,7% |
+| 170200 | 0-28 | 0/33/27 | 21 | 15,5% |
+| 170300 | 0-41 | 0/28/32 | 20 | 16,2% |
+| 170400 | 0-45 | 0/23/37 | 24 | 16,5% |
+| 170500 | 0-33 | 0/34/26 | 16 | 16,7% |
+| 170600 | 0-42 | 0/26/34 | 22 | 15,7% |
+| 170700 | 0-32 | 0/31/29 | 24 | 15,9% |
+| 170800 | 0-42 | 0/25/35 | 29 | 16,3% |
+| 170900 | 0-39 | 0/25/35 | 26 | 14,8% |
+| 171000 | 0-31 | 0/30/30 | 23 | 15,6% |
+| 171100 | 0-35 | 0/28/32 | 32 | 15,6% |
+
+Posse subiu de novo: média ~16,0% (antes ~15,8%), o maior patamar do nível 5; 12 de 13 avaliações acima de 15%. Chutes caíram: média ~24 (antes ~26). Gols sofridos ~37 (antes ~36). Sem gols neste bloco. Treino (últimas 500): 2-365, 136 chutes, posse 14,1%. Container sem erro (2 dias). Segue no nível 5, sem mudanças.
