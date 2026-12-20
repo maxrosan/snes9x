@@ -3087,3 +3087,39 @@ Resumo (90 avaliações; checagens atrasadas porque o Lenovo ficou fora a noite 
 | 182600 | 0-30 | 0/32/28 | 29 | 17,6% |
 
 Esfriou depois do salto: 1 gol e 1 vitória (181400) em 13 avaliações (antes 17 gols e 8 vitórias em 30). Chutes subiram: média ~24,5 (antes ~23,4). Posse: média ~16,5% (antes ~16,9%), ainda no patamar alto. Gols sofridos ~32,5 (antes ~30); empates ~31. Treino (últimas 500): 1-341, 115 chutes, posse 14,9%. Total no nível 5: 37 gols e 14 vitórias. Container sem erro. Segue no nível 5, sem mudanças.
+### v27 — avaliações 182700–183800 (dom 20/12, 13h51)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 182700 | 0-34 | 0/28/32 | 28 | 14,9% |
+| 182800 | 0-22 | 0/39/21 | 16 | 16,8% |
+| 182900 | 0-32 | 0/31/29 | 27 | 16,5% |
+| 183000 | 0-34 | 0/29/31 | 23 | 16,3% |
+| 183100 | 0-22 | 0/40/20 | 8 | 17,1% |
+| 183200 | 0-31 | 0/32/28 | 22 | 15,7% |
+| 183300 | 0-28 | 0/36/24 | 14 | 16,0% |
+| 183400 | 0-22 | 0/39/21 | 13 | 15,5% |
+| 183500 | 0-39 | 0/27/33 | 24 | 17,2% |
+| 183600 | 0-31 | 0/33/27 | 20 | 15,7% |
+| 183700 | 0-23 | 0/38/22 | 12 | 15,5% |
+| 183800 | 0-22 | 0/40/20 | 11 | 15,6% |
+
+Virou para a defesa: 0 gols e 0 vitórias, mas gols sofridos caíram para ~28 (menor média do nível 5; antes ~32,5) e empates subiram para ~34 (40 na 183100 e 183800). Chutes caíram bastante: média ~18 (antes ~24,5), com várias avaliações entre 8 e 14. Posse: ~16,1% (antes ~16,5%). Treino (últimas 500): 0-294, 99 chutes, posse 13,8%. Container sem erro (3 dias). Segue no nível 5, sem mudanças.
+### v27 — avaliações 183900–185000 (dom 20/12, 15h53)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 183900 | 0-28 | 0/34/26 | 22 | 14,5% |
+| 184000 | 0-35 | 0/25/35 | 22 | 15,7% |
+| 184100 | **1-42** | 0/26/34 | 23 | 15,0% |
+| 184200 | 0-33 | 0/30/30 | 21 | 15,7% |
+| 184300 | 0-40 | 0/26/34 | 20 | 17,7% |
+| 184400 | 0-39 | 0/29/31 | 24 | 18,6% |
+| 184500 | 0-32 | 0/32/28 | 20 | 17,8% |
+| 184600 | 0-33 | 0/30/30 | 26 | 16,8% |
+| 184700 | 0-42 | 0/25/35 | 24 | 16,4% |
+| 184800 | 0-24 | 0/36/24 | 20 | 17,0% |
+| 184900 | 0-27 | 0/36/24 | 20 | 16,2% |
+| 185000 | **1-27** | **1**/32/27 | 21 | 16,5% |
+
+Chutes voltaram a subir: média ~22 (antes ~18), todas as avaliações com 20 ou mais. Posse subiu: média ~16,5% (antes ~16,1%), com 18,6% na 184400. Gols: 2 (184100 e 185000) e 1 vitória (185000). Gols sofridos voltaram a ~33,5 (antes ~28); empates ~30. Total no nível 5: 39 gols e 15 vitórias. Treino (últimas 500): 0-336, 134 chutes, posse 14,5%. Container sem erro (3 dias). Segue no nível 5, sem mudanças.
