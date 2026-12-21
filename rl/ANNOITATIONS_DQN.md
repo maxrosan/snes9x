@@ -3306,3 +3306,22 @@ Posse subiu de novo: média ~17,5% (antes ~17,0%), todas as avaliações acima d
 | 197300 | 0-39 | 0/27/33 | 32 | 16,9% |
 
 Posse subiu de novo: média ~17,8% (antes ~17,5%), 19,5% na 196400 e 19,4% na 196900. Chutes subiram: média ~28,6 (antes ~27), 35 na 196400. 2 gols e 1 vitória (196400). Gols sofridos caíram: ~30 (antes ~32,6); 196300 com 42 empates. Total no nível 5: 61 gols e 27 vitórias. Treino (últimas 500): 1-316, 140 chutes, posse 14,9%. Container sem erro (3 dias). Segue no nível 5, sem mudanças.
+### v27 — avaliações 197400–198600 (seg 21/12, 14h11)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 197400 | 0-25 | 0/38/22 | 24 | 16,9% |
+| 197500 | 0-27 | 0/35/25 | 29 | 14,8% |
+| 197600 | **1-29** | **1**/33/26 | 28 | 15,5% |
+| 197700 | 0-36 | 0/29/31 | 32 | 17,2% |
+| 197800 | 0-40 | 0/28/32 | 31 | 15,8% |
+| 197900 | 0-34 | 0/28/32 | 37 | 17,8% |
+| 198000 | 0-31 | 0/32/28 | 35 | 15,6% |
+| 198100 | 0-32 | 0/30/30 | 37 | 15,6% |
+| 198200 | 0-31 | 0/32/28 | 35 | 16,5% |
+| 198300 | 0-29 | 0/35/25 | 27 | 17,7% |
+| 198400 | 0-29 | 0/33/27 | 25 | 15,4% |
+| 198500 | 0-25 | 0/38/22 | 25 | 16,7% |
+| 198600 | 0-27 | 0/37/23 | 30 | 19,9% |
+
+Chutes no maior patamar do nível 5: média ~30 (antes ~28,6), com 37, 35, 37 e 35 em sequência (197900–198200). Posse caiu um pouco: média ~16,6% (antes ~17,8%), mas 19,9% na 198600. 1 gol e 1 vitória (197600). Gols sofridos ~30 (estável). Total no nível 5: 62 gols e 28 vitórias. Treino (últimas 500): 0-289, 135 chutes, posse 15,0%. Container sem erro (4 dias). Segue no nível 5, sem mudanças.
