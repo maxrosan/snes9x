@@ -3343,3 +3343,181 @@ Chutes no maior patamar do nível 5: média ~30 (antes ~28,6), com 37, 35, 37 e 
 | 199800 | 0-27 | 0/34/26 | 30 | 18,5% |
 
 Posse subiu: média ~17,9% (antes ~16,6%), 11 de 12 acima de 17%. Chutes altos: média ~30 (estável), 44 na 198900 (igualou o recorde). 1 gol e 1 vitória (198700). Gols sofridos ~31,6. Total no nível 5: 63 gols e 29 vitórias. Treino (últimas 500): 0-309, **168 chutes** (recorde no treino), posse 15,7% (recorde no treino). Container sem erro (4 dias). Segue no nível 5, sem mudanças.
+### v27 — avaliações 199900–201000 (seg 21/12, 18h15)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 199900 | **1-29** | **1**/31/28 | 26 | 16,5% |
+| 200000 | **1-24** | 0/39/21 | 23 | 17,4% |
+| 200100 | **1-32** | 0/34/26 | 33 | 17,6% |
+| 200200 | 0-28 | 0/39/21 | 21 | 17,8% |
+| 200300 | 0-27 | 0/36/24 | 30 | 16,5% |
+| 200400 | 0-32 | 0/34/26 | 29 | 16,7% |
+| 200500 | 0-28 | 0/36/24 | 33 | 17,4% |
+| 200600 | 0-29 | 0/33/27 | 32 | 16,3% |
+| 200700 | 0-28 | 0/34/26 | 30 | 19,5% |
+| 200800 | **1-26** | 0/37/23 | 33 | 17,4% |
+| 200900 | 0-21 | 0/42/18 | 28 | 15,7% |
+| 201000 | 0-27 | 0/36/24 | 28 | 16,1% |
+
+Defesa no melhor patamar do nível 5: gols sofridos ~27,6 (antes ~31,6), empates ~36 (antes ~31); 200900 com 0-21, 42 empates e só 18 derrotas. 4 gols e 1 vitória (199900; gols também na 200000, 200100 e 200800). Chutes: média ~29 (antes ~30), estáveis. Posse: média ~17,1% (antes ~17,9%), com 19,5% na 200700. Total no nível 5: 67 gols e 30 vitórias. Treino (últimas 500): 0-290, 134 chutes, posse 14,6%. Container sem erro (4 dias). Segue no nível 5, sem mudanças.
+### v27 — avaliações 201100–202300 (seg 21/12, 20h17)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 201100 | 0-28 | 0/33/27 | 29 | 16,0% |
+| 201200 | 0-28 | 0/34/26 | 31 | 16,5% |
+| 201300 | 0-32 | 0/34/26 | 29 | 17,7% |
+| 201400 | 0-22 | 0/40/20 | 28 | 16,4% |
+| 201500 | 0-25 | 0/37/23 | 31 | 17,9% |
+| 201600 | 0-30 | 0/34/26 | 31 | 16,1% |
+| 201700 | 0-30 | 0/33/27 | 31 | 16,3% |
+| 201800 | **2-28** | **1**/35/24 | 32 | 18,1% |
+| 201900 | 0-35 | 0/28/32 | 41 | 16,3% |
+| 202000 | 0-26 | 0/35/25 | 28 | 17,5% |
+| 202100 | 0-29 | 0/32/28 | 33 | 15,8% |
+| 202200 | 0-31 | 0/30/30 | 28 | 16,3% |
+| 202300 | 0-39 | 0/24/36 | 44 | 18,2% |
+
+**Chutes no maior patamar do nível 5: média ~32** (antes ~29), todas as avaliações com 28 ou mais, 41 na 201900 e 44 na 202300 (igualou o recorde). Posse: média ~16,9% (antes ~17,1%), estável. 2 gols e 1 vitória (201800). Gols sofridos ~29,5; empates ~33. Total no nível 5: 69 gols e 31 vitórias. Treino (últimas 500): 1-301, 159 chutes, posse 15,2%. Container sem erro (4 dias). Lenovo fora: push pendente desde 199900. Segue no nível 5, sem mudanças.
+### v27 — avaliações 202400–203500 (seg 21/12, 22h23)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 202400 | 0-32 | 0/34/26 | 35 | 17,9% |
+| 202500 | 0-24 | 0/37/23 | 29 | 16,7% |
+| 202600 | 0-23 | 0/39/21 | 28 | 16,8% |
+| 202700 | 0-37 | 0/28/32 | 33 | 16,5% |
+| 202800 | 0-31 | 0/32/28 | 32 | 18,0% |
+| 202900 | 0-27 | 0/34/26 | 35 | 17,5% |
+| 203000 | 0-32 | 0/32/28 | 37 | 16,2% |
+| 203100 | 0-26 | 0/36/24 | 32 | 18,3% |
+| 203200 | 0-27 | 0/33/27 | 29 | 17,4% |
+| 203300 | 0-33 | 0/31/29 | 32 | 17,9% |
+| 203400 | 0-28 | 0/32/28 | 30 | 17,4% |
+| 203500 | 0-29 | 0/35/25 | 30 | 17,3% |
+
+Chutes altos: média ~32 (estável no maior patamar), todas com 28 ou mais. Posse subiu: média ~17,3% (antes ~16,9%). Sem gols neste bloco. Gols sofridos ~29. Total no nível 5: 69 gols e 31 vitórias. O túnel de acesso ao Pichau caiu ~22h17 (o treino continuou normalmente); o Max reiniciou o rd-tunnel. Container sem erro (4 dias). Segue no nível 5, sem mudanças.
+
+### v27 — avaliações 203600–204700 (ter 22/12, 0h20)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 203600 | **1-28** | **1**/34/25 | 29 | 15,6% |
+| 203700 | 0-33 | 0/30/30 | 31 | 16,1% |
+| 203800 | 0-30 | 0/32/28 | 31 | 17,7% |
+| 203900 | 0-30 | 0/36/24 | 32 | 17,4% |
+| 204000 | 0-30 | 0/33/27 | 33 | 17,2% |
+| 204100 | 0-34 | 0/29/31 | 35 | 16,5% |
+| 204200 | 0-31 | 0/30/30 | 38 | 17,0% |
+| 204300 | 0-34 | 0/28/32 | 38 | 17,8% |
+| 204400 | **1-24** | **1**/37/22 | 31 | 18,6% |
+| 204500 | 0-32 | 0/34/26 | 37 | 18,7% |
+| 204600 | 0-25 | 0/38/22 | 26 | 19,3% |
+| 204700 | 0-41 | 0/28/32 | 38 | 17,1% |
+
+**Chutes no maior patamar do nível 5: média ~33** (antes ~32), 35–38 em seis avaliações. Posse subiu: média ~17,4% (antes ~17,3%), 19,3% na 204600. 2 gols e 2 vitórias (203600 e 204400). Gols sofridos ~31. Total no nível 5: 71 gols e 33 vitórias. Treino (últimas 500): 1-295, **189 chutes** (recorde no treino), posse 15,5%. Container sem erro (4 dias). Lenovo fora: push pendente desde 199900. Segue no nível 5, sem mudanças.
+### v27 — avaliações 204800–205900 (ter 22/12, 2h21)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 204800 | 0-25 | 0/36/24 | 30 | 17,9% |
+| 204900 | **1-31** | **1**/30/29 | 30 | 16,6% |
+| 205000 | 0-46 | 0/19/41 | 36 | 18,3% |
+| 205100 | 0-36 | 0/28/32 | 36 | 14,8% |
+| 205200 | 0-30 | 0/35/25 | 28 | 15,8% |
+| 205300 | 0-29 | 0/33/27 | 33 | 13,9% |
+| 205400 | 0-32 | 0/32/28 | 33 | 16,0% |
+| 205500 | 0-19 | 0/42/18 | 22 | 14,6% |
+| 205600 | 0-36 | 0/30/30 | 32 | 17,6% |
+| 205700 | 0-32 | 0/29/31 | 35 | 18,6% |
+| 205800 | 0-24 | 0/38/22 | 24 | 15,5% |
+| 205900 | 0-28 | 0/34/26 | 23 | 16,0% |
+
+Chutes recuaram: média ~30 (antes ~33), ainda altos. Posse caiu: média ~16,3% (antes ~17,4%). 1 gol e 1 vitória (204900). Gols sofridos ~31; 205500 com 0-19, 42 empates (menos gols sofridos numa avaliação no nível 5; não virou nova melhor porque 1-20 tem o mesmo saldo e mais gols). Total no nível 5: 72 gols e 34 vitórias. Treino (últimas 500): 0-292, 165 chutes, posse 14,7%. Container sem erro (4 dias). Lenovo fora: push pendente desde 199900. Segue no nível 5, sem mudanças.
+### v27 — avaliações 206000–207200 (ter 22/12, 4h23)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 206000 | 0-28 | 0/39/21 | 23 | 16,7% |
+| 206100 | 0-32 | 0/31/29 | 39 | 16,5% |
+| 206200 | 0-25 | 0/37/23 | 30 | 17,6% |
+| 206300 | 0-36 | 0/26/34 | 37 | 18,7% |
+| 206400 | 0-30 | 0/33/27 | 30 | 16,3% |
+| 206500 | 0-33 | 0/30/30 | 33 | 18,6% |
+| 206600 | 0-30 | 0/32/28 | 30 | 16,9% |
+| 206700 | 0-28 | 0/35/25 | 25 | 17,0% |
+| 206800 | **1-39** | 0/26/34 | 34 | 16,5% |
+| 206900 | **1-39** | **1**/27/32 | 36 | 19,1% |
+| 207000 | 0-34 | 0/29/31 | 32 | 16,8% |
+| 207100 | **1-43** | **1**/25/34 | 45 | 17,1% |
+| 207200 | 0-31 | 0/31/29 | 29 | 17,7% |
+
+Chutes voltaram a subir: média ~32,5 (antes ~30), **recorde de 45 chutes na 207100** (antes 44). Posse subiu: média ~17,3% (antes ~16,3%), 19,1% na 206900. 3 gols e 2 vitórias (206900 e 207100; gol também na 206800). Gols sofridos ~33 (antes ~31). Total no nível 5: 75 gols e 36 vitórias. Treino (últimas 500): 1-294, 138 chutes, posse 13,7%. Container sem erro (4 dias). Lenovo fora: push pendente desde 199900. Segue no nível 5, sem mudanças.
+### v27 — avaliações 207300–209600 (ter 22/12, 8h27)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 207300 | 0-23 | 0/39/21 | 23 | 14,4% |
+| 207400 | **4-34** | **1**/30/29 | 39 | 16,7% |
+| 207500 | 0-30 | 0/32/28 | 29 | 17,7% |
+| 207600 | **2-26** | **2**/33/25 | 31 | 19,1% |
+| 207700 | **1-24** | **1**/38/21 | 26 | 19,1% |
+| 207800 | **1-24** | **1**/36/23 | 24 | 14,9% |
+| 207900 | **1-28** | **1**/34/25 | 31 | 17,6% |
+| 208000 | **1-25** | **1**/35/24 | 29 | 18,1% |
+| 208100 | **1-29** | **1**/32/27 | 33 | 17,2% |
+| 208200 | **1-37** | **1**/26/33 | 35 | 18,5% |
+| 208300 | **1-38** | **1**/25/34 | 31 | 19,3% |
+| 208400 | 0-34 | 0/28/32 | 32 | 16,7% |
+| 208500 | **1-38** | 0/25/35 | 41 | 18,2% |
+| 208600 | **1-38** | 0/29/31 | 36 | 19,4% |
+| 208700 | **1-34** | 0/31/29 | 35 | 16,9% |
+| 208800 | **1-35** | **1**/28/31 | 33 | 16,8% |
+| 208900 | 0-30 | 0/35/25 | 30 | 17,2% |
+| 209000 | **1-41** | 0/25/35 | 37 | 17,2% |
+| 209100 | 0-39 | 0/26/34 | 41 | 17,5% |
+| 209200 | **1-34** | 0/30/30 | 42 | 16,8% |
+| 209300 | **1-26** | **1**/34/25 | 28 | 17,7% |
+| 209400 | **1-29** | **1**/32/27 | 24 | 16,3% |
+| 209500 | 0-35 | 0/26/34 | 38 | 17,8% |
+| 209600 | 0-28 | 0/36/24 | 32 | 16,5% |
+
+**Salto de gols:** 21 gols e 13 vitórias em 24 avaliações (antes 3 gols e 2 vitórias em 13). Gol em 18 das 24; 11 seguidas com gol de 207600 a 208300. **Recorde de 4 gols numa avaliação (207400)**. Chutes: média ~32,5 (estáveis no maior patamar), 41–42 em três avaliações. Posse: média ~17,4% (estável), 19,4% na 208600. Gols sofridos ~31,6. Total no nível 5: 96 gols e 49 vitórias. Treino (últimas 500): 1-278, 139 chutes, posse 14,3%. O Pichau ficou sem acesso de ~6h25 até ~8h27 (túnel); o treino não parou. Container sem erro (4 dias). Lenovo fora: push pendente desde 199900. Segue no nível 5, sem mudanças.
+### v27 — avaliações 209700–210900 (ter 22/12, 10h28)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 209700 | **1-16** | **1**/44/15 | 24 | 17,9% |
+| 209800 | **1-29** | **1**/33/26 | 27 | 18,7% |
+| 209900 | 0-19 | 0/43/17 | 26 | 20,0% |
+| 210000 | 0-20 | 0/40/20 | 27 | 17,2% |
+| 210100 | 0-27 | 0/34/26 | 36 | 18,3% |
+| 210200 | 0-30 | 0/35/25 | 30 | 17,7% |
+| 210300 | 0-23 | 0/39/21 | 30 | 17,1% |
+| 210400 | **2-27** | **2**/32/26 | 32 | 18,5% |
+| 210500 | 0-27 | 0/35/25 | 31 | 18,2% |
+| 210600 | 0-33 | 0/32/28 | 34 | 17,3% |
+| 210700 | 0-25 | 0/36/24 | 24 | 16,6% |
+| 210800 | 0-27 | 0/37/23 | 32 | 17,2% |
+| 210900 | 0-32 | 0/28/32 | 35 | 16,5% |
+
+**Nova melhor do nível 5: 209700 (1-16, V/E/D 1/44/15)** — saldo -15, ainda negativo, então não copiei como rede_v27_*; está em rede_melhor.pt. Defesa no melhor patamar: gols sofridos ~25,8 (antes ~31,6), empates ~36. Posse subiu: média ~17,8% (antes ~17,4%), 20,0% na 209900. Chutes: média ~30 (antes ~32,5). 4 gols e 4 vitórias (209700, 209800, 210400 com 2). Total no nível 5: 100 gols e 53 vitórias. Treino (últimas 500): 0-275, 147 chutes, posse 14,7%. Vídeos de 3 partidas (rede 210279): 0x0, 0x1, 0x0. Container sem erro (4 dias). Lenovo fora: push pendente desde 199900. Segue no nível 5, sem mudanças.
+### v27 — avaliações 211000–212100 (ter 22/12, 12h29)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 211000 | 0-31 | 0/34/26 | 29 | 18,3% |
+| 211100 | 0-35 | 0/28/32 | 32 | 16,9% |
+| 211200 | **1-22** | **1**/39/20 | 28 | 15,7% |
+| 211300 | **1-27** | **1**/36/23 | 28 | 14,6% |
+| 211400 | **1-34** | 0/30/30 | 36 | 16,4% |
+| 211500 | **1-30** | **1**/29/30 | 26 | 15,5% |
+| 211600 | 0-35 | 0/31/29 | 30 | 17,5% |
+| 211700 | **1-34** | 0/33/27 | 34 | 18,5% |
+| 211800 | 0-36 | 0/27/33 | 39 | 17,0% |
+| 211900 | **1-33** | **1**/28/31 | 35 | 18,7% |
+| 212000 | **1-25** | 0/38/22 | 32 | 17,3% |
+| 212100 | **1-31** | **1**/28/31 | 31 | 18,1% |
+
+8 gols e 5 vitórias em 12 avaliações (gol em 8 delas). Chutes subiram: média ~32 (antes ~30), 39 na 211800. Posse: média ~17,0% (antes ~17,8%). Gols sofridos voltaram a ~31 (antes ~25,8). Total no nível 5: 108 gols e 58 vitórias. Treino (últimas 500): 5-304, 167 chutes, posse 15,4%. Container sem erro (4 dias). Segue no nível 5, sem mudanças.
