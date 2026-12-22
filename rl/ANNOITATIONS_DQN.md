@@ -3557,3 +3557,22 @@ Chutes voltaram a subir: média ~32,5 (antes ~30), **recorde de 45 chutes na 207
 | 214500 | **1-27** | 0/36/24 | 26 | 18,1% |
 
 8 gols e 5 vitórias em 12 avaliações (gol em 8). Defesa no melhor patamar: gols sofridos ~25,8 (antes ~29), empates ~36; 213500 com 1-17 e 44 empates, 214300 com 0-16 (menos gols sofridos numa avaliação no nível 5). Chutes caíram: média ~27 (antes ~30). Posse: média ~16,7% (estável). Total no nível 5: 131 gols e 72 vitórias. Treino (últimas 500): 1-306, 148 chutes, posse 14,9%. Container sem erro (5 dias). Segue no nível 5, sem mudanças.
+### v27 — avaliações 214600–215800 (ter 22/12, 18h35)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 214600 | **1-26** | **1**/35/24 | 27 | 15,2% |
+| 214700 | **1-34** | **1**/30/29 | 32 | 16,4% |
+| 214800 | **1-30** | 0/34/26 | 35 | 16,3% |
+| 214900 | **1-28** | **1**/32/27 | 32 | 16,9% |
+| 215000 | **1-23** | **1**/39/20 | 32 | 20,7% |
+| 215100 | **1-24** | **1**/35/24 | 28 | 18,9% |
+| 215200 | **1-16** | **1**/43/16 | 24 | 16,6% |
+| 215300 | **1-33** | 0/33/27 | 34 | 18,3% |
+| 215400 | **2-33** | **1**/31/28 | 35 | 16,6% |
+| 215500 | **2-24** | 0/40/20 | 35 | 15,5% |
+| 215600 | **1-21** | **1**/39/20 | 29 | 15,7% |
+| 215700 | **1-27** | 0/34/26 | 35 | 16,0% |
+| 215800 | **3-29** | **1**/33/26 | 37 | 16,0% |
+
+**Gol em todas as 13 avaliações** de novo: 17 gols e 9 vitórias (215800 com 3 gols). **Recorde de posse: 20,7% na 215000** (antes 20,2%). Chutes voltaram a subir: média ~32 (antes ~27). Posse: média ~16,9% (estável). Gols sofridos ~27 (215200 com 1-16 e 43 empates, igual à melhor). Total no nível 5: 148 gols e 81 vitórias. Treino (últimas 500): 2-297, 176 chutes, posse 13,9%. O Pichau ficou inacessível ~17h55 (túnel caiu no meio de uma gravação) e voltou até 18h35; o treino não parou. Container sem erro (5 dias). Segue no nível 5, sem mudanças.
