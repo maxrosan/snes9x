@@ -3598,3 +3598,18 @@ Chutes voltaram a subir: média ~32,5 (antes ~30), **recorde de 45 chutes na 207
 | 217400 | **1-38** | 0/31/29 | 36 | 18,5% |
 
 16 avaliações: 15 gols (gol em 14) e 9 vitórias. Chutes: média ~33 (45 na 216600, igualou o recorde). Posse: média ~17.2%. Gols sofridos ~30. Total no nível 5: 163 gols e 90 vitórias. O acesso ao Pichau ficou fora de ~20h37 até ~21h15 (tarefas rd-tunnel e monitor-agente reiniciadas pelo Max); o treino não parou. Container sem erro (5 dias). Segue no nível 5, sem mudanças.
+
+### v27 — avaliações 217500–218200 (ter 22/12, 22h38)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 217500 | **1-30** | 0/36/24 | 41 | 17,1% |
+| 217600 | **1-34** | **1**/31/28 | 36 | 16,6% |
+| 217700 | 0-33 | 0/33/27 | 34 | 16,1% |
+| 217800 | 0-47 | 0/22/38 | 44 | 18,7% |
+| 217900 | **1-37** | 0/29/31 | 34 | 16,2% |
+| 218000 | **1-26** | 0/38/22 | 29 | 18,5% |
+| 218100 | **1-39** | 0/25/35 | 41 | 17,9% |
+| 218200 | **1-26** | **1**/38/21 | 29 | 16,0% |
+
+**Chutes no maior patamar do nível 5: média ~36** (antes ~33), 41, 44 e 41 em três avaliações. Posse: média ~17,1% (estável). 6 gols e 2 vitórias em 8 avaliações. Gols sofridos subiram: ~34 (antes ~30). Total no nível 5: 169 gols e 92 vitórias. Treino (últimas 500): 1-351, 183 chutes, posse 15,4%. Vídeos de 3 partidas (rede 217600): 0x1, 0x0, 0x0 (posse 26% na primeira). Container sem erro (5 dias). Segue no nível 5, sem mudanças.
