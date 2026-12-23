@@ -3576,3 +3576,25 @@ Chutes voltaram a subir: média ~32,5 (antes ~30), **recorde de 45 chutes na 207
 | 215800 | **3-29** | **1**/33/26 | 37 | 16,0% |
 
 **Gol em todas as 13 avaliações** de novo: 17 gols e 9 vitórias (215800 com 3 gols). **Recorde de posse: 20,7% na 215000** (antes 20,2%). Chutes voltaram a subir: média ~32 (antes ~27). Posse: média ~16,9% (estável). Gols sofridos ~27 (215200 com 1-16 e 43 empates, igual à melhor). Total no nível 5: 148 gols e 81 vitórias. Treino (últimas 500): 2-297, 176 chutes, posse 13,9%. O Pichau ficou inacessível ~17h55 (túnel caiu no meio de uma gravação) e voltou até 18h35; o treino não parou. Container sem erro (5 dias). Segue no nível 5, sem mudanças.
+### v27 — avaliações 215900–217400 (ter 22/12, 21h15)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 215900 | **1-23** | **1**/36/23 | 31 | 16,0% |
+| 216000 | **1-30** | **1**/33/26 | 30 | 17,9% |
+| 216100 | **1-33** | **1**/29/30 | 38 | 16,7% |
+| 216200 | **2-25** | **1**/38/21 | 31 | 17,6% |
+| 216300 | **1-22** | **1**/38/21 | 27 | 17,3% |
+| 216400 | **1-29** | **1**/32/27 | 36 | 17,1% |
+| 216500 | **1-26** | **1**/34/25 | 34 | 15,8% |
+| 216600 | 0-43 | 0/22/38 | 45 | 17,1% |
+| 216700 | 0-25 | 0/37/23 | 34 | 15,9% |
+| 216800 | **1-33** | 0/30/30 | 38 | 18,6% |
+| 216900 | **1-25** | 0/40/20 | 30 | 17,1% |
+| 217000 | **1-33** | 0/31/29 | 31 | 17,4% |
+| 217100 | **1-25** | **1**/38/21 | 25 | 17,0% |
+| 217200 | **1-34** | 0/32/28 | 33 | 16,4% |
+| 217300 | **1-34** | **1**/29/30 | 36 | 18,1% |
+| 217400 | **1-38** | 0/31/29 | 36 | 18,5% |
+
+16 avaliações: 15 gols (gol em 14) e 9 vitórias. Chutes: média ~33 (45 na 216600, igualou o recorde). Posse: média ~17.2%. Gols sofridos ~30. Total no nível 5: 163 gols e 90 vitórias. O acesso ao Pichau ficou fora de ~20h37 até ~21h15 (tarefas rd-tunnel e monitor-agente reiniciadas pelo Max); o treino não parou. Container sem erro (5 dias). Segue no nível 5, sem mudanças.
