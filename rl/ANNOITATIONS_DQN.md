@@ -3666,3 +3666,21 @@ Chutes voltaram a subir: média ~32,5 (antes ~30), **recorde de 45 chutes na 207
 | 221700 | **1-25** | 0/37/23 | 34 | 18,7% |
 
 **Gol em todas as 12 avaliações** de novo (35 seguidas com gol desde a 218300): 12 gols e 4 vitórias. Posse subiu: média ~17,4% (antes ~16,9%), 19,5% na 221400. Chutes: média ~32 (estável). Gols sofridos caíram: ~28 (antes ~31); empates ~35. Total no nível 5: 206 gols e 107 vitórias. Treino (últimas 500): 2-288, 161 chutes, posse 15,4%. Container sem erro (5 dias). Segue no nível 5, sem mudanças.
+### v27 — avaliações 221800–222900 (qua 23/12, 6h46)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 221800 | **1-23** | **1**/39/20 | 24 | 18,5% |
+| 221900 | **1-29** | **1**/34/25 | 32 | 19,4% |
+| 222000 | **1-17** | **1**/42/17 | 30 | 18,8% |
+| 222100 | **1-25** | 0/37/23 | 37 | 16,5% |
+| 222200 | **1-28** | **1**/33/26 | 34 | 18,1% |
+| 222300 | **1-38** | 0/29/31 | 38 | 18,1% |
+| 222400 | **1-22** | **1**/40/19 | 24 | 18,5% |
+| 222500 | **1-30** | **1**/31/28 | 32 | 17,4% |
+| 222600 | **1-27** | 0/38/22 | 30 | 17,2% |
+| 222700 | **1-25** | 0/38/22 | 30 | 19,1% |
+| 222800 | **1-24** | **1**/38/21 | 30 | 17,2% |
+| 222900 | **1-28** | **1**/32/27 | 41 | 18,3% |
+
+**Gol em todas as 12 avaliações** de novo (47 seguidas com gol desde a 218300): 12 gols e 8 vitórias. **Posse no maior patamar do nível 5: média ~18,1%** (antes ~17,4%), todas acima de 16%. Chutes: média ~32 (estável), 41 na 222900. Gols sofridos caíram: ~26 (antes ~28); empates ~36; 222000 com 1-17 e 42 empates. Total no nível 5: 218 gols e 115 vitórias. Treino (últimas 500): 3-292, 168 chutes, posse 15,3%. Container sem erro (5 dias). Segue no nível 5, sem mudanças.
