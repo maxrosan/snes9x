@@ -3847,3 +3847,22 @@ Chutes voltaram a subir: média ~32,5 (antes ~30), **recorde de 45 chutes na 207
 | 233800 | **1-37** | **1**/26/33 | 33 | 18,1% |
 
 12 gols e 7 vitórias (gol nas 12). **Posse voltou a subir: ~18,5%** (antes ~17,2%), com 20,1% na 233300. **Chutes subiram para ~34,5** (antes ~31), com 41 na 233300. Gols sofridos ~32 (antes ~30). Total no nível 5: 342 gols e 174 vitórias. Treino (últimas 500): 6-307, 169 chutes, posse 15,3%. Container sem erro (6 dias). Segue no nível 5, sem mudanças.
+### v27 — avaliações 233900–235100 (qui 24/12, 3h)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 233900 | **1-36** | 0/31/29 | 39 | 16,7% |
+| 234000 | **2-31** | 0/34/26 | 39 | 20,3% |
+| 234100 | **1-31** | **1**/31/28 | 33 | 16,9% |
+| 234200 | **1-24** | 0/38/22 | 31 | 16,4% |
+| 234300 | **1-35** | **1**/29/30 | 33 | 16,5% |
+| 234400 | **3-27** | **1**/35/24 | 31 | 17,4% |
+| 234500 | **3-38** | 0/32/28 | 38 | 16,1% |
+| 234600 | **3-38** | 0/33/27 | 36 | 17,4% |
+| 234700 | **1-46** | **1**/21/38 | 44 | 18,7% |
+| 234800 | **1-37** | 0/27/33 | 41 | 19,4% |
+| 234900 | **1-40** | 0/23/37 | 36 | 19,2% |
+| 235000 | **1-27** | **1**/36/23 | 31 | 19,2% |
+| 235100 | **1-31** | **1**/33/26 | 35 | 18,1% |
+
+20 gols em 13 avaliações (gol nas 13; 3 gols na 234400, 234500 e 234600) e 6 vitórias. **Chutes subiram para ~36** (antes ~34,5), com 44 na 234700. **Posse ~17,9%** (antes ~18,5%), com 20,3% na 234000. Gols sofridos ~34 (antes ~32), com 1-46 na 234700. Total no nível 5: 362 gols e 180 vitórias. Treino (últimas 500): 6-343, 168 chutes, posse 15,9%. Container sem erro (6 dias). Segue no nível 5, sem mudanças.
