@@ -3829,3 +3829,21 @@ Chutes voltaram a subir: média ~32,5 (antes ~30), **recorde de 45 chutes na 207
 | 232600 | **1-18** | **1**/42/17 | 26 | 15,7% |
 
 10 gols e 6 vitórias (gol em 10 de 12). Gols sofridos ~30 (antes ~28); 1-18 na 232600. **Posse recuou para ~17,2%** (antes ~17,9%). **Chutes ~31** (antes ~32), com 44 na 232000. Vídeos da rede 232300 (qua 23/12 22h22): 3 trechos de 900 quadros, 0-0, 0-0 e 0-1, com 0–1 chute cada. Total no nível 5: 330 gols e 167 vitórias. Treino (últimas 500): 9-294, 146 chutes, posse 14,4%. Container sem erro (6 dias). Lenovo voltou: push de 223000 em diante neste commit. Segue no nível 5, sem mudanças.
+### v27 — avaliações 232700–233800 (qui 24/12, 0h58)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 232700 | **1-25** | **1**/38/21 | 29 | 17,0% |
+| 232800 | **1-28** | **1**/34/25 | 31 | 19,1% |
+| 232900 | **1-31** | 0/34/26 | 35 | 17,4% |
+| 233000 | **1-38** | **1**/27/32 | 39 | 19,4% |
+| 233100 | **1-27** | 0/35/25 | 33 | 18,4% |
+| 233200 | **1-26** | 0/38/22 | 33 | 17,9% |
+| 233300 | **1-38** | 0/29/31 | 41 | 20,1% |
+| 233400 | **1-33** | **1**/28/31 | 34 | 18,4% |
+| 233500 | **1-31** | **1**/31/28 | 38 | 18,2% |
+| 233600 | **1-31** | **1**/30/29 | 35 | 19,8% |
+| 233700 | **1-36** | 0/28/32 | 33 | 17,8% |
+| 233800 | **1-37** | **1**/26/33 | 33 | 18,1% |
+
+12 gols e 7 vitórias (gol nas 12). **Posse voltou a subir: ~18,5%** (antes ~17,2%), com 20,1% na 233300. **Chutes subiram para ~34,5** (antes ~31), com 41 na 233300. Gols sofridos ~32 (antes ~30). Total no nível 5: 342 gols e 174 vitórias. Treino (últimas 500): 6-307, 169 chutes, posse 15,3%. Container sem erro (6 dias). Segue no nível 5, sem mudanças.
