@@ -4140,3 +4140,21 @@ Chutes voltaram a subir: média ~32,5 (antes ~30), **recorde de 45 chutes na 207
 | 253500 | 0-28 | 0/33/27 | 31 | 18,0% |
 
 **Ataque segue fraco:** 2 gols em 12 (252700 e 253000) e 1 vitória (253000, 1-27), que encerrou a sequência de 31 avaliações sem vitória (249900–252900). **Chutes voltaram ao normal: ~33** (antes ~31 e ~27), com 39 na 252500 — mas quase não viram gol. **Posse ~17,5%** (antes ~17,0%). Gols sofridos ~30,6 (antes ~28,7). Desde 249900: 8 gols em 37 avaliações (antes eram ~1 por avaliação). Treino (últimas 500): 3-292, 144 chutes, posse 15,4%. Total no nível 5: 538 gols e 264 vitórias. Container sem erro (7 dias). Segue no nível 5, sem mudanças; avisado ao Max de novo.
+## v28 — histórico dos últimos 10 s na entrada da rede (sex 25/12, 10h35)
+
+**Pedido do Max** (sex 25/12 9h51–9h57): "o modelo tem que conseguir ver mais pra trás para tomar uma melhor decisão"; escolheu a opção completa: bola + os 22 jogadores nos últimos 10 s.
+
+**Contexto:** desde a 249900 o ataque caiu (8 gols em 37 avaliações, 31 sem vitória até a 253000), com chutes já de volta a ~33 e posse ~17,5%. A rede via só as 6 últimas telas (~0,4 s) + 58 números da RAM do momento atual.
+
+**Mudança (só em `snesrl/run_dqn.py`; ambiente, recompensa, nível 5, taxa 2,5e-6 e epsilon iguais):**
+- Vetor da RAM da rede: 58 → **518** = 58 atuais + (bola x, y + 22 jogadores x, y) = 46 números × 10 instantes (1, 2, …, 10 s atrás; 15 passos do ambiente por segundo). No começo da partida repete a primeira posição, como a pilha de telas.
+- Calculado das 58 já guardadas: `Historico` (jogo) e `Memoria._rams` (replay e demos). O replay continua guardando 58 por tela.
+- A rede da v27 é carregada com as 460 entradas novas da camada da RAM em **peso 0** (`expandir_ram_sd`), e os momentos do Adam ganham colunas zeradas (`expandir_ram_otimizador`): começa jogando exatamente como a v27.
+
+**Teste antes de aplicar** (container separado, 1 CPU, rede da 253921): mesma nota (diferença 0,0) e mesma ação nas 225 decisões de uma partida; histórico do replay = histórico do jogo (diferença 0,0; "1 s atrás" = posição real 15 passos antes); 1 passo do Adam move os pesos novos; as 14 demos carregam com RAM 518.
+
+**Backups (nada apagado):** `runs/dqn/rede_v27_final.pt` (rede da 254268), `runs/dqn/rede_melhor_v27.pt`, `v28/run_dqn_v27.py`.
+
+**Aplicação:** `docker cp` do novo `run_dqn.py` (md5 18eac536…) para o container + cópia no host; `docker restart snesdqn` às 10h35 (aprovado pelo Max). Retomou da partida 254268; replay recomeçou vazio (treino voltou na 254273). Script de vídeo atualizado (`gravar_v28.py`).
+
+**Como comparar:** avaliações da v28 contra as da v27 antes da queda (≈1 gol por avaliação, chutes ~33, posse ~17–18%) e depois (8 gols em 37).
