@@ -4085,3 +4085,22 @@ Chutes voltaram a subir: média ~32,5 (antes ~30), **recorde de 45 chutes na 207
 | 249800 | 0-36 | 0/27/33 | 32 | 17,6% |
 
 13 gols e 7 vitórias (gol em 11 de 12; 3 gols na 249000). A 249800 ficou 0-36 e encerrou a sequência de **177 avaliações seguidas com gol** (232100–249700). **Chutes ~32** (antes ~33,6), máximo 37 na 249200. **Posse ~17,2%** (antes ~17,6%), mínimo 15,1% na 249300. Gols sofridos ~30 (antes ~27). Total no nível 5: 530 gols e 263 vitórias. Treino (últimas 500): **0-311**, 146 chutes, posse 15,3%. Container sem erro (7 dias). Segue no nível 5, sem mudanças.
+### v27 — avaliações 249900–251100 (sex 25/12, 5h26)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 249900 | 0-30 | 0/34/26 | 33 | 15,8% |
+| 250000 | 0-26 | 0/37/23 | 33 | 17,9% |
+| 250100 | 0-24 | 0/38/22 | 23 | 18,7% |
+| 250200 | **1-27** | 0/34/26 | 21 | 19,6% |
+| 250300 | 0-31 | 0/34/26 | 26 | 18,1% |
+| 250400 | 0-19 | 0/42/18 | 23 | 15,7% |
+| 250500 | 0-24 | 0/38/22 | 20 | 16,6% |
+| 250600 | 0-40 | 0/25/35 | 36 | 17,6% |
+| 250700 | 0-28 | 0/33/27 | 31 | 17,0% |
+| 250800 | 0-24 | 0/37/23 | 23 | 16,8% |
+| 250900 | 0-32 | 0/31/29 | 22 | 17,7% |
+| 251000 | 0-34 | 0/32/28 | 30 | 18,0% |
+| 251100 | 0-31 | 0/37/23 | 32 | 18,6% |
+
+**ATENÇÃO — queda forte no ataque:** só **1 gol em 13 avaliações** (gol só na 250200) e **0 vitórias**; 12 das 13 terminaram sem gol. **Chutes caíram para ~27** (antes ~32; menor média dos blocos desde 223000), com 20–23 em seis avaliações. **Posse ~17,5%** (antes ~17,2%; não caiu). Gols sofridos ~28,5 (antes ~30); empates ~35. No treino também: últimas 500 com 1-283 e 114 chutes (antes 146). A rede segura a bola, mas parou de finalizar. Total no nível 5: 531 gols e 263 vitórias. Container sem erro (7 dias). Segue no nível 5, sem mudanças; avisado ao Max.
