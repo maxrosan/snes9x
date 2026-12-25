@@ -4200,3 +4200,18 @@ Chutes voltaram a subir: média ~32,5 (antes ~30), **recorde de 45 chutes na 207
 | 256000 | 0-27 | 0/37/23 | 30 | 17,5% |
 
 v28, 12 avaliações: **2 gols** (na 255100, primeiros desde a 253000), 0 vitórias. A **255400 (0-13, 47 empates) virou nova melhor** (saldo -13 > -15 da 209700) e sobrescreveu `rede_melhor.pt` (a da v27 está em `rede_melhor_v27.pt`); saldo negativo, não copiada como rede_v28. Foi um jogo de defesa: só 16 chutes e posse 15,1%. **Chutes ~29** (antes ~31), **posse ~17,4%** (antes ~17,3%), sofridos ~27 (antes ~31), empates ~36. Treino (últimas 500): 1-309, 158 chutes, posse 15,0%. Total no nível 5: 540 gols e 264 vitórias. Container sem erro (3 h). Ainda sem efeito claro do histórico (18 avaliações da v28).
+## v28b — histórico numa camada própria, com taxa 20× maior (sex 25/12, 14h25)
+
+**Pedido do Max** (sex 25/12 14h23): "Teste uma taxa maior".
+
+**Motivo:** depois de ~2.300 partidas da v28 (254268–256576), os pesos do histórico estavam em ~1,1–1,2% do tamanho dos pesos da RAM, sem padrão entre 1 s e 10 s atrás; nas avaliações, nada mudou (gols ≈0, chutes ~29–32, posse ~17–18%). Com o Adam e taxa 2,5e-6, cada peso andaria até ~1,0 nesse tempo; andou ~0,002 — o sinal é fraco/ruidoso, e a taxa baixa limita ainda mais.
+
+**Mudança (só em `snesrl/run_dqn.py`):** a camada da RAM de 518 entradas virou duas, somadas antes do ReLU (mesma conta): `ram` (58 entradas, com viés) e `hist` (460 entradas, sem viés). O Adam passou a ter 2 grupos: a rede toda com 2,5e-6 e `hist` com **`TAXA_HIST = 5e-5`**. O checkpoint da v28 é convertido (colunas 58.. viram `hist`; os momentos do Adam vão junto).
+
+**Teste antes de aplicar** (container separado, rede da 256568): mesma ação nas 225 decisões de uma partida (diferença de nota 6e-6, arredondamento); grupos (18 parâmetros, 2,5e-6) e (1, 5e-5); em 20 passos `hist` mudou 20× mais que `ram`; recarregar no formato novo ok; `atualizar_dqn` com as demos ok; rede da v27 também converte (`hist` zerado).
+
+**Backups:** `runs/dqn/rede_v28_final.pt` (rede da 256576), `runs/dqn/rede_melhor_v28.pt` (0-13 da 255400). Continuam `rede_v27_final.pt` e `rede_melhor_v27.pt`.
+
+**Aplicação:** `docker cp` (md5 a32a7fc4…) + `docker restart snesdqn` às 14h25. Retomou da 256576. Script de vídeo aponta para a v28b.
+
+**O que olhar:** se os pesos de `hist` crescem com padrão (mais peso em 1–3 s que em 10 s) e se chutes/gols sobem. Se as notas oscilarem demais ou os chutes caírem, baixar `TAXA_HIST` ou voltar para `rede_v28_final.pt`/`rede_v27_final.pt` (com aprovação do Max).
