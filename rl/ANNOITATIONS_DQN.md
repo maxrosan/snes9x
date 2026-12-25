@@ -4182,3 +4182,21 @@ Chutes voltaram a subir: média ~32,5 (antes ~30), **recorde de 45 chutes na 207
 | 254800 | 0-23 | 0/38/22 | 26 | 17,6% |
 
 **Últimas da v27 (253600–254200):** 7 avaliações, 0 gols, 0 vitórias, chutes ~27, posse ~17,5%, sofridos ~27. **Primeiras da v28 (254300–254800):** 6 avaliações, 0 gols, 0 vitórias, chutes ~31, posse ~17,3%, sofridos ~31 — ainda igual à v27, esperado: a v28 começou idêntica (pesos novos em 0) e roda há menos de 1 h. Sem gol em avaliação desde a 253000 (18 seguidas). Treino v28 (500 partidas): 0-302, 144 chutes, posse 15,2%. Total no nível 5: 538 gols e 264 vitórias. Container sem erro. Avaliar a v28 depois de ~10–15 avaliações.
+### v28 — avaliações 254900–256000 (sex 25/12, 13h34)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 254900 | 0-30 | 0/32/28 | 32 | 17,6% |
+| 255000 | 0-31 | 0/33/27 | 33 | 19,7% |
+| 255100 | **2-26** | 0/37/23 | 32 | 18,1% |
+| 255200 | 0-24 | 0/38/22 | 25 | 16,9% |
+| 255300 | 0-29 | 0/33/27 | 27 | 17,5% |
+| 255400 | 0-13 | 0/47/13 | 16 | 15,1% |
+| 255500 | 0-33 | 0/28/32 | 29 | 16,9% |
+| 255600 | 0-33 | 0/31/29 | 37 | 17,1% |
+| 255700 | 0-26 | 0/39/21 | 34 | 19,0% |
+| 255800 | 0-29 | 0/35/25 | 33 | 17,3% |
+| 255900 | 0-24 | 0/37/23 | 25 | 16,7% |
+| 256000 | 0-27 | 0/37/23 | 30 | 17,5% |
+
+v28, 12 avaliações: **2 gols** (na 255100, primeiros desde a 253000), 0 vitórias. A **255400 (0-13, 47 empates) virou nova melhor** (saldo -13 > -15 da 209700) e sobrescreveu `rede_melhor.pt` (a da v27 está em `rede_melhor_v27.pt`); saldo negativo, não copiada como rede_v28. Foi um jogo de defesa: só 16 chutes e posse 15,1%. **Chutes ~29** (antes ~31), **posse ~17,4%** (antes ~17,3%), sofridos ~27 (antes ~31), empates ~36. Treino (últimas 500): 1-309, 158 chutes, posse 15,0%. Total no nível 5: 540 gols e 264 vitórias. Container sem erro (3 h). Ainda sem efeito claro do histórico (18 avaliações da v28).
