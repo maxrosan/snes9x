@@ -4158,3 +4158,27 @@ Chutes voltaram a subir: média ~32,5 (antes ~30), **recorde de 45 chutes na 207
 **Aplicação:** `docker cp` do novo `run_dqn.py` (md5 18eac536…) para o container + cópia no host; `docker restart snesdqn` às 10h35 (aprovado pelo Max). Retomou da partida 254268; replay recomeçou vazio (treino voltou na 254273). Script de vídeo atualizado (`gravar_v28.py`).
 
 **Como comparar:** avaliações da v28 contra as da v27 antes da queda (≈1 gol por avaliação, chutes ~33, posse ~17–18%) e depois (8 gols em 37).
+### v27 — avaliações 253600–254200 (últimas da v27)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 253600 | 0-24 | 0/36/24 | 25 | 17,3% |
+| 253700 | 0-26 | 0/37/23 | 28 | 17,2% |
+| 253800 | 0-22 | 0/39/21 | 21 | 15,1% |
+| 253900 | 0-19 | 0/41/19 | 19 | 16,7% |
+| 254000 | 0-36 | 0/28/32 | 32 | 18,9% |
+| 254100 | 0-33 | 0/30/30 | 30 | 19,3% |
+| 254200 | 0-27 | 0/37/23 | 32 | 17,7% |
+
+### v28 — avaliações 254300–254800 (sex 25/12, 11h32)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 254300 | 0-37 | 0/30/30 | 39 | 18,2% |
+| 254400 | 0-29 | 0/32/28 | 24 | 17,9% |
+| 254500 | 0-29 | 0/35/25 | 30 | 16,1% |
+| 254600 | 0-32 | 0/33/27 | 29 | 16,1% |
+| 254700 | 0-36 | 0/29/31 | 38 | 18,0% |
+| 254800 | 0-23 | 0/38/22 | 26 | 17,6% |
+
+**Últimas da v27 (253600–254200):** 7 avaliações, 0 gols, 0 vitórias, chutes ~27, posse ~17,5%, sofridos ~27. **Primeiras da v28 (254300–254800):** 6 avaliações, 0 gols, 0 vitórias, chutes ~31, posse ~17,3%, sofridos ~31 — ainda igual à v27, esperado: a v28 começou idêntica (pesos novos em 0) e roda há menos de 1 h. Sem gol em avaliação desde a 253000 (18 seguidas). Treino v28 (500 partidas): 0-302, 144 chutes, posse 15,2%. Total no nível 5: 538 gols e 264 vitórias. Container sem erro. Avaliar a v28 depois de ~10–15 avaliações.
