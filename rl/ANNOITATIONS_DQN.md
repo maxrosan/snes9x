@@ -4215,3 +4215,26 @@ v28, 12 avaliações: **2 gols** (na 255100, primeiros desde a 253000), 0 vitór
 **Aplicação:** `docker cp` (md5 a32a7fc4…) + `docker restart snesdqn` às 14h25. Retomou da 256576. Script de vídeo aponta para a v28b.
 
 **O que olhar:** se os pesos de `hist` crescem com padrão (mais peso em 1–3 s que em 10 s) e se chutes/gols sobem. Se as notas oscilarem demais ou os chutes caírem, baixar `TAXA_HIST` ou voltar para `rede_v28_final.pt`/`rede_v27_final.pt` (com aprovação do Max).
+### v28 — avaliações 256100–256500 (últimas da v28)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 256100 | **1-32** | 0/32/28 | 33 | 17,1% |
+| 256200 | 0-34 | 0/30/30 | 30 | 18,8% |
+| 256300 | 0-31 | 0/35/25 | 28 | 19,2% |
+| 256400 | 0-38 | 0/28/32 | 30 | 17,4% |
+| 256500 | 0-35 | 0/30/30 | 38 | 18,3% |
+
+### v28b — avaliações 256600–257200 (sex 25/12, 15h36)
+
+| partida | gols | V/E/D | chutes | posse |
+|---|---|---|---|---|
+| 256600 | 0-27 | 0/36/24 | 32 | 17,2% |
+| 256700 | 0-18 | 0/42/18 | 19 | 16,4% |
+| 256800 | 0-37 | 0/29/31 | 34 | 16,9% |
+| 256900 | 0-29 | 0/32/28 | 26 | 16,0% |
+| 257000 | 0-34 | 0/32/28 | 30 | 16,4% |
+| 257100 | 0-30 | 0/32/28 | 26 | 15,9% |
+| 257200 | 0-32 | 0/34/26 | 26 | 15,8% |
+
+**Últimas da v28 (256100–256500):** 1 gol, 0 vitórias, chutes ~32, posse ~18,2%, sofridos ~34. **Primeiras da v28b (256600–257200, 7 avaliações, ~1 h):** 0 gols, 0 vitórias, **chutes ~28** (caiu de ~32), **posse ~16,4%** (caiu de ~18,2%; as 4 últimas entre 15,8% e 16,4%), sofridos ~30. **Pesos do histórico:** subiram de ~1,2% para **6,8%** do tamanho dos da RAM em ~700 partidas (a taxa maior está agindo). Padrão ainda fraco: 1 s atrás 0,0132 e 10 s atrás 0,0126, meio ~0,011; bola 0,014 contra jogadores 0,011. Treino v28b (500): 1-316, 146 chutes, posse 14,8%, Q médio -2,0 (estável). Container sem erro. Total no nível 5: 541 gols e 264 vitórias. Posse e chutes caindo: avisado ao Max.
